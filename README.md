@@ -21,6 +21,13 @@ Práctica por escalones para entrevistas de analista de datos: SQL, Python (pand
 - El avance y la paleta de colores se guardan en el `localStorage` del navegador.
 - Los datos son sintéticos e incluyen un viaje duplicado y un conductor sin ciudad a propósito, para practicar revisión de calidad.
 
+## Instalar en el celular
+
+- **iPhone (Safari):** abre la página, toca Compartir y luego "Agregar a inicio".
+- **Android (Chrome):** abre la página, toca el menú de tres puntos y luego "Agregar a la pantalla principal".
+
+La app queda como un ícono más. El avance se guarda en ese teléfono.
+
 ## Correr localmente
 
 ```bash

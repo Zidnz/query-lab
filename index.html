@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#2e0f20">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Query Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect x=%222%22 y=%222%22 width=%2244%22 height=%2244%22 rx=%2214%22 fill=%22%23f2c14e%22/%3E%3Cpath d=%22M19 11h10M20.5 11v9.5L12.5 34a3.2 3.2 0 0 0 2.8 4.8h17.4a3.2 3.2 0 0 0 2.8-4.8L27.5 20.5V11%22 fill=%22none%22 stroke=%22%232b1600%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: app de estudio personal, cálida y directa, como la app de finanzas de la captura.
+   IDEA: un gimnasio de bolsillo: tarjetas de vidrio, píldoras grandes, navegación inferior.
+   PICTURE: el ejercicio mismo (piezas que se arrastran) es la imagen principal.
+   COLOUR and TYPE: noche petróleo profundo; coral y cielo como botones; un acento por módulo. Outfit + JetBrains Mono.
+   LAYOUT: columna de app de 560px centrada, barra superior de vidrio, barra inferior fija. */
+:root,:root[data-pal=vino]{color-scheme:dark;--fg:255,255,255;--bg1:#14060f;--bg2:#2e0f20;--glow1:#5a1d3a;--glow2:#3d1428;--ink:#fbf0f3;--ink2:#ecd7de;--mute:#cfaab8;--dim:#a8818f;--well:rgba(0,0,0,.3);--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.11);--line:rgba(255,255,255,.13);--sql:#8fd3ff;--py:#f2c14e;--en:#ff8fb1;--an:#c9b2ff;--good:#86e3b5;--goodr:134,227,181;--bad:#ff7d8c;--badr:255,125,140;--coral:#f2c14e;--onA:#2b1600;--sky:#ff8fb1;--onB:#3a0a1c;--onAcc:#1d0812;--k1:#8fd3ff;--k2:#ffb38a;--k3:#bfe89a;--k5:#c9b2ff;--topbg:rgba(46,15,32,.86);--navbg:rgba(30,8,20,.94);--sheetbg:linear-gradient(180deg,#3a1428,#1a0812);--solid:#3a1428;--herobg:linear-gradient(160deg,rgba(242,193,78,.2),rgba(255,143,177,.1) 60%,rgba(255,255,255,.04));--acc:var(--coral)}
+:root[data-pal=grafito]{color-scheme:dark;--fg:255,255,255;--bg1:#0e1012;--bg2:#1d2126;--glow1:#2d353d;--glow2:#22282e;--ink:#f1f3f2;--ink2:#d9dedb;--mute:#aab3ad;--dim:#848d87;--well:rgba(0,0,0,.32);--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.12);--sql:#7cc8ff;--py:#c6f04a;--en:#ff9a4a;--an:#d0a8ff;--good:#c6f04a;--goodr:198,240,74;--bad:#ff7a6b;--badr:255,122,107;--coral:#c6f04a;--onA:#182000;--sky:#ff9a4a;--onB:#2a1000;--onAcc:#111;--k1:#7cc8ff;--k2:#ffb07a;--k3:#c6f04a;--k5:#d0a8ff;--topbg:rgba(29,33,38,.88);--navbg:rgba(18,20,23,.95);--sheetbg:linear-gradient(180deg,#262b31,#141619);--solid:#2a3036;--herobg:linear-gradient(160deg,rgba(198,240,74,.16),rgba(255,154,74,.08) 60%,rgba(255,255,255,.03));--acc:var(--coral)}
+:root[data-pal=arena]{color-scheme:light;--fg:70,45,20;--bg1:#efe4d3;--bg2:#f8f2e8;--glow1:#f3dcc4;--glow2:#e9e0cf;--ink:#2a211a;--ink2:#3f342a;--mute:#6e5e4f;--dim:#8d7c6c;--well:#fffaf3;--glass:rgba(255,255,255,.6);--glass2:rgba(255,255,255,.85);--line:rgba(70,45,20,.15);--sql:#2f6fa8;--py:#a8730c;--en:#c4552d;--an:#7a4fb8;--good:#1f8a5b;--goodr:31,138,91;--bad:#c0392b;--badr:192,57,43;--coral:#c4552d;--onA:#fff;--sky:#2f6fa8;--onB:#fff;--onAcc:#fff;--k1:#2f6fa8;--k2:#b4531f;--k3:#2d7d46;--k5:#7a4fb8;--topbg:rgba(248,242,232,.9);--navbg:rgba(250,245,237,.96);--sheetbg:#fbf6ee;--solid:#fffaf3;--herobg:linear-gradient(160deg,rgba(196,85,45,.14),rgba(47,111,168,.08) 60%,rgba(255,255,255,.5));--acc:var(--coral)}
+:root[data-pal=bosque]{color-scheme:dark;--fg:255,255,255;--bg1:#051410;--bg2:#0c2a1f;--glow1:#1a4a36;--glow2:#103a2a;--ink:#eef8f2;--ink2:#d4e9dd;--mute:#a3c4b2;--dim:#7c9c8b;--well:rgba(0,0,0,.3);--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.11);--line:rgba(255,255,255,.13);--sql:#7cd4ff;--py:#ffd36e;--en:#ff8a7a;--an:#b8a6ff;--good:#6fe3a8;--goodr:111,227,168;--bad:#ff8080;--badr:255,128,128;--coral:#ff8a7a;--onA:#3a0f08;--sky:#6fe3a8;--onB:#052a18;--onAcc:#052a18;--k1:#7cd4ff;--k2:#ffb58a;--k3:#b9e89a;--k5:#b8a6ff;--topbg:rgba(12,42,31,.88);--navbg:rgba(6,22,16,.95);--sheetbg:linear-gradient(180deg,#123a2b,#071a13);--solid:#143a2c;--herobg:linear-gradient(160deg,rgba(111,227,168,.18),rgba(255,138,122,.08) 60%,rgba(255,255,255,.04));--acc:var(--sky)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 60% at 85% 0%,var(--glow1) 0%,transparent 60%),radial-gradient(90% 50% at 0% 40%,var(--glow2) 0%,transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg1) 70%);background-attachment:fixed;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:560px;margin:0 auto;padding:0 14px calc(150px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:20;margin:0 -14px;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;background:var(--topbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);border-radius:0 0 26px 26px;display:grid;grid-template-columns:1fr 44px 44px;gap:6px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.05;letter-spacing:-.2px}
+.brand b{font-weight:700}
+.brand small{display:block;font-size:13px;color:var(--mute);letter-spacing:0;margin-top:2px}
+.pals{display:grid;gap:12px;margin-top:14px}
+.palo{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--glass);border-radius:20px;padding:12px 14px;min-height:64px}
+.palo[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.sw{display:flex}.sw i{width:26px;height:40px;display:block}.sw i:first-child{border-radius:10px 0 0 10px}.sw i:last-child{border-radius:0 10px 10px 0}
+.palo small{display:block;color:var(--dim);font-size:13px}
+.ib{width:44px;height:44px;border:0;background:none;border-radius:999px;display:grid;place-items:center}
+.ib:hover{background:var(--glass)}
+.ib svg{width:22px;height:22px}
+</style>
+<div class="app" id="app">
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="var(--coral)"/><path d="M19 11h10M20.5 11v9.5L12.5 34a3.2 3.2 0 0 0 2.8 4.8h17.4a3.2 3.2 0 0 0 2.8-4.8L27.5 20.5V11" fill="none" stroke="var(--onA)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.6 29h16.8l2.5 4.6a1.9 1.9 0 0 1-1.7 2.8H14.8a1.9 1.9 0 0 1-1.7-2.8z" fill="var(--onA)" opacity=".9"/><path d="M15 32.6h18M21 29v7.4M27 29v7.4" stroke="var(--coral)" stroke-width="1.4"/><circle cx="25.5" cy="24.5" r="1.4" fill="var(--onA)"/><circle cx="22.5" cy="21.5" r="1" fill="var(--onA)"/></svg><div><b>Query</b> Lab<small id="secName">Inicio</small></div></div>
+  <button class="ib" id="palBtn" aria-label="Cambiar colores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.7-1-2.8 0-1 .8-1.6 1.8-1.6h2.2a3.7 3.7 0 0 0 3.7-3.7C20.5 6.8 16.7 3.5 12 3.5z"/><circle cx="7.8" cy="11.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.8" r="1.2" fill="currentColor"/><circle cx="15" cy="7.8" r="1.2" fill="currentColor"/></svg></button>
+  <button class="ib" id="dbBtn" aria-label="Ver tablas de la base de datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></button>
+</header>
+
+<style>
+.card{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:20px;margin-top:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero{position:relative;overflow:hidden;background:var(--herobg);padding:24px 22px}
+.hero h1{font-size:clamp(28px,8vw,38px);line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+.hero .sub{color:var(--mute);font-size:18px;margin-top:4px}
+.quote{font-style:italic;color:var(--mute);margin:14px 0 18px;font-size:17px}
+.big{font-size:clamp(56px,18vw,84px);font-weight:700;line-height:1;letter-spacing:-1px}
+.big small{font-size:.38em;color:var(--mute);font-weight:500;letter-spacing:0}
+.lbl{color:var(--mute);font-size:16px}
+.deco{position:absolute;right:-30px;top:-20px;width:200px;opacity:.16;pointer-events:none}
+.bar{height:10px;border-radius:99px;background:rgba(var(--fg),.1);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s}
+.goal h3{margin:0;font-size:18px;font-weight:500;color:var(--mute)}
+.goal .n{font-size:28px;font-weight:700;margin:4px 0 10px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.rows{padding:6px 20px}
+.rows .r{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:inherit}
+.rows .r:last-child{border-bottom:0}
+.dot{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.rows .r .bar{grid-column:2/4;height:6px}
+.rows .v{font-weight:600;font-variant-numeric:tabular-nums}
+.plan ol{margin:8px 0 0;padding-left:22px;color:var(--mute)}
+.plan li{margin:6px 0}.plan li b{color:var(--ink);font-weight:600}
+.note{font-size:14px;color:var(--dim);margin-top:10px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));width:min(532px,calc(100% - 28px));display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:25}
+.pill{border:0;border-radius:999px;min-height:56px;font-size:19px;font-weight:600;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.pill.coral{background:var(--coral);color:var(--onA)}
+.pill.sky{background:var(--sky);color:var(--onB)}
+.pill.ghost{background:var(--glass2);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.pill:disabled{opacity:.45;cursor:default}
+.fab .pill.ghost{background:var(--solid)}
+.fab .pill:disabled{opacity:1;background:var(--solid);color:var(--dim);border:1px solid var(--line);box-shadow:none}
+</style>
+<main id="view" aria-live="polite"></main>
+</div>
+
+<style>
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--navbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);border-radius:30px 30px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;z-index:30}
+.nav button{border:0;background:none;border-radius:22px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;color:var(--mute);min-height:58px}
+.nav button[aria-current=page]{background:var(--glass2);color:var(--ink)}
+.nav svg{width:26px;height:26px}
+</style>
+<nav class="nav" id="nav" aria-label="Secciones"></nav>
+
+<style>
+.modhead h1{font-size:34px;margin:0;line-height:1.05}
+.modhead p{color:var(--mute);margin:6px 0 14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--glass);border-radius:999px;min-height:44px;padding:0 16px;font-size:15px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.tab[aria-selected=true]{background:var(--acc);color:var(--onAcc);border-color:transparent;font-weight:600}
+.tab span{font-size:13px;opacity:.8}
+.exlist{display:grid;gap:10px;margin-top:14px}
+.exi{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--glass);border-radius:20px;padding:12px 14px;min-height:64px;color:inherit}
+.exi:hover{background:var(--glass2)}
+.num{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:rgba(var(--fg),.08);font-size:15px}
+.exi .t{font-weight:600;line-height:1.25}.exi .k{font-size:13px;color:var(--dim)}
+.st{font-size:12px;padding:4px 10px;border-radius:99px;white-space:nowrap;background:rgba(var(--fg),.08);color:var(--mute)}
+.st.ok{background:rgba(var(--goodr),.18);color:var(--good)}.st.sol{background:color-mix(in srgb,var(--py) 18%,transparent);color:var(--py)}.st.try{background:rgba(var(--badr),.15);color:var(--bad)}
+.lvintro{color:var(--mute);margin:14px 2px 0;font-size:15px}
+</style>
+
+<style>
+.back{border:0;background:none;color:var(--mute);display:flex;align-items:center;gap:6px;padding:14px 0 0;min-height:44px;font-size:15px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.exhead .c{font-size:14px;color:var(--mute)}
+.ex h2{font-size:24px;line-height:1.15;margin:10px 0 6px;text-wrap:balance}
+.prompt{color:var(--ink2);margin:0 0 12px}
+.prompt b{color:var(--ink)}
+pre.code{margin:10px 0;padding:14px;border-radius:18px;background:var(--well);border:1px solid var(--line);font-size:14px;line-height:1.6;overflow-x:auto;white-space:pre}
+.k1{color:var(--k1);font-weight:600}.k2{color:var(--k2)}.k3{color:var(--k3)}.k4{color:var(--dim);font-style:italic}.k5{color:var(--k5)}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opt{text-align:left;border:1px solid var(--line);background:rgba(var(--fg),.05);border-radius:18px;padding:14px 16px;min-height:52px;line-height:1.35}
+.opt:hover{background:var(--glass2)}
+.opt.right{border-color:var(--good);background:rgba(var(--goodr),.14)}
+.opt.wrong{border-color:var(--bad);background:rgba(var(--badr),.12)}
+.opt code{font-size:14px}
+.zone{border:1.5px dashed rgba(var(--fg),.22);border-radius:18px;padding:10px;min-height:62px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;transition:background .15s,border-color .15s}
+.zone.blocky{flex-direction:column;flex-wrap:nowrap}
+.zone.hot{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.zlbl{font-size:13px;color:var(--dim);margin:12px 2px 6px}
+.ans{background:var(--well)}
+.ans:empty::before{content:attr(data-empty);color:var(--dim);font-size:14px;padding:8px}
+.chip{touch-action:none;user-select:none;-webkit-user-select:none;border:1px solid rgba(var(--fg),.18);background:linear-gradient(180deg,rgba(var(--fg),.14),rgba(var(--fg),.07));border-radius:14px;padding:9px 12px;font-size:15px;line-height:1.3;min-height:42px;display:inline-flex;align-items:center;cursor:grab;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-family:"JetBrains Mono",monospace;color:var(--ink);text-align:left}
+.chip.word{font-family:Outfit,sans-serif;font-size:17px}
+.blocky .chip{width:100%}
+.chip.good{border-color:var(--good);background:rgba(var(--goodr),.16)}
+.chip.badc{border-color:var(--bad);background:rgba(var(--badr),.14)}
+.chip.placeholder{opacity:.25}
+.dragghost{position:fixed;z-index:100;pointer-events:none;opacity:.92;transform:translate(-50%,-60%) scale(1.04);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.blank{display:inline-block;min-width:76px;border-bottom:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:8px 8px 0 0;padding:1px 8px;margin:0 2px;color:var(--acc);text-align:center;cursor:pointer;font-family:"JetBrains Mono",monospace;font-weight:600;white-space:pre;vertical-align:baseline}
+.blank.empty{color:transparent}
+.blank.hot{background:color-mix(in srgb,var(--acc) 32%,transparent)}
+.blank.good{border-color:var(--good);color:var(--good);background:rgba(var(--goodr),.14)}
+.blank.badc{border-color:var(--bad);color:var(--bad);background:rgba(var(--badr),.14)}
+.sent{font-size:19px;line-height:2.1}
+.sent .blank{font-family:Outfit,sans-serif;min-width:90px}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.wbtn{border:1px solid var(--line);background:rgba(var(--fg),.06);border-radius:12px;padding:8px 12px;font-size:18px;min-height:44px}
+.wbtn.right{border-color:var(--good);background:rgba(var(--goodr),.16)}.wbtn.wrong{border-color:var(--bad);background:rgba(var(--badr),.14)}
+textarea,input[type=text]{width:100%;font:16px/1.5 "JetBrains Mono",monospace;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:18px;padding:14px;resize:vertical}
+textarea.prose{font-family:Outfit,sans-serif;font-size:17px}
+.snips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.snips button{flex:none;border:1px solid var(--line);background:var(--glass);border-radius:12px;padding:0 12px;min-height:40px;font:14px "JetBrains Mono",monospace}
+.fb{margin-top:14px;border-radius:20px;padding:14px 16px;border:1px solid var(--line);background:rgba(var(--fg),.05)}
+.fb.ok{border-color:rgba(var(--goodr),.6);background:rgba(var(--goodr),.1)}
+.fb.no{border-color:rgba(var(--badr),.6);background:rgba(var(--badr),.08)}
+.fb b.h{display:block;font-size:18px;margin-bottom:4px}
+.fb.ok b.h{color:var(--good)}.fb.no b.h{color:var(--bad)}
+.fb p{margin:6px 0}
+.res{overflow-x:auto;margin-top:8px;border-radius:14px;border:1px solid var(--line)}
+.res table{border-collapse:collapse;width:100%;font:13px/1.4 "JetBrains Mono",monospace}
+.res th,.res td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.res th{color:var(--mute);background:rgba(var(--fg),.05);font-weight:600}
+.res td.n{text-align:right}
+.res caption{caption-side:top;text-align:left;padding:8px 10px;color:var(--mute);font-family:Outfit,sans-serif;font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts .pill{flex:1 1 140px;min-height:52px;font-size:17px;box-shadow:none}
+.chk{display:grid;gap:6px;margin:8px 0}
+.chk div{display:flex;gap:10px;align-items:flex-start}
+.chk i{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px;flex:none;margin-top:3px}
+.chk .y{background:rgba(var(--goodr),.18);color:var(--good)}.chk .n{background:rgba(var(--badr),.15);color:var(--bad)}
+.err{border-left:3px solid var(--bad);padding:4px 0 4px 12px;margin:8px 0}
+.err s{color:var(--bad)}.err ins{color:var(--good);text-decoration:none;font-weight:600}
+.status{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:6px;margin-top:8px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.status.on i{background:var(--good)}.status.off i{background:var(--bad)}
+.frame{display:grid;gap:8px;margin:8px 0 12px}
+.frame div{background:rgba(var(--fg),.05);border-radius:14px;padding:10px 12px;border:1px solid var(--line)}
+.frame b{color:var(--en);font-weight:600}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--mute);min-height:40px;display:flex;align-items:center}
+.model{background:var(--well);border-radius:16px;padding:14px;border:1px solid var(--line);line-height:1.6}
+.timer{font-size:44px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+</style>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet .in{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--sheetbg);border:1px solid var(--line);border-radius:30px 30px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0;font-size:24px}
+.cheat h3{margin:18px 0 6px;font-size:18px}
+.cheat p,.cheat li{color:var(--ink2)}
+.cheat table{border-collapse:collapse;width:100%;font-size:14px}
+.cheat td,.cheat th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.cheat th{color:var(--mute);font-weight:500}
+.cheat code{font-size:13px;color:var(--k1)}
+.phr{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.phr small{display:block;color:var(--dim)}
+@media(max-width:600px){.cheat table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--dim)}}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="in"><div class="row"><h2 id="sheetTitle">Base de datos</h2><button class="ib" id="sheetClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="sheetBody"></div></div></div>
+<div class="fab" id="fab"></div>
+
+<script>
+/* ============ utilidades ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = (arr, seed) => { const a = arr.slice(); let s = seed || 7; for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const hash = str => { let h = 0; for (const c of str) h = (h * 31 + c.charCodeAt(0)) % 100000; return h + 3; };
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+/* ============ datos sintéticos (no son de DiDi) ============ */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const DRIVERS = [
+  [101,'Ana','CDMX','2026-09-02','auto','activo'],[102,'Luis','CDMX','2026-09-10','auto','activo'],
+  [103,'Sofía','Monterrey','2026-09-15','moto','activo'],[104,'Diego','Guadalajara','2026-09-20','auto','inactivo'],
+  [105,'Carla','CDMX','2026-10-01','auto','activo'],[106,'Jorge','Monterrey','2026-10-05','auto','activo'],
+  [107,'Paola','Guadalajara','2026-10-12','moto','activo'],[108,'Raúl','CDMX','2026-10-20','auto','inactivo'],
+  [109,'Elena','Monterrey','2026-11-01','auto','activo'],[110,'Iván','Guadalajara','2026-11-03','auto','activo'],
+  [111,'Mónica','CDMX','2026-11-10','moto','activo'],[112,'Tomás',null,'2026-11-15','auto','activo']
+];
+const COUNTS = {101:7,102:6,103:5,104:2,105:6,106:5,107:4,108:1,109:4,110:3,111:0,112:2};
+const R = rng(42), TRIPS = [], HOURS = [];
+let tid = 1001;
+for (const d of DRIVERS) {
+  const n = COUNTS[d[0]];
+  const start = d[3].startsWith('2026-11') ? +d[3].slice(8) + 1 : 1;
+  const days = []; for (let i = 0; i < n; i++) days.push(start + Math.floor(R() * (31 - start)));
+  days.sort((a, b) => a - b);
+  for (const day of days) {
+    const canc = R() < 0.18, dist = +(2 + R() * 14).toFixed(1);
+    TRIPS.push([tid++, d[0], '2026-11-' + String(day).padStart(2, '0'), canc ? 'cancelled' : 'completed', canc ? null : Math.round(35 + dist * 13 + R() * 30), canc ? null : dist]);
+  }
+  for (const day of [...new Set(days)]) HOURS.push([d[0], '2026-11-' + String(day).padStart(2, '0'), +(2 + R() * 7).toFixed(1)]);
+}
+TRIPS.push([...TRIPS[11]]); /* fila duplicada a propósito */
+const TABLES = {
+  drivers: { cols: ['driver_id','name','city','signup_date','vehicle_type','status'], types: ['INTEGER','TEXT','TEXT','TEXT','TEXT','TEXT'], rows: DRIVERS, desc: 'Un conductor registrado por fila.' },
+  trips: { cols: ['trip_id','driver_id','trip_date','status','fare_mxn','distance_km'], types: ['INTEGER','INTEGER','TEXT','TEXT','REAL','REAL'], rows: TRIPS, desc: 'Un viaje solicitado por fila. status: completed o cancelled. fare_mxn y distance_km son NULL si se canceló.' },
+  online_hours: { cols: ['driver_id','day','hours'], types: ['INTEGER','TEXT','REAL'], rows: HOURS, desc: 'Horas conectado por conductor y día.' }
+};
+
+/* ============ motor SQL (sql.js) ============ */
+let DB = null, sqlState = 'cargando';
+function loadSQL(local) {
+  if (local === undefined) local = location.protocol !== 'file:' && !/claude|claudeusercontent/.test(location.hostname);
+  const base = local ? 'vendor/' : 'https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/';
+  const s = document.createElement('script');
+  s.src = base + 'sql-wasm.js';
+  s.onload = () => { window.initSqlJs({ locateFile: f => base + f }).then(SQL => {
+    DB = new SQL.Database();
+    for (const [name, t] of Object.entries(TABLES)) {
+      DB.run('CREATE TABLE ' + name + ' (' + t.cols.map((c, i) => c + ' ' + t.types[i]).join(', ') + ')');
+      const st = DB.prepare('INSERT INTO ' + name + ' VALUES (' + t.cols.map(() => '?').join(',') + ')');
+      for (const r of t.rows) st.run(r);
+      st.free();
+    }
+    sqlState = 'listo'; refreshStatus();
+  }).catch(() => { if (local) return loadSQL(false); sqlState = 'error'; refreshStatus(); }); };
+  s.onerror = () => { if (local) return loadSQL(false); sqlState = 'error'; refreshStatus(); };
+  document.body.appendChild(s);
+}
+function refreshStatus() { document.querySelectorAll('[data-sqlstatus]').forEach(el => { el.className = 'status ' + (sqlState === 'listo' ? 'on' : sqlState === 'error' ? 'off' : ''); el.innerHTML = '<i></i>' + (sqlState === 'listo' ? 'Motor SQL listo: tus consultas corren sobre datos reales de práctica' : sqlState === 'error' ? 'No cargó el motor SQL; se revisará solo el texto' : 'Cargando motor SQL...'); }); }
+function runSQL(q) { const r = DB.exec(q); return r.length ? r[r.length - 1] : { columns: [], values: [] }; }
+const normV = v => v === null ? 'NULL' : typeof v === 'number' ? String(Math.round(v * 100) / 100) : String(v);
+function sameResult(a, b, ordered) {
+  if (a.columns.length !== b.columns.length) return { ok: false, why: 'Tu resultado tiene ' + a.columns.length + ' columna(s) y se esperan ' + b.columns.length + '.' };
+  const ka = a.values.map(r => r.map(normV).join('|')), kb = b.values.map(r => r.map(normV).join('|'));
+  if (ka.length !== kb.length) return { ok: false, why: 'Tu resultado tiene ' + ka.length + ' fila(s) y se esperan ' + kb.length + '.' };
+  if (!ordered) { ka.sort(); kb.sort(); }
+  for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return { ok: false, why: ordered ? 'Las filas coinciden en número pero no en valores u orden.' : 'Mismo número de filas, pero algunos valores no coinciden.' };
+  return { ok: true };
+}
+function sqlHint(msg) {
+  const m = msg.toLowerCase();
+  if (m.includes('ambiguous column')) return 'Esa columna existe en dos tablas. Antepón el alias: <code>t.status</code> o <code>d.status</code>.';
+  if (m.includes('no such column')) return 'Esa columna no existe con ese nombre. Revisa las tablas (botón de base de datos arriba).';
+  if (m.includes('no such table')) return 'Esa tabla no existe. Las tablas son drivers, trips y online_hours.';
+  if (m.includes('misuse of aggregate')) return 'Usaste COUNT, SUM o AVG dentro de WHERE. Las condiciones sobre agregados van en HAVING, después de GROUP BY.';
+  if (m.includes('syntax error')) return 'Error de sintaxis. Revisa comas entre columnas, comillas simples en los textos y el orden: SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY.';
+  if (m.includes('incomplete input')) return 'La consulta quedó incompleta: revisa paréntesis y que no falte nada al final.';
+  return '';
+}
+function tableHTML(r, cap, max) {
+  if (!r.columns.length) return '<p class="note">La consulta corrió pero no devolvió filas.</p>';
+  const rows = r.values.slice(0, max || 30);
+  return '<div class="res"><table>' + (cap ? '<caption>' + esc(cap) + '</caption>' : '') + '<thead><tr>' + r.columns.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + rows.map(v => '<tr>' + v.map(x => '<td class="' + (typeof x === 'number' ? 'n' : '') + '">' + esc(normV(x)) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' + (r.values.length > rows.length ? '<p class="note">Mostrando ' + rows.length + ' de ' + r.values.length + ' filas.</p>' : '');
+}
+
+/* ============ resaltado de código ============ */
+const SQLKW = new Set('SELECT FROM WHERE AND OR NOT GROUP BY ORDER HAVING JOIN LEFT INNER RIGHT ON AS COUNT SUM AVG MIN MAX DISTINCT CASE WHEN THEN ELSE END IS NULL IN BETWEEN LIKE LIMIT WITH OVER PARTITION ROW_NUMBER LAG LEAD RANK DESC ASC ROUND USING CAST'.split(' '));
+const PYKW = new Set('import from as def return for in if else elif and or not True False None print lambda with'.split(' '));
+function hl(src, lang) {
+  const re = lang === 'sql' ? /('[^'\n]*'?)|(--[^\n]*)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w]*)|([\s\S])/g : /('[^'\n]*'?|"[^"\n]*"?)|(#[^\n]*)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w]*)|([\s\S])/g;
+  return String(src).replace(re, (m, s, c, n, w, o) => {
+    if (s) return '<span class="k3">' + esc(s) + '</span>';
+    if (c) return '<span class="k4">' + esc(c) + '</span>';
+    if (n) return '<span class="k2">' + esc(n) + '</span>';
+    if (w) { if (lang === 'sql' ? SQLKW.has(w.toUpperCase()) : PYKW.has(w)) return '<span class="k1">' + esc(w) + '</span>'; if (lang === 'py' && /^(pd|np|df|drivers|trips|online_hours)$/.test(w)) return '<span class="k5">' + esc(w) + '</span>'; return esc(w); }
+    return esc(o);
+  });
+}
+
+/* ============ detector de errores típicos en inglés ============ */
+const ERR = [
+  [/\bI have (\d+) years( old)?\b/i, 'I have 23 years', 'I am 23 (years old)', 'La edad va con "to be", no con "have".'],
+  [/\bexplain me\b/i, 'explain me', 'explain to me', '"Explain" necesita "to" antes de la persona.'],
+  [/\bpeople is\b/i, 'people is', 'people are', '"People" es plural.'],
+  [/\bdepends? of\b/i, 'depends of', 'depends on', 'En inglés es "depend on".'],
+  [/\b(make|made|do|did) (a|the|some) questions?\b/i, 'make a question', 'ask a question', 'Las preguntas se "ask", no se "make".'],
+  [/\bassist(ed|ing)? to\b/i, 'assist to', 'attend', '"Assist" es ayudar; "asistir a" es "attend".'],
+  [/\bI am agree\b/i, 'I am agree', 'I agree', '"Agree" ya es verbo; no lleva "am".'],
+  [/\binformations\b/i, 'informations', 'information', '"Information" no tiene plural.'],
+  [/\bdatas\b/i, 'datas', 'data', '"Data" no lleva s.'],
+  [/\bmore (better|easier|faster|bigger)\b/i, 'more better', 'better', 'El comparativo ya está en la palabra.'],
+  [/\bI (am|'m) (working|studying|living) (here |at \w+ |in \w+ )?since\b/i, "I'm working since", "I've been working since", 'Con "since" se usa present perfect: "I have been working".'],
+  [/\b(actually),? I (work|am working|study|live)\b/i, 'Actually I work', 'Currently I work', '"Actually" significa "en realidad". "Actualmente" es "currently".'],
+  [/\b(didn't|did not|don't|doesn't) \w+ed\b/i, "didn't automated", "didn't automate", 'Después de did/do/does el verbo va en forma base.'],
+  [/\bI realiz(ed|e) (a|an|the) (project|analysis|report|dashboard|model)\b/i, 'I realized a project', 'I did / I built a project', '"Realize" es "darse cuenta". "Realizar" es "do", "carry out" o "build".'],
+  [/\bin base (to|of)\b/i, 'in base to', 'based on', 'La expresión es "based on".'],
+  [/\bwin experience\b/i, 'win experience', 'gain experience', 'La experiencia se "gain", no se "win".'],
+  [/\bstay in contact\b/i, 'stay in contact', 'stay in touch', 'Lo natural es "stay in touch".'],
+  [/\b(I|we) (am|are) (\d+|three|two|four|five) (persons|peoples)\b/i, 'persons', 'people', 'El plural natural de "person" es "people".']
+];
+function englishErrors(text) { const out = []; for (const [re, bad, good, why] of ERR) { const m = text.match(re); if (m) out.push({ found: m[0], bad, good, why }); } return out; }
+
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+/* ============ voz (TTS) ============ */
+function speak(text) { try { const s = window.speechSynthesis; if (!s) return false; s.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9; const v = s.getVoices().find(v => /en[-_]US/i.test(v.lang)); if (v) u.voice = v; s.speak(u); return true; } catch (e) { return false; } }
+</script>
+
+<script>
+{
+/* ============ contenido ============ */
+const M = window.MODS = {
+sql: { name: 'SQL', color: 'var(--sql)', hex: '#7cd4ff', desc: 'Pasa de entender consultas a escribirlas solo. Cada escalón usa las mismas tablas: drivers, trips y online_hours.',
+  levels: [['Leer', 'Lee la consulta y predice qué devuelve. Si aciertas aquí, ya reconoces; los siguientes escalones son para producir.'], ['Ordenar', 'Arrastra las cláusulas al orden correcto. Ojo: hay piezas que sobran. Toca una pieza para moverla sin arrastrar.'], ['Completar', 'Llena los huecos arrastrando o tocando las piezas. Toca un hueco lleno para vaciarlo.'], ['Escribir', 'Escribe la consulta completa. Corre sobre la base real de práctica y se compara con el resultado esperado, no con el texto.'], ['Chuleta', '']],
+  ex: [
+  { id:'s1', lvl:0, t:'mc', title:'El orden en que SQL piensa', prompt:'Escribes en un orden, pero el motor ejecuta en otro. ¿Cuál es el orden real de ejecución?', opts:['SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY','FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY','FROM → SELECT → WHERE → GROUP BY → ORDER BY → HAVING','WHERE → FROM → GROUP BY → SELECT → HAVING → ORDER BY'], a:1, why:'Primero junta las tablas (FROM/JOIN), filtra filas (WHERE), agrupa (GROUP BY), filtra grupos (HAVING), elige columnas (SELECT) y al final ordena. Por eso no puedes usar en WHERE un alias que creaste en SELECT.' },
+  { id:'s2', lvl:0, t:'mc', title:'Una fila por grupo', code:'SELECT city, COUNT(*) AS conductores\nFROM drivers\nGROUP BY city;', lang:'sql', prompt:'¿Qué devuelve?', opts:['Una fila por conductor con su ciudad','Una fila por ciudad con cuántos conductores tiene, incluida una fila para la ciudad NULL','Una sola fila con el total de conductores','Solo las ciudades que no son NULL'], a:1, why:'GROUP BY city colapsa a una fila por valor distinto de city. NULL también forma su propio grupo: Tomás no tiene ciudad y aparece como una fila con city NULL.' },
+  { id:'s3', lvl:0, t:'mc', title:'WHERE contra HAVING', code:"SELECT driver_id, COUNT(*) AS viajes\nFROM trips\nWHERE status = 'completed'\nGROUP BY driver_id\nHAVING COUNT(*) >= 4;", lang:'sql', prompt:'¿Qué hace cada filtro?', opts:['Los dos filtran filas antes de agrupar','WHERE quita viajes cancelados antes de agrupar; HAVING deja solo conductores con 4 o más completados','HAVING filtra viajes y WHERE filtra conductores','Da error porque no se puede usar WHERE y HAVING juntos'], a:1, why:'WHERE actúa sobre filas individuales (viajes). HAVING actúa sobre el resultado de cada grupo (conductor), por eso puede usar COUNT(*).' },
+  { id:'s4', lvl:0, t:'mc', title:'LEFT JOIN y los que no tienen nada', code:'SELECT d.name, COUNT(t.trip_id) AS viajes\nFROM drivers d\nLEFT JOIN trips t ON d.driver_id = t.driver_id\nGROUP BY d.name;', lang:'sql', prompt:'Mónica no tiene viajes. ¿Qué pasa con ella?', opts:['No aparece','Aparece con viajes = 0','Aparece con viajes = 1','Aparece con viajes = NULL'], a:1, why:'LEFT JOIN conserva a todos los de la izquierda; a Mónica le llegan columnas de trips en NULL. COUNT(t.trip_id) no cuenta NULL, así que da 0. Con COUNT(*) daría 1, porque cuenta la fila.' },
+  { id:'s5', lvl:0, t:'mc', title:'COUNT(*) contra COUNT(columna)', code:'SELECT COUNT(*), COUNT(fare_mxn)\nFROM trips;', lang:'sql', prompt:'¿Por qué los dos números son distintos?', opts:['Porque COUNT(fare_mxn) suma las tarifas','Porque COUNT(fare_mxn) no cuenta las filas donde fare_mxn es NULL (viajes cancelados)','Porque COUNT(*) cuenta columnas','Son iguales siempre'], a:1, why:'COUNT(columna) ignora los NULL. Es una forma rápida de saber cuántos valores faltan: COUNT(*) - COUNT(columna).' },
+  { id:'s6', lvl:0, t:'mc', title:'Tasa con CASE WHEN', code:"SELECT AVG(CASE WHEN status = 'cancelled' THEN 1.0 ELSE 0 END) AS tasa\nFROM trips;", lang:'sql', prompt:'¿Qué significa el número que sale?', opts:['El número total de cancelaciones','La proporción de viajes cancelados, entre 0 y 1','El promedio de tarifas canceladas','Siempre da 0 o 1'], a:1, why:'Conviertes cada viaje en 1 (cancelado) o 0 (no). El promedio de ceros y unos es la proporción. Este truco sirve para cualquier tasa.' },
+  { id:'s7', lvl:0, t:'mc', title:'ROW_NUMBER: numerar dentro de cada grupo', code:'SELECT driver_id, trip_date,\n  ROW_NUMBER() OVER (PARTITION BY driver_id ORDER BY trip_date) AS rn\nFROM trips;', lang:'sql', prompt:'¿Qué indica rn = 1?', opts:['El viaje más caro de cada conductor','El primer viaje de cada conductor por fecha','El primer viaje de toda la tabla','El conductor con más viajes'], a:1, why:'PARTITION BY reinicia la numeración en cada conductor y ORDER BY decide qué va primero. A diferencia de GROUP BY, no colapsa filas: cada viaje conserva su fila.' },
+  { id:'s8', lvl:1, t:'order', title:'Conductores por ciudad, de más a menos', prompt:'Arma la consulta: cuántos conductores hay por ciudad, ordenado de mayor a menor.', lang:'sql', pieces:['SELECT city, COUNT(*) AS conductores','FROM drivers','GROUP BY city','ORDER BY conductores DESC'], extra:['WHERE COUNT(*) > 2'] },
+  { id:'s9', lvl:1, t:'order', title:'Viajes completados en CDMX', prompt:'Trae trip_id y tarifa de los viajes completados de conductores de CDMX.', lang:'sql', pieces:['SELECT t.trip_id, t.fare_mxn','FROM trips t','JOIN drivers d ON t.driver_id = d.driver_id',"WHERE d.city = 'CDMX'","AND t.status = 'completed'"], extra:['GROUP BY d.city'], alts:[['SELECT t.trip_id, t.fare_mxn','FROM trips t','JOIN drivers d ON t.driver_id = d.driver_id',"WHERE t.status = 'completed'","AND d.city = 'CDMX'"]] },
+  { id:'s10', lvl:1, t:'order', title:'Ciudades que ingresan más de 1,000', prompt:'Ingreso de viajes completados por ciudad, solo ciudades con más de 1,000 MXN.', lang:'sql', pieces:['SELECT d.city, SUM(t.fare_mxn) AS ingreso','FROM trips t','JOIN drivers d ON t.driver_id = d.driver_id',"WHERE t.status = 'completed'",'GROUP BY d.city','HAVING SUM(t.fare_mxn) > 1000'], extra:['WHERE SUM(t.fare_mxn) > 1000'] },
+  { id:'s11', lvl:1, t:'order', title:'Conductores que nunca han viajado', prompt:'Encuentra conductores sin ningún viaje (patrón anti-join).', lang:'sql', pieces:['SELECT d.driver_id, d.name','FROM drivers d','LEFT JOIN trips t ON d.driver_id = t.driver_id','WHERE t.trip_id IS NULL'], extra:['WHERE t.trip_id = NULL','JOIN trips t ON d.driver_id = t.driver_id'] },
+  { id:'s12', lvl:1, t:'order', title:'Promedio de viajes con CTE', prompt:'Primero cuenta viajes completados por conductor y luego promedia esos conteos.', lang:'sql', pieces:['WITH por_conductor AS (','SELECT driver_id, COUNT(*) AS viajes','FROM trips',"WHERE status = 'completed'",'GROUP BY driver_id',')','SELECT AVG(viajes) FROM por_conductor'], extra:['ORDER BY viajes'] },
+  { id:'s13', lvl:1, t:'order', title:'Numerar viajes por conductor', prompt:'Numera los viajes de cada conductor del más antiguo al más reciente.', lang:'sql', pieces:['SELECT driver_id, trip_date,','ROW_NUMBER() OVER (','PARTITION BY driver_id','ORDER BY trip_date',') AS rn','FROM trips'], extra:['GROUP BY driver_id'] },
+  { id:'s14', lvl:2, t:'fill', title:'Contar por grupo', lang:'sql', tpl:'SELECT city, __(*) AS n\nFROM drivers\n__ BY city;', ans:['COUNT','GROUP'], extra:['SUM','ORDER','HAVING'] },
+  { id:'s15', lvl:2, t:'fill', title:'Tasa de cancelación', lang:'sql', tpl:"SELECT AVG(CASE WHEN status = 'cancelled' THEN __ ELSE __ END) AS tasa\nFROM trips;", ans:['1.0','0'], extra:['NULL','status','COUNT(*)'] },
+  { id:'s16', lvl:2, t:'fill', title:'Conservar a todos los conductores', lang:'sql', tpl:'SELECT d.name, COUNT(t.trip_id) AS viajes\nFROM drivers d\n__ JOIN trips t __ d.driver_id = t.driver_id\nGROUP BY d.name;', ans:['LEFT','ON'], extra:['INNER','WHERE','USING'] },
+  { id:'s17', lvl:2, t:'fill', title:'Filtrar grupos', lang:'sql', tpl:'SELECT driver_id, COUNT(*) AS viajes\nFROM trips\nGROUP BY driver_id\n__ COUNT(*) >= 5;', ans:['HAVING'], extra:['WHERE','AND'] },
+  { id:'s18', lvl:2, t:'fill', title:'Horas totales por conductor', lang:'sql', tpl:'SELECT driver_id, __(hours) AS total_horas\nFROM online_hours\nGROUP BY __\nORDER BY total_horas __;', ans:['SUM','driver_id','DESC'], extra:['COUNT','day','ASC'], why:'Con ASC el orden sería de menos a más; para ver primero a quien más se conecta va DESC.' },
+  { id:'s19', lvl:2, t:'fill', title:'Viaje anterior con LAG', lang:'sql', tpl:'SELECT driver_id, trip_date,\n  __(trip_date) OVER (PARTITION BY __ ORDER BY trip_date) AS anterior\nFROM trips;', ans:['LAG','driver_id'], extra:['ROW_NUMBER','city','MAX'], why:'LAG trae el valor de la fila anterior dentro de la partición. Con él calculas días entre viajes, la base para definir churn.' },
+  { id:'s20', lvl:2, t:'fill', title:'Rango de fechas', lang:'sql', tpl:"SELECT COUNT(*)\nFROM trips\nWHERE trip_date __ '2026-11-01' __ '2026-11-15';", ans:['BETWEEN','AND'], extra:['IN','OR','LIKE'] },
+  { id:'s21', lvl:3, t:'write', title:'Conductores por tipo de vehículo', prompt:'¿Cuántos conductores hay por <b>vehicle_type</b>? Dos columnas: tipo y conteo.', sol:'SELECT vehicle_type, COUNT(*) AS conductores\nFROM drivers\nGROUP BY vehicle_type;', hints:['Es una sola tabla: drivers.','Necesitas COUNT(*) y GROUP BY.'] },
+  { id:'s22', lvl:3, t:'write', title:'Viajes completados por ciudad', prompt:'Cuenta los viajes <b>completados</b> por <b>ciudad del conductor</b>. Dos columnas: city y viajes.', sol:"SELECT d.city, COUNT(*) AS viajes\nFROM trips t\nJOIN drivers d ON t.driver_id = d.driver_id\nWHERE t.status = 'completed'\nGROUP BY d.city;", hints:['La ciudad está en drivers y el estado en trips: necesitas un JOIN.','Ambas tablas tienen una columna status: usa t.status.'] },
+  { id:'s23', lvl:3, t:'write', title:'Tasa de cancelación por conductor', prompt:'Para cada conductor con viajes: <b>driver_id</b> y su <b>tasa de cancelación</b> como proporción entre 0 y 1.', sol:"SELECT driver_id,\n  AVG(CASE WHEN status = 'cancelled' THEN 1.0 ELSE 0 END) AS tasa\nFROM trips\nGROUP BY driver_id\nORDER BY tasa DESC;", hints:['Usa el truco de CASE WHEN dentro de AVG.','Pon 1.0 y no 1: en algunos motores 1/0 enteros redondean.'] },
+  { id:'s24', lvl:3, t:'write', title:'Conductores sin viajes', prompt:'Lista <b>driver_id</b> y <b>name</b> de quienes no tienen ningún viaje.', sol:'SELECT d.driver_id, d.name\nFROM drivers d\nLEFT JOIN trips t ON d.driver_id = t.driver_id\nWHERE t.trip_id IS NULL;', hints:['LEFT JOIN desde drivers.','Se compara con IS NULL, nunca con = NULL.'] },
+  { id:'s25', lvl:3, t:'write', title:'Quién ingresó más de 500', prompt:'Ingreso total de viajes completados por conductor, solo quienes superan 500 MXN. Columnas: driver_id e ingreso.', sol:"SELECT driver_id, SUM(fare_mxn) AS ingreso\nFROM trips\nWHERE status = 'completed'\nGROUP BY driver_id\nHAVING SUM(fare_mxn) > 500;", hints:['El filtro de completados va en WHERE.','El filtro sobre la suma va en HAVING.'] },
+  { id:'s26', lvl:3, t:'write', title:'Primer viaje de cada conductor', prompt:'Para cada conductor con viajes: <b>driver_id</b> y la <b>fecha de su primer viaje</b>. Vale MIN o ROW_NUMBER.', sol:'SELECT driver_id, MIN(trip_date) AS primer_viaje\nFROM trips\nGROUP BY driver_id;', hints:['La forma corta: MIN(trip_date) con GROUP BY.','La forma con ventana: ROW_NUMBER en una CTE y luego WHERE rn = 1.'] },
+  { id:'s27', lvl:3, t:'write', title:'Reto: viajes y horas sin duplicar', prompt:'Por conductor: <b>driver_id</b>, <b>viajes completados</b> y <b>horas conectado totales</b>. Solo conductores con al menos un viaje completado.', sol:"WITH v AS (\n  SELECT driver_id, COUNT(*) AS viajes\n  FROM trips WHERE status = 'completed'\n  GROUP BY driver_id\n), h AS (\n  SELECT driver_id, SUM(hours) AS horas\n  FROM online_hours GROUP BY driver_id\n)\nSELECT v.driver_id, v.viajes, h.horas\nFROM v JOIN h ON v.driver_id = h.driver_id;", hints:['Si unes trips con online_hours directo, cada viaje se cruza con cada día: las horas se multiplican.','Agrega cada tabla por separado (dos CTE) y luego únelas.'] }
+  ] },
+py: { name: 'Python', color: 'var(--py)', hex: '#ffcf6b', desc: 'Lo mínimo de pandas para una prueba de analista: leer, filtrar, agrupar, unir y ordenar. Mismas tablas que en SQL, ahora como DataFrames.',
+  levels: [['Leer', 'Lee el código y predice qué hace.'], ['Ordenar', 'Arrastra las líneas al orden correcto. Sobra una.'], ['Completar', 'Llena los huecos con la pieza correcta.'], ['Escribir', 'Escribe el código. Se revisa la estructura y, si quieres, lo ejecutas con Python real dentro de la página.'], ['Chuleta', '']],
+  ex: [
+  { id:'p1', lvl:0, t:'mc', title:'groupby + count', code:"trips.groupby('driver_id')['trip_id'].count()", lang:'py', prompt:'¿Qué devuelve?', opts:['Un DataFrame con todas las columnas','Una Serie: índice driver_id y número de viajes de cada uno','El número total de viajes','Una lista de driver_id'], a:1, why:'Es el equivalente de SELECT driver_id, COUNT(trip_id) ... GROUP BY driver_id. El resultado es una Serie con driver_id como índice; con .reset_index() la vuelves tabla.' },
+  { id:'p2', lvl:0, t:'mc', title:'Filtrar filas', code:"completados = trips[trips['status'] == 'completed']", lang:'py', prompt:'¿Qué guarda completados?', opts:['True o False','Solo las filas de trips cuyo status es completed','La columna status','Un error: falta .filter()'], a:1, why:"La parte de adentro, trips['status'] == 'completed', crea una Serie de True/False. Al ponerla entre corchetes te quedas con las filas True. Es el WHERE de pandas." },
+  { id:'p3', lvl:0, t:'mc', title:'El error más común al filtrar', code:"trips[trips['status'] == 'completed' and trips['fare_mxn'] > 100]", lang:'py', prompt:'¿Qué pasa?', opts:['Funciona igual que en SQL','Da error: con Series se usa & y cada condición va entre paréntesis','Devuelve solo la primera fila','Ignora la segunda condición'], a:1, why:"and no sabe comparar Series completas. Lo correcto: trips[(trips['status'] == 'completed') & (trips['fare_mxn'] > 100)]. Para OR se usa |." },
+  { id:'p4', lvl:0, t:'mc', title:"merge con how='left'", code:"base = drivers.merge(trips, on='driver_id', how='left')", lang:'py', prompt:'¿Qué pasa con Mónica, que no tiene viajes?', opts:['Desaparece','Aparece una vez con las columnas de trips en NaN','Aparece duplicada','Da error'], a:1, why:"Es el LEFT JOIN de pandas. Sin how, merge hace inner y la pierdes. Luego base[base['trip_id'].isna()] te da a los que no han viajado." },
+  { id:'p5', lvl:0, t:'mc', title:'Varias métricas a la vez', code:"trips.groupby('driver_id').agg(\n    viajes=('trip_id', 'count'),\n    ingreso=('fare_mxn', 'sum')\n)", lang:'py', prompt:'¿Qué obtienes?', opts:['Una Serie con dos valores','Un DataFrame por conductor con columnas viajes e ingreso','Dos DataFrames','Error de sintaxis'], a:1, why:'Es la agregación con nombre: nombre_nuevo=(columna, función). Equivale a varias funciones en el mismo SELECT con GROUP BY.' },
+  { id:'p6', lvl:0, t:'mc', title:'Proporciones rápidas', code:"trips['status'].value_counts(normalize=True)", lang:'py', prompt:'¿Qué muestra?', opts:['Cuántos viajes hay de cada estado','La proporción de cada estado (suman 1)','Los estados únicos','La moda'], a:1, why:'Sin normalize da conteos; con normalize=True da proporciones. Es la forma más rápida de ver una tasa de cancelación.' },
+  { id:'p7', lvl:0, t:'mc', title:'Revisar nulos', code:'trips.isna().sum()', lang:'py', prompt:'¿Qué devuelve?', opts:['El total de filas','Cuántos valores faltantes tiene cada columna','Las filas con nulos','True si hay algún nulo'], a:1, why:'isna() marca True donde falta un valor y sum() cuenta los True por columna. Es de lo primero que corres al recibir datos.' },
+  { id:'p8', lvl:1, t:'order', title:'Primer vistazo a un archivo', prompt:'Ordena: importar, leer, ver las primeras filas y revisar tipos.', lang:'py', block:true, pieces:['import pandas as pd',"df = pd.read_csv('trips.csv')",'df.head()','df.info()'], extra:["df = pd.read('trips.csv')"] },
+  { id:'p9', lvl:1, t:'order', title:'Ingreso por ciudad', prompt:'Filtra completados, une con conductores, agrupa por ciudad y ordena.', lang:'py', block:true, pieces:["completados = trips[trips['status'] == 'completed']","con_ciudad = completados.merge(drivers, on='driver_id')","resumen = con_ciudad.groupby('city')['fare_mxn'].sum()",'resumen.sort_values(ascending=False)'], extra:["resumen = trips.groupby('city')['fare_mxn'].sum()"] },
+  { id:'p10', lvl:1, t:'order', title:'Top 3 en cancelación', prompt:'Crea una columna 0/1, promedia por conductor y muestra los 3 más altos.', lang:'py', block:true, pieces:["trips['cancelado'] = (trips['status'] == 'cancelled').astype(int)","tasa = trips.groupby('driver_id')['cancelado'].mean()",'tasa.sort_values(ascending=False).head(3)'], extra:["tasa = trips['cancelado'].sum()"] },
+  { id:'p11', lvl:1, t:'order', title:'Quién no ha viajado', prompt:'Anti-join en pandas.', lang:'py', block:true, pieces:["base = drivers.merge(trips, on='driver_id', how='left')","sin_viajes = base[base['trip_id'].isna()]","sin_viajes[['driver_id', 'name']]"], extra:["base = drivers.merge(trips, on='driver_id')"] },
+  { id:'p12', lvl:1, t:'order', title:'Viajes por semana', prompt:'Convierte la fecha, saca la semana y cuenta.', lang:'py', block:true, pieces:["trips['trip_date'] = pd.to_datetime(trips['trip_date'])","trips['semana'] = trips['trip_date'].dt.isocalendar().week","trips.groupby('semana')['trip_id'].count()"], extra:["trips['semana'] = trips['trip_date'].week"] },
+  { id:'p13', lvl:1, t:'order', title:'Tu primera función', prompt:'Define una función que calcule la tasa de cancelación y úsala. La sangría cuenta.', lang:'py', block:true, pieces:['def tasa_cancelacion(df):',"    return (df['status'] == 'cancelled').mean()",'print(tasa_cancelacion(trips))'], extra:["return (df['status'] == 'cancelled').mean()"] },
+  { id:'p14', lvl:2, t:'fill', title:'Ingreso por conductor', lang:'py', tpl:"trips.__('driver_id')['fare_mxn'].__()", ans:['groupby','sum'], extra:['merge','filter','head'] },
+  { id:'p15', lvl:2, t:'fill', title:'Unir conservando a todos', lang:'py', tpl:"drivers.merge(trips, __='driver_id', __='left')", ans:['on','how'], extra:['by','join','key'] },
+  { id:'p16', lvl:2, t:'fill', title:'Dos condiciones', lang:'py', tpl:"trips[(trips['status'] == 'completed') __ (trips['fare_mxn'] > 100)]", ans:['&'], extra:['and','&&','+'] },
+  { id:'p17', lvl:2, t:'fill', title:'Contar faltantes', lang:'py', tpl:"trips['fare_mxn'].__().__()", ans:['isna','sum'], extra:['dropna','count','null'], why:'isna marca faltantes y sum cuenta los True. dropna().count() daría lo contrario: los que sí tienen valor.' },
+  { id:'p18', lvl:2, t:'fill', title:'Agregación con nombre', lang:'py', tpl:"trips.groupby('driver_id').__(\n    viajes=('trip_id', '__'),\n    ingreso=('fare_mxn', 'sum')\n)", ans:['agg','count'], extra:['apply','len','total'] },
+  { id:'p19', lvl:2, t:'fill', title:'Proporción por categoría', lang:'py', tpl:"drivers['city'].__(normalize=__)", ans:['value_counts','True'], extra:['unique','groupby','False'] },
+  { id:'p20', lvl:2, t:'fill', title:'Los 5 viajes más caros', lang:'py', tpl:"trips.sort_values('fare_mxn', __=False).__(5)", ans:['ascending','head'], extra:['descending','tail','reverse'] },
+  { id:'p21', lvl:3, t:'write', title:'Leer y mirar', prompt:"Lee <b>drivers.csv</b> en una variable llamada drivers y muestra las primeras 5 filas.", sol:"import pandas as pd\ndrivers = pd.read_csv('drivers.csv')\ndrivers.head()", must:[[/import\s+pandas\s+as\s+pd/, 'Importar pandas como pd'], [/drivers\s*=\s*pd\.read_csv\(\s*['"]drivers\.csv['"]\s*\)/, "Leer con pd.read_csv('drivers.csv') y guardarlo en drivers"], [/\.head\(\s*(5)?\s*\)/, 'Mostrar con .head()']] },
+  { id:'p22', lvl:3, t:'write', title:'Conductores por ciudad', prompt:'Cuántos conductores hay en cada ciudad (DataFrame drivers).', sol:"drivers['city'].value_counts()", must:[[/drivers/, 'Usar el DataFrame drivers'], [/city/, 'Trabajar con la columna city'], [/value_counts\(|groupby\(.*city.*\)\s*(\[.*\])?\s*\.(count|size)\(/s, 'Contar con value_counts() o groupby + count/size']] },
+  { id:'p23', lvl:3, t:'write', title:'Solo completados', prompt:'Guarda en <b>completados</b> los viajes con status completed y muestra cuántas filas quedaron.', sol:"completados = trips[trips['status'] == 'completed']\nlen(completados)", must:[[/completados\s*=/, 'Guardar en completados'], [/\[\s*trips\s*(\[\s*['"]status['"]\s*\]|\.status)\s*==\s*['"]completed['"]\s*\]/, "Filtrar con trips[trips['status'] == 'completed']"], [/len\(\s*completados\s*\)|completados\.shape/, 'Contar filas con len() o .shape']] },
+  { id:'p24', lvl:3, t:'write', title:'Ingreso por conductor, ordenado', prompt:'Ingreso total (fare_mxn) por conductor, de mayor a menor.', sol:"trips.groupby('driver_id')['fare_mxn'].sum().sort_values(ascending=False)", must:[[/groupby\(\s*['"]driver_id['"]\s*\)/, "Agrupar con groupby('driver_id')"], [/fare_mxn/, 'Usar fare_mxn'], [/\.sum\(\)/, 'Sumar con .sum()'], [/sort_values\(.*ascending\s*=\s*False/s, 'Ordenar con sort_values(ascending=False)']] },
+  { id:'p25', lvl:3, t:'write', title:'Unir sin perder a nadie', prompt:'Une drivers con trips conservando a todos los conductores, y guarda el resultado en <b>base</b>.', sol:"base = drivers.merge(trips, on='driver_id', how='left')", must:[[/base\s*=/, 'Guardar en base'], [/drivers\.merge\(\s*trips|pd\.merge\(\s*drivers\s*,\s*trips/, 'drivers a la izquierda, trips a la derecha'], [/on\s*=\s*['"]driver_id['"]/, "Unir con on='driver_id'"], [/how\s*=\s*['"]left['"]/, "Conservar a todos con how='left'"]] },
+  { id:'p26', lvl:3, t:'write', title:'Tasa de cancelación por ciudad', prompt:'Calcula la tasa de cancelación por ciudad. Pista: necesitas unir antes de agrupar.', sol:"base = trips.merge(drivers[['driver_id', 'city']], on='driver_id')\nbase['cancelado'] = base['status'] == 'cancelled'\nbase.groupby('city')['cancelado'].mean()", must:[[/merge\(/, 'Unir trips con drivers'], [/['"]cancelled['"]/, 'Comparar contra cancelled'], [/groupby\(\s*['"]city['"]\s*\)/, "Agrupar con groupby('city')"], [/\.mean\(\)/, 'Promediar el 0/1 con .mean()']] },
+  { id:'p27', lvl:3, t:'write', title:'Faltantes y duplicados', prompt:'Muestra cuántos nulos tiene cada columna de trips y cuántas filas duplicadas hay.', sol:"print(trips.isna().sum())\nprint(trips.duplicated().sum())", must:[[/isna\(\)\.sum\(\)|isnull\(\)\.sum\(\)/, 'Nulos por columna con isna().sum()'], [/duplicated\(.*\)\.sum\(\)/s, 'Duplicados con duplicated().sum()']] }
+  ] },
+en: { name: 'Inglés', color: 'var(--en)', hex: '#ff8d7a', desc: 'No necesitas fluidez general: necesitas frases armadas para la entrevista y corregir los errores que delatan traducción del español.',
+  levels: [['Errores', 'Toca la palabra que está mal. Son errores típicos de quien piensa en español.'], ['Ordenar', 'Arrastra las palabras para armar la oración. Sobra una.'], ['Completar', 'Elige la palabra que suena natural en una entrevista.'], ['Hablar', 'Escribe tu respuesta, revísala y luego dila en voz alta con el cronómetro. Escucha el modelo para copiar el ritmo.'], ['Frases', '']],
+  ex: [
+  { id:'e1', lvl:0, t:'fix', title:'Tu edad', words:['I','have','23','years','old.'], bad:1, fixed:'I am 23 years old.', why:'La edad usa "to be": I am 23.' },
+  { id:'e2', lvl:0, t:'fix', title:'Pedir que te expliquen', words:['Can','you','explain','me','the','process?'], bad:3, fixed:'Can you explain the process to me?', why:'"Explain" no lleva a la persona directo: explain something to someone.' },
+  { id:'e3', lvl:0, t:'fix', title:'Desde cuándo trabajas', words:['I','am working','at','Veolia','since','2025.'], bad:1, fixed:'I have been working at Veolia since 2025.', why:'Algo que empezó en el pasado y sigue: present perfect continuous con since.' },
+  { id:'e4', lvl:0, t:'fix', title:'Depende', words:['It','depends','of','the','data.'], bad:2, fixed:'It depends on the data.', why:'Siempre "depend on".' },
+  { id:'e5', lvl:0, t:'fix', title:'Realizar', words:['I','realized','a','dashboard','in','Power BI.'], bad:1, fixed:'I built a dashboard in Power BI.', why:'"Realize" es darse cuenta. Para trabajo: built, created, developed, did.' },
+  { id:'e6', lvl:0, t:'fix', title:'Información', words:['The','informations','was','incomplete.'], bad:1, fixed:'The information was incomplete.', why:'"Information" no tiene plural.' },
+  { id:'e7', lvl:0, t:'fix', title:'Estar de acuerdo', words:['I','am','agree','with','that','approach.'], bad:1, fixed:'I agree with that approach.', why:'"Agree" ya es el verbo. No lleva am.' },
+  { id:'e8', lvl:0, t:'fix', title:'Actualmente', words:['Actually','I','work','as','a','data','analyst','intern.'], bad:0, fixed:'Currently, I work as a data analyst intern.', why:'"Actually" es "en realidad". "Actualmente" es currently.' },
+  { id:'e9', lvl:0, t:'fix', title:'Pasado negativo', words:['I','didn\'t','automated','the','report.'], bad:2, fixed:"I didn't automate the report.", why:'Después de didn\'t el verbo va en forma base.' },
+  { id:'e10', lvl:0, t:'fix', title:'Hacer una pregunta', words:['We','made','a','question','to','the','client.'], bad:1, fixed:'We asked the client a question.', why:'Las preguntas se "ask".' },
+  { id:'e11', lvl:0, t:'fix', title:'La gente', words:['The','people','is','very','collaborative.'], bad:2, fixed:'The people are very collaborative.', why:'"People" es plural.' },
+  { id:'e12', lvl:0, t:'fix', title:'Asistir a', words:['I','assisted','the','weekly','meeting.'], bad:1, fixed:'I attended the weekly meeting.', why:'"Assist" es ayudar. Asistir a una junta es attend.' },
+  { id:'e13', lvl:1, t:'order', title:'Tu automatización', prompt:'Arma la oración.', pieces:['I','automated','a','monthly','report','that','used','to','take','several','hours.'], extra:['realized'], word:true },
+  { id:'e14', lvl:1, t:'order', title:'Tu herramienta principal', prompt:'Arma la oración.', pieces:['My','main','tool','for','cleaning','data','is','pandas.'], extra:['principal'], word:true },
+  { id:'e15', lvl:1, t:'order', title:'Diseñar el A/B', prompt:'Arma la oración.', pieces:['I','would','split','drivers','randomly','into','two','groups.'], extra:['will'], word:true },
+  { id:'e16', lvl:1, t:'order', title:'Pregunta para ellos', prompt:'Arma la pregunta.', pieces:['Could','you','tell','me','more','about','the','team?'], extra:['explain'], word:true },
+  { id:'e17', lvl:1, t:'order', title:'El reto', prompt:'Arma la oración.', pieces:['The','biggest','challenge','was','that','the','data','was','messy.'], extra:['more'], word:true },
+  { id:'e18', lvl:1, t:'order', title:'Definir churn', prompt:'Arma la oración.', pieces:['A','churned','driver','has','no','trips','in','thirty','days.'], extra:['lost'], word:true },
+  { id:'e19', lvl:1, t:'order', title:'El resultado', prompt:'Arma la oración.', pieces:['As','a','result,','the','team','saved','time','every','month.'], extra:['win'], word:true },
+  { id:'e20', lvl:2, t:'fill', title:'Tu carrera', word:true, tpl:"I'm currently __ my degree in Data Science, and I __ graduate in June 2027.", ans:['finishing','will'], extra:['making','am going'] },
+  { id:'e21', lvl:2, t:'fill', title:'Tu responsabilidad', word:true, tpl:'At Veolia, I was __ for keeping the sales pipeline up to date.', ans:['responsible'], extra:['encharged','in charge'] },
+  { id:'e22', lvl:2, t:'fill', title:'Contar pasos', word:true, tpl:'First, I cleaned the data. __, I joined the tables. __, I built the dashboard.', ans:['Then','Finally'], extra:['Actually','At the end'] },
+  { id:'e23', lvl:2, t:'fill', title:'Hablar de un resultado', word:true, tpl:'The bonus __ reactivation by four points __ the control group.', ans:['increased','compared to'], extra:['raised up','versus of'] },
+  { id:'e24', lvl:2, t:'fill', title:'Cuando no estás seguro', word:true, tpl:"I'm not sure, but I __ start by checking __ the data is complete.", ans:['would','whether'], extra:['will','that'] },
+  { id:'e25', lvl:2, t:'fill', title:'Pedir repetición', word:true, tpl:'Sorry, could you __ the question? I want to make sure I understand it __.', ans:['repeat','correctly'], extra:['repeat again','good'] },
+  { id:'e26', lvl:2, t:'fill', title:'Lo que hiciste con SQL', word:true, tpl:'I __ SQL to __ data from our CRM.', ans:['used','extract'], extra:['realized','take out'] },
+  { id:'e27', lvl:3, t:'speak', title:'Tell me about yourself', min:60, ctx:'La primera pregunta de casi toda entrevista. 45 a 60 segundos.', frame:[['Hoy','Quién eres y qué estudias, cuándo te gradúas.'],['Lo que haces','Tu trabajo en Veolia con 2 o 3 cosas concretas.'],['Por qué aquí','Por qué te interesa el equipo de conductores de DiDi.']], model:"I'm Omar, a Data Science for Business student at Universidad Rosario Castellanos, and I'll graduate in June 2027. Since July 2025, I've been working as a data analyst intern at Veolia, in the business development team for Latin America and Iberia. I clean and analyze our sales pipeline data from Salesforce, I build dashboards, and I automate monthly reports with Apps Script. I'm interested in this role because I want to work with large operational data and see how an analysis changes a real decision, like how to bring inactive drivers back to the platform.", keys:[[/\b(I'm|I am)\b/i, 'Te presentas'], [/\bgraduat/i, 'Dices cuándo te gradúas'], [/\bsince\b|\bfor (\w+ )?(months|years)\b/i, 'Dices desde cuándo trabajas'], [/\b(because|interested|why)\b/i, 'Explicas por qué este puesto']] },
+  { id:'e28', lvl:3, t:'speak', title:'A process you automated', min:60, ctx:'Te la preguntaron dos veces. Necesita cuatro partes: problema, antes, qué construiste, resultado. Usa tu caso real del reporte Won/Lost.', frame:[['Problema','Qué se hacía a mano y por qué era un problema.'],['Qué construiste','La herramienta y qué hace paso a paso.'],['Resultado','Qué cambió: tiempo, errores, consistencia. Solo cifras reales.']], model:"Every month, the team built a Won and Lost report by hand. Someone copied the opportunities from our database into one tab per country, and we often found duplicates and inconsistent segment names. I wrote a script in Apps Script that filters the last month by close date, creates the country tabs automatically, removes duplicates, and fills a summary with only closed won and closed lost deals. As a result, the report is ready in minutes instead of a full afternoon, and the numbers are consistent across countries.", note:'La frase "in minutes instead of a full afternoon" es un ejemplo: cámbiala por el tiempo real antes de decirla.', keys:[[/\b(by hand|manually)\b/i, 'Explicas cómo era antes'], [/\b(script|automat|built|wrote|created)\w*/i, 'Dices qué construiste'], [/\b(as a result|now|so|result)\b/i, 'Cierras con el resultado'], [/\b(minutes|hours|errors?|duplicates?|consistent)\b/i, 'Das un efecto concreto']] },
+  { id:'e29', lvl:3, t:'speak', title:'Design an A/B test', min:60, ctx:'Te preguntaron cómo actuarías ante un escenario A/B. Respuesta en orden: objetivo, grupos, chequeos, comparación, costo.', frame:[['Métrica','Qué vas a medir y en qué ventana.'],['Grupos','Aleatorio: control sin bono, tratamiento con bono.'],['Comparar','Diferencia, significancia y costo por conductor reactivado.']], model:"First, I would define the main metric, for example the share of inactive drivers who complete at least one trip in the next fourteen days. Then I would randomly split eligible drivers into two groups: a control group with no bonus and a treatment group with the bonus. Before looking at results, I would check that the split is close to fifty-fifty and that both groups are similar. At the end, I would compare the reactivation rate between groups, check if the difference is statistically significant, and calculate the cost per reactivated driver.", keys:[[/\bcontrol\b/i, 'Mencionas grupo control'], [/\brandom/i, 'Dices que la asignación es aleatoria'], [/\b(metric|rate|measure)\b/i, 'Defines la métrica'], [/\bsignifican/i, 'Hablas de significancia'], [/\bcost\b/i, 'Consideras el costo']] },
+  { id:'e30', lvl:3, t:'speak', title:'Define a churned driver', min:45, ctx:'No hay respuesta única. Lo que evalúan es que justifiques el umbral con datos.', frame:[['Depende','De qué tan seguido maneja un conductor típico.'],['Cómo lo decides','Distribución de días entre viajes.'],['Validación','Cuántos regresan solos después del umbral.']], model:"It depends on how often drivers usually drive. I would look at the distribution of days between trips. If most active drivers drive at least once a week, a driver with no trips in thirty days is probably churned. Then I would validate the definition by checking how many of those drivers come back without any incentive. If many come back, the threshold is too short.", keys:[[/\bdepends? on\b/i, 'Dices de qué depende'], [/\bdistribution|days between\b/i, 'Usas la distribución de días'], [/\bcome back|return/i, 'Validas con quién regresa']] },
+  { id:'e31', lvl:3, t:'speak', title:'A project with SQL and Python', min:45, ctx:'Usa solo lo que de verdad hiciste. Si dudas de un detalle, déjalo fuera: te pueden preguntar más.', frame:[['Contexto','Qué pregunta querías responder.'],['Herramientas','Qué hiciste con SQL y qué con Python.'],['Resultado','Qué encontraste o qué decisión ayudó a tomar.']], model:"In my data observatory project, I wanted to understand unpaid care work in Mexico using INEGI microdata. I used SQL-style joins and filters to combine the survey tables, and Python with pandas to clean the data, create indicators and compare groups. The main result was a set of indicators that showed which groups spend more hours on care work, and I published them on a website.", note:'Revisa que cada parte sea cierta para tu proyecto antes de usarla.', keys:[[/\bSQL\b/, 'Mencionas SQL'], [/\b(Python|pandas)\b/, 'Mencionas Python'], [/\b(result|found|showed|helped)\b/i, 'Dices el resultado']] },
+  { id:'e32', lvl:3, t:'speak', title:'When you do not know', min:30, ctx:'Quedarte callado es peor que pensar en voz alta. Practica esta salida hasta que sea automática.', frame:[['Honestidad','No lo has hecho directamente.'],['Pensar en voz alta','Cómo lo abordarías.'],['Primer paso','Qué harías primero.']], model:"That's a good question. I haven't worked with that directly, but let me think out loud. I would start by checking what data we have and how it is defined, and then I would try a simple version first.", keys:[[/\bhaven't|have not\b/i, 'Reconoces lo que no sabes'], [/\bthink\b/i, 'Pides un momento para pensar'], [/\b(start|first)\b/i, 'Propones un primer paso']] },
+  { id:'e33', lvl:3, t:'speak', title:'Questions for them', min:25, ctx:'Lleva dos preguntas preparadas. Escribe al menos dos y que terminen en signo de interrogación.', frame:[['El día a día','Cómo es una semana del becario.'],['Éxito','Cómo miden un buen desempeño.'],['Herramientas','Qué usan todos los días.']], model:'What does a typical week look like for an intern on the driver team? How do you measure success in the first three months? Which tools does the team use every day: SQL, Python or dashboards?', keys:[[/\?[\s\S]*\?/, 'Escribiste al menos dos preguntas'], [/\b(What|How|Which|Could)\b/, 'Empiezas con palabra interrogativa']] }
+  ] },
+an: { name: 'Análisis', color: 'var(--an)', hex: '#c9b2ff', desc: 'Lo que pasa antes de escribir la consulta: entender la pregunta, conocer la base, revisar calidad y luego decidir qué medir.',
+  levels: [['Proceso', 'El orden para atacar cualquier pregunta con datos.'], ['Primera consulta', 'Ante una base nueva, ¿qué corres primero?'], ['Casos', 'Preguntas de negocio como las de la entrevista.'], ['Explora', 'Explora la base real de práctica: encontrarás un duplicado y un nulo escondidos.'], ['Checklist', '']],
+  ex: [
+  { id:'a1', lvl:0, t:'order', title:'Del problema a la decisión', prompt:'Ordena los pasos de un análisis. Arrastra o toca.', block:true, pieces:['Entender la pregunta de negocio y la decisión que se va a tomar','Revisar qué tablas y columnas existen','Identificar el grano: qué representa una fila','Revisar calidad: nulos, duplicados, rangos de fechas','Definir la métrica exacta (numerador, denominador, periodo)','Escribir la consulta','Validar el resultado contra un número conocido','Comunicar la conclusión y qué hacer con ella'], extra:[] },
+  { id:'a2', lvl:0, t:'mc', title:'Antes de calcular un promedio', prompt:'Te piden "el ingreso promedio por conductor en noviembre". ¿Qué aclaras antes de escribir nada?', opts:['Nada: es un AVG(fare_mxn)','Si cuentan solo viajes completados, si incluyen conductores sin viajes (cuentan como 0) y si es promedio por conductor o por viaje','Qué color usar en la gráfica','Si usar Python o SQL'], a:1, why:'AVG(fare_mxn) es promedio por viaje, no por conductor. Y si incluyes a quien no viajó, el promedio baja. Tres definiciones posibles, tres números distintos: pregunta antes de calcular.' },
+  { id:'a3', lvl:0, t:'mc', title:'El grano de trips', prompt:'En la tabla trips, ¿qué representa una fila?', opts:['Un conductor','Un viaje completado','Un viaje solicitado, completado o cancelado','Un día de un conductor'], a:2, why:'Si piensas que solo hay completados, todas tus tasas y sumas salen mal. El grano decide qué significa COUNT(*).' },
+  { id:'a4', lvl:0, t:'mc', title:'Validar el resultado', prompt:'Tu consulta dice que el ingreso de noviembre fue 3 veces el de octubre. ¿Qué haces?', opts:['Lo reporto: los datos no mienten','Busco una causa de datos antes de reportarlo: JOIN que duplica filas, días faltantes en octubre o filtros distintos','Lo divido entre 3','Borro la consulta'], a:1, why:'Un cambio enorme casi siempre es un error de datos antes que un fenómeno real. El sospechoso número uno es un JOIN que multiplica filas.' },
+  { id:'a5', lvl:1, t:'mc', title:'Tabla nueva', prompt:'Te dan acceso a una tabla que nunca has visto. ¿Qué corres primero?', opts:['Un modelo de regresión','SELECT * ... LIMIT 10 y SELECT COUNT(*): ver forma y tamaño','Un GROUP BY con todas las columnas','DROP TABLE para empezar limpio'], a:1, why:'Primero ves cómo lucen las filas y cuántas hay. Con eso sabes si una consulta posterior que devuelve 10 millones tiene sentido.' },
+  { id:'a6', lvl:1, t:'mc', title:'¿Hay duplicados?', prompt:'¿Cómo detectas trip_id repetidos?', opts:['SELECT DISTINCT * FROM trips','SELECT trip_id, COUNT(*) FROM trips GROUP BY trip_id HAVING COUNT(*) > 1','SELECT MAX(trip_id) FROM trips','SELECT * FROM trips ORDER BY trip_id'], a:1, why:'Agrupas por la llave que debería ser única y te quedas con las que aparecen más de una vez.' },
+  { id:'a7', lvl:1, t:'mc', title:'¿Qué periodo cubren los datos?', prompt:'Quieres saber si tienes el mes completo.', opts:['SELECT MIN(trip_date), MAX(trip_date) FROM trips','SELECT trip_date FROM trips LIMIT 1','SELECT COUNT(trip_date) FROM trips','SELECT AVG(trip_date) FROM trips'], a:0, why:'Si el máximo es el 20 y comparas contra un mes completo, todo parece una caída. Mejor aún: cuenta viajes por día para ver huecos.' },
+  { id:'a8', lvl:1, t:'mc', title:'¿Qué valores hay?', prompt:'Antes de filtrar por status, ¿qué revisas?', opts:["Que siempre diga 'completed'","SELECT status, COUNT(*) FROM trips GROUP BY status","El tipo de dato de trip_id","Nada"], a:1, why:"Así descubres si hay 'Completed', 'completed ' con espacio u otros estados. Un filtro mal escrito no da error: solo devuelve menos filas." },
+  { id:'a9', lvl:1, t:'mc', title:'¿Cuántos nulos?', prompt:'¿Cómo cuentas conductores sin ciudad?', opts:["SELECT COUNT(*) FROM drivers WHERE city = NULL","SELECT COUNT(*) - COUNT(city) FROM drivers","SELECT COUNT(city) FROM drivers","SELECT city FROM drivers"], a:1, why:'= NULL nunca es verdadero en SQL: devuelve 0 aunque haya nulos. COUNT(*) - COUNT(city) funciona; también WHERE city IS NULL.' },
+  { id:'a10', lvl:2, t:'mc', title:'Cayeron los viajes', prompt:'Los viajes completados en Monterrey bajaron 15% la semana pasada. ¿Qué revisas primero?', opts:['Lanzar un bono de inmediato','Si es real: datos completos y semanas comparables. Luego descompones: ¿menos conductores activos o menos viajes por conductor?','Culpar a la competencia','Comparar con CDMX'], a:1, why:'Viajes = conductores activos × viajes por conductor. Saber cuál de los dos cayó cambia totalmente la acción: reactivar conductores o mejorar demanda y asignación.' },
+  { id:'a11', lvl:2, t:'mc', title:'¿El bono funcionó?', prompt:'200 conductores inactivos recibieron un bono y 30% volvió a manejar. ¿Funcionó?', opts:['Sí, 30% es alto','No se sabe: falta un grupo control. Si sin bono vuelve 25%, el efecto real es 5 puntos','No, 30% es bajo','Sí, si el bono fue caro'], a:1, why:'Sin control no separas el efecto del bono de los que habrían vuelto solos. Por eso no basta comparar antes y después.' },
+  { id:'a12', lvl:2, t:'mc', title:'Ingreso por hora', prompt:'Quieres el ingreso por hora conectada de la flota. ¿Cómo lo calculas?', opts:['Promedio de (ingreso / horas) de cada conductor','Suma de ingresos / suma de horas','Ingreso máximo / horas mínimas','Mediana de horas'], a:1, why:'Promediar cocientes da el mismo peso a quien se conectó 1 hora que a quien se conectó 100. Para la flota, suma sobre suma.' },
+  { id:'a13', lvl:2, t:'mc', title:'Promedio contra mediana', prompt:'Las horas conectadas por conductor tienen unos pocos con 80 horas y la mayoría con 10. ¿Qué reportas como "conductor típico"?', opts:['El promedio','La mediana, y además el percentil 90 para ver la cola','El máximo','La moda de las fechas'], a:1, why:'Con cola larga el promedio se jala hacia arriba y describe a nadie. La mediana describe al conductor de en medio.' },
+  { id:'a14', lvl:2, t:'mc', title:'Muestras pequeñas', prompt:'Una ciudad tiene 100% de finalización con 3 viajes y otra 85% con 500. ¿Qué concluyes?', opts:['La primera es la mejor','Con 3 viajes no se puede concluir nada; reporto el tamaño de muestra junto a cada tasa','La segunda tiene un problema grave','Promedio las dos'], a:1, why:'Una tasa sin su denominador engaña. Siempre muestra n al lado.' },
+  { id:'a15', lvl:2, t:'mc', title:'Definir churn', prompt:'¿Cómo eliges el umbral para decir que un conductor está perdido?', opts:['30 días porque es un mes','Miro la distribución de días entre viajes y elijo un umbral después del cual casi nadie regresa solo','El que diga mi jefe','7 días siempre'], a:1, why:'El umbral debe salir de los datos. Si muchos regresan solos después de 30 días, el umbral es corto y estarías pagando bonos a quien iba a volver.' },
+  { id:'a16', lvl:3, t:'write', title:'¿Hay filas repetidas?', prompt:'Compara el número de filas de trips contra el número de <b>trip_id distintos</b>. Dos columnas.', sol:'SELECT COUNT(*) AS filas, COUNT(DISTINCT trip_id) AS ids\nFROM trips;', hints:['COUNT(DISTINCT columna) cuenta valores únicos.'], then:{ prompt:'Si filas es mayor que ids, ¿qué significa?', opts:['Que hay viajes cancelados','Que algún trip_id aparece más de una vez: hay duplicados','Que faltan conductores','Nada importante'], a:1, why:'Cada viaje debería aparecer una vez. Si no, todas tus sumas y conteos están inflados.' } },
+  { id:'a17', lvl:3, t:'write', title:'Encuentra el duplicado', prompt:'¿Qué <b>trip_id</b> aparece más de una vez y cuántas veces?', sol:'SELECT trip_id, COUNT(*) AS veces\nFROM trips\nGROUP BY trip_id\nHAVING COUNT(*) > 1;', hints:['GROUP BY trip_id y HAVING COUNT(*) > 1.'], then:{ prompt:'Encontraste el duplicado. ¿Qué haces?', opts:['Lo borro de la tabla sin avisar','Lo excluyo en mi análisis (DISTINCT o deduplicando), lo documento y aviso a quien mantiene los datos','Lo ignoro','Duplico los demás para que sea parejo'], a:1, why:'No modificas la fuente por tu cuenta. Limpias en tu consulta, documentas la regla y reportas el problema.' } },
+  { id:'a18', lvl:3, t:'write', title:'Conductores sin ciudad', prompt:'Trae todas las columnas de los conductores cuya <b>city</b> está vacía. Prueba primero con = NULL para ver qué pasa.', sol:'SELECT *\nFROM drivers\nWHERE city IS NULL;', hints:['= NULL no devuelve nada en SQL.','Usa IS NULL.'], then:{ prompt:'Vas a reportar viajes por ciudad. ¿Qué haces con este conductor?', opts:['Lo borro','Lo muestro como "Sin ciudad" y lo menciono en una nota','Le asigno CDMX porque es la más grande','Lo dejo fuera sin decir nada'], a:1, why:'Inventar la ciudad sesga el resultado y ocultarlo te deja sin explicación cuando alguien sume los totales.' } },
+  { id:'a19', lvl:3, t:'write', title:'¿Qué periodo cubren los viajes?', prompt:'Fecha mínima y máxima de trips.', sol:'SELECT MIN(trip_date) AS desde, MAX(trip_date) AS hasta\nFROM trips;', hints:['MIN y MAX funcionan con fechas en texto ISO (AAAA-MM-DD).'] },
+  { id:'a20', lvl:3, t:'write', title:'Finalización por ciudad, con su n', prompt:'Por ciudad del conductor: <b>city</b>, <b>tasa de viajes completados</b> (0 a 1) y <b>número de viajes</b>.', sol:"SELECT d.city,\n  AVG(CASE WHEN t.status = 'completed' THEN 1.0 ELSE 0 END) AS tasa,\n  COUNT(*) AS viajes\nFROM trips t\nJOIN drivers d ON t.driver_id = d.driver_id\nGROUP BY d.city;", hints:['Es el truco de CASE WHEN dentro de AVG, más un COUNT(*).','t.status, no status: drivers también tiene esa columna.'], then:{ prompt:'Mira tu resultado. ¿Por qué incluir el número de viajes junto a la tasa?', opts:['Por estética','Porque una tasa con pocos viajes es poco confiable y el lector necesita saberlo','Porque lo pide SQL','No hace falta'], a:1, why:'La fila de ciudad NULL tiene muy pocos viajes: su tasa puede ser 100% o 0% por puro azar.' } }
+  ] }
+};
+}
+</script>
+
+<script>
+{
+/* ============ chuletas ============ */
+const C = window.CHEATS = {};
+C.sql = `<div class="cheat"><h3>Orden en que se escribe</h3><p><code>SELECT</code> → <code>FROM</code> → <code>JOIN ... ON</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>ORDER BY</code> → <code>LIMIT</code></p>
+<h3>Orden en que se ejecuta</h3><p><code>FROM/JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>ORDER BY</code> → <code>LIMIT</code></p>
+<h3>Plantillas que más vas a usar</h3><table class="stack"><thead><tr><th>Quiero</th><th>Patrón</th></tr></thead><tbody>
+<tr><td>Contar por grupo</td><td><code>SELECT g, COUNT(*) FROM t GROUP BY g</code></td></tr>
+<tr><td>Una tasa</td><td><code>AVG(CASE WHEN cond THEN 1.0 ELSE 0 END)</code></td></tr>
+<tr><td>Filtrar grupos</td><td><code>GROUP BY g HAVING COUNT(*) &gt; 5</code></td></tr>
+<tr><td>Los que no tienen</td><td><code>LEFT JOIN b ON ... WHERE b.id IS NULL</code></td></tr>
+<tr><td>Primero de cada grupo</td><td><code>ROW_NUMBER() OVER (PARTITION BY g ORDER BY fecha)</code> y luego <code>WHERE rn = 1</code></td></tr>
+<tr><td>Valor anterior</td><td><code>LAG(fecha) OVER (PARTITION BY g ORDER BY fecha)</code></td></tr>
+<tr><td>Pasos encadenados</td><td><code>WITH a AS (...), b AS (...) SELECT ...</code></td></tr></tbody></table>
+<h3>Tipos de JOIN</h3><p><b>JOIN</b> (inner): solo filas que coinciden en ambas. <b>LEFT JOIN</b>: todas las de la izquierda; si no hay pareja, NULL. Peligro: si la tabla derecha tiene varias filas por llave, la izquierda se multiplica.</p>
+<h3>Trampas</h3><ul><li><code>= NULL</code> nunca funciona: usa <code>IS NULL</code>.</li><li>Agregados en WHERE dan error: van en HAVING.</li><li>Columna con el mismo nombre en dos tablas: pon el alias.</li><li>Un filtro de la tabla derecha en WHERE convierte el LEFT JOIN en inner; ponlo en el ON.</li></ul>
+<h3>Cómo escribir una consulta desde cero</h3><ol><li>¿Qué tabla tiene la fila que cuento? Eso va en FROM.</li><li>¿Necesito columnas de otra tabla? JOIN.</li><li>¿Qué filas no quiero? WHERE.</li><li>¿"Por" algo? GROUP BY ese algo.</li><li>Escribe el SELECT al final, cuando ya sabes qué hay.</li></ol></div>`;
+C.py = `<div class="cheat"><h3>SQL a pandas</h3><table class="stack"><thead><tr><th>SQL</th><th>pandas</th></tr></thead><tbody>
+<tr><td><code>SELECT a, b</code></td><td><code>df[['a', 'b']]</code></td></tr>
+<tr><td><code>WHERE x = 'v'</code></td><td><code>df[df['x'] == 'v']</code></td></tr>
+<tr><td><code>WHERE c1 AND c2</code></td><td><code>df[(c1) &amp; (c2)]</code></td></tr>
+<tr><td><code>GROUP BY g ... COUNT</code></td><td><code>df.groupby('g')['id'].count()</code></td></tr>
+<tr><td>Varias métricas</td><td><code>df.groupby('g').agg(n=('id', 'count'), s=('x', 'sum'))</code></td></tr>
+<tr><td><code>HAVING COUNT(*) &gt; 5</code></td><td><code>r = ...count(); r[r &gt; 5]</code></td></tr>
+<tr><td><code>LEFT JOIN</code></td><td><code>a.merge(b, on='k', how='left')</code></td></tr>
+<tr><td><code>ORDER BY x DESC</code></td><td><code>df.sort_values('x', ascending=False)</code></td></tr>
+<tr><td><code>LIMIT 5</code></td><td><code>.head(5)</code></td></tr>
+<tr><td><code>IS NULL</code></td><td><code>df['x'].isna()</code></td></tr>
+<tr><td><code>COUNT(DISTINCT x)</code></td><td><code>df['x'].nunique()</code></td></tr>
+<tr><td><code>CASE WHEN</code></td><td><code>np.where(cond, 1, 0)</code> o <code>(cond).astype(int)</code></td></tr>
+<tr><td><code>ROW_NUMBER</code></td><td><code>df.sort_values('f').groupby('g').cumcount() + 1</code></td></tr>
+<tr><td><code>LAG</code></td><td><code>df.groupby('g')['f'].shift(1)</code></td></tr></tbody></table>
+<h3>Primeros 5 comandos con datos nuevos</h3><ol><li><code>df.head()</code></li><li><code>df.shape</code></li><li><code>df.info()</code></li><li><code>df.isna().sum()</code></li><li><code>df.duplicated().sum()</code></li></ol>
+<h3>Fechas</h3><p><code>pd.to_datetime(df['f'])</code> y luego <code>.dt.day</code>, <code>.dt.month</code>, <code>.dt.isocalendar().week</code>. Diferencia en días: <code>(f2 - f1).dt.days</code>.</p>
+<h3>Trampas</h3><ul><li><code>and</code>/<code>or</code> no funcionan con Series: <code>&amp;</code>/<code>|</code> con paréntesis.</li><li>merge sin <code>how</code> es inner: pierdes filas sin pareja.</li><li>groupby devuelve el grupo como índice: <code>.reset_index()</code> para volverlo columna.</li><li>Las operaciones no cambian el DataFrame si no reasignas: <code>df = df.dropna()</code>.</li></ul></div>`;
+C.en = `<div class="cheat"><h3>Frases de rescate</h3><p class="note">Toca el botón para escucharlas. Repite cada una en voz alta tres veces.</p><div id="phrases"></div>
+<h3>Conectores para contar una historia</h3><p>First, ... Then, ... After that, ... As a result, ... In the end, ...</p>
+<h3>Verbos para tu trabajo</h3><table class="stack"><thead><tr><th>En vez de</th><th>Di</th></tr></thead><tbody><tr><td>I realized a dashboard</td><td>I built / created a dashboard</td></tr><tr><td>I made an analysis</td><td>I did / ran / carried out an analysis</td></tr><tr><td>I won experience</td><td>I gained experience</td></tr><tr><td>I was encharged of</td><td>I was responsible for / in charge of</td></tr><tr><td>I assisted to meetings</td><td>I attended meetings</td></tr><tr><td>Actually I work</td><td>Currently, I work</td></tr></tbody></table>
+<h3>Números al hablar</h3><p>"fifteen percent", "four percentage points", "around a hundred thousand records", "twice as many", "half of the drivers".</p></div>`;
+C.an = `<div class="cheat"><h3>Checklist antes de consultar</h3><ol><li><b>La pregunta:</b> ¿qué decisión se tomará con el número?</li><li><b>Las tablas:</b> ¿dónde está cada dato y cómo se unen?</li><li><b>El grano:</b> ¿qué es una fila? ¿Qué cuenta COUNT(*)?</li><li><b>Calidad:</b> nulos, duplicados, valores raros, rango de fechas.</li><li><b>La métrica:</b> numerador, denominador, periodo y población.</li><li><b>La consulta:</b> por pasos, con CTE si hace falta.</li><li><b>Validación:</b> ¿cuadra con un total conocido? ¿El JOIN multiplicó filas?</li><li><b>Conclusión:</b> qué pasó, qué tan seguro estás y qué recomiendas.</li></ol>
+<h3>Métricas de conductores</h3><table class="stack"><thead><tr><th>Métrica</th><th>Definición</th></tr></thead><tbody><tr><td>Activo</td><td>Al menos un viaje completado en el periodo</td></tr><tr><td>Activación</td><td>Registrados que completan su primer viaje en N días / registrados</td></tr><tr><td>Retención semana k</td><td>Activos en la semana k / tamaño de la cohorte</td></tr><tr><td>Churn</td><td>Activos que pasan X días sin viajar; X sale de los datos</td></tr><tr><td>Reactivación</td><td>Perdidos que vuelven a completar un viaje / perdidos contactados</td></tr><tr><td>Cancelación</td><td>Cancelados / solicitados</td></tr><tr><td>Ingreso por hora</td><td>Suma de ingreso / suma de horas conectado</td></tr><tr><td>Costo por reactivado</td><td>Costo del incentivo / reactivados adicionales frente al control</td></tr></tbody></table>
+<h3>Descomponer un cambio</h3><p>Viajes = conductores activos × viajes por conductor. Ingreso = viajes × tarifa promedio. Cuando algo sube o baja, ve cuál factor se movió.</p>
+<h3>Cómo contar el resultado</h3><p>Una frase con el hallazgo, el número con su comparación, qué tan seguro estás y qué recomiendas. Ejemplo: "La reactivación subió 4 puntos frente al control (22% contra 18%, n = 2,000 por grupo); recomiendo lanzarlo en Monterrey antes de escalar."</p></div>`;
+window.PHRASES = [["Could you repeat the question, please?","¿Puede repetir la pregunta?"],["Let me think about that for a second.","Déjeme pensarlo un segundo."],["Just to make sure I understand, do you mean...?","Para asegurarme de que entiendo, ¿se refiere a...?"],["I'm not sure, but my approach would be...","No estoy seguro, pero mi enfoque sería..."],["I haven't done that directly, but I would start by...","No lo he hecho directamente, pero empezaría por..."],["In other words...","En otras palabras..."],["To sum up...","En resumen..."],["Could I answer in Spanish and summarize it in English?","¿Puedo responder en español y resumir en inglés?"],["That's a great question.","Muy buena pregunta."],["Sorry, I lost my train of thought. Let me start again.","Perdón, perdí la idea. Empiezo de nuevo."]];
+}
+</script>
+
+<script>
+{
+/* ============ estado ============ */
+const KEY = 'practica-tecnica-omar-v1';
+let P = { done: {}, last: null, day: {} };
+try { const raw = localStorage.getItem(KEY); if (raw) P = Object.assign(P, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+const MODS = window.MODS, ORDER = ['home', 'sql', 'py', 'en', 'an'];
+const HASH = { home: 'inicio', sql: 'sql', py: 'python', en: 'ingles', an: 'analisis' };
+const UNHASH = Object.fromEntries(Object.entries(HASH).map(([k, v]) => [v, k]));
+function mark(id, st) { const prev = P.done[id]; if (prev === 'ok') return; if (st === 'ok') { const d = today(); P.day[d] = (P.day[d] || 0) + 1; } if (st === 'ok' || !prev || (st === 'sol' && prev === 'try')) P.done[id] = st; save(); }
+const count = (mod, lvl) => { const ex = MODS[mod].ex.filter(e => lvl == null || e.lvl === lvl); return { ok: ex.filter(e => P.done[e.id] === 'ok').length, n: ex.length }; };
+let cur = { sec: 'home', lvl: 0, ex: null };
+
+/* ============ iconos ============ */
+const ICON = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-6.5L20 11v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>',
+  sql: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--sql)" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg>',
+  py: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--py)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>',
+  en: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--en)" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg>',
+  an: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--an)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 12V10M10.5 12V8M13 12v-3"/></svg>'
+};
+const SECNAME = { home: 'Inicio', sql: 'SQL', py: 'Python', en: 'Inglés', an: 'Análisis' };
+function renderNav() { $('#nav').innerHTML = ORDER.map(k => '<button data-sec="' + k + '"' + (cur.sec === k ? ' aria-current="page"' : '') + '>' + ICON[k] + '<span>' + SECNAME[k] + '</span></button>').join(''); }
+$('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-sec]'); if (b) go(b.dataset.sec); });
+const PALS = [['vino','Vino y oro','Fondo vino, acentos oro y rosa',['#2e0f20','#f2c14e','#ff8fb1','#8fd3ff']],['grafito','Grafito y lima','Gris carbón con lima y naranja',['#1d2126','#c6f04a','#ff9a4a','#7cc8ff']],['arena','Claro arena','Fondo claro, terracota y azul',['#f8f2e8','#c4552d','#2f6fa8','#a8730c']],['bosque','Bosque y menta','Verde profundo, coral y menta',['#0c2a1f','#ff8a7a','#6fe3a8','#ffd36e']]];
+let pal = 'vino'; try { pal = localStorage.getItem('querylab-pal') || 'vino'; } catch (e) {}
+const applyPal = () => { document.documentElement.dataset.pal = pal; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = PALS.find(x => x[0] === pal)[3][0]; };
+applyPal();
+$('#palBtn').addEventListener('click', () => {
+  $('#sheetTitle').textContent = 'Colores';
+  $('#sheetBody').innerHTML = '<p class="note">Se guarda en este navegador.</p><div class="pals">' + PALS.map(p => `<button class="palo" data-p="${p[0]}" aria-pressed="${p[0] === pal}"><span class="sw">${p[3].map(c => '<i style="background:' + c + '"></i>').join('')}</span><span><b>${p[1]}</b><small>${p[2]}</small></span></button>`).join('') + '</div>';
+  $('#sheet').classList.add('open');
+  $('#sheetBody').querySelector('.pals').addEventListener('click', ev => { const b = ev.target.closest('[data-p]'); if (!b) return; pal = b.dataset.p; try { localStorage.setItem('querylab-pal', pal); } catch (e) {} applyPal(); setAcc(); $('#sheetBody').querySelectorAll('.palo').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === pal)); });
+});
+function setAcc() { document.documentElement.style.setProperty('--acc', cur.sec === 'home' ? 'var(--coral)' : MODS[cur.sec].color); }
+function go(sec, lvl) { cur = { sec, lvl: lvl || 0, ex: null }; if (location.hash.slice(1) !== HASH[sec]) { try { history.replaceState(null, '', '#' + HASH[sec]); } catch (e) { location.hash = HASH[sec]; } } render(); window.scrollTo(0, 0); }
+window.addEventListener('hashchange', () => { const s = UNHASH[location.hash.slice(1)]; if (s && s !== cur.sec) go(s); });
+
+/* ============ inicio ============ */
+function greet() { const h = new Date().getHours(); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; }
+const QUOTES = ['Lo que se repite, se aprende.', 'Reconocer no es lo mismo que escribir. Escribe.', 'Diez minutos diarios le ganan a tres horas un domingo.', 'Equivocarte aquí es gratis.', 'Primero la pregunta, luego la consulta.'];
+function renderHome() {
+  const all = ['sql', 'py', 'en', 'an'];
+  const tot = all.reduce((a, m) => { const c = count(m); return { ok: a.ok + c.ok, n: a.n + c.n }; }, { ok: 0, n: 0 });
+  const td = P.day[today()] || 0, goal = 10, sol = Object.values(P.done).filter(v => v === 'sol').length;
+  const d = new Date(); const fecha = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('#view').innerHTML = `
+  <section class="card hero">
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><g fill="var(--ink)"><rect x="30" y="30" width="62" height="62" rx="18"/><rect x="108" y="30" width="62" height="62" rx="18"/><rect x="30" y="108" width="62" height="62" rx="18"/><rect x="108" y="108" width="62" height="62" rx="18"/></g></svg>
+    <h1>${greet()}, Omar</h1>
+    <div class="sub">${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))}</div>
+    <p class="quote">"${QUOTES[d.getDate() % QUOTES.length]}"</p>
+    <div class="lbl">Ejercicios resueltos</div>
+    <div class="big">${tot.ok}<small> de ${tot.n}</small></div>
+    <div class="lbl" style="margin-top:8px">Vistos con solución: ${sol} · Pendientes: ${tot.n - tot.ok}</div>
+  </section>
+  <section class="card goal">
+    <h3>Tu meta de hoy</h3>
+    <div class="n">${td} de ${goal} ejercicios</div>
+    <div class="bar"><i style="width:${Math.min(100, td / goal * 100)}%;background:var(--coral)"></i></div>
+    <p class="note">Solo cuentan los resueltos sin ver la solución.</p>
+  </section>
+  <section class="card rows">
+    ${all.map(m => { const c = count(m); return `<button class="r" data-go="${m}" style="--c:${MODS[m].color}"><span class="dot"></span><span>${MODS[m].name}</span><span class="v">${c.ok} / ${c.n}</span><span class="bar"><i style="width:${c.n ? c.ok / c.n * 100 : 0}%;background:${MODS[m].color}"></i></span></button>`; }).join('')}
+  </section>
+  <section class="card plan">
+    <h3 style="margin:0;font-size:20px">Plan para esta semana</h3>
+    <ol>
+      <li><b>Día 1.</b> SQL: Leer y Ordenar. Inglés: Errores.</li>
+      <li><b>Día 2.</b> SQL: Completar. Python: Leer. Di "Tell me about yourself" en voz alta tres veces.</li>
+      <li><b>Día 3.</b> SQL: Escribir 1 a 4. Python: Ordenar. Análisis: Proceso.</li>
+      <li><b>Día 4.</b> Python: Completar. Inglés: tu automatización y el A/B.</li>
+      <li><b>Día 5.</b> SQL: Escribir 5 a 7. Python: Escribir. Análisis: Explora.</li>
+      <li><b>Después.</b> Usa "Reto al azar": prioriza lo que no has resuelto.</li>
+    </ol>
+    <p class="note">Si un ejercicio de Escribir te bloquea, regresa un escalón y haz el mismo tema en Completar. Así se cierra la brecha entre leer y escribir.</p>
+  </section>
+  <p class="note" style="text-align:center;margin:18px 0 0">Query Lab · Datos de práctica sintéticos; no son de DiDi. Tu avance se guarda solo en este navegador.</p>`;
+  $('#view').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+  const lastOk = P.last && MODS[P.last.mod] && MODS[P.last.mod].ex[P.last.i];
+  $('#fab').innerHTML = `<button class="pill coral" id="fabCont"${lastOk ? '' : ' disabled'}>Continuar</button><button class="pill sky" id="fabRand">Reto al azar</button>`;
+  $('#fabCont').addEventListener('click', () => { if (lastOk) openEx(P.last.mod, P.last.i); });
+  $('#fabRand').addEventListener('click', randomEx);
+}
+function randomEx() {
+  const pool = []; for (const m of ['sql', 'py', 'en', 'an']) MODS[m].ex.forEach((e, i) => { if (P.done[e.id] !== 'ok') pool.push([m, i]); });
+  if (!pool.length) { for (const m of ['sql', 'py', 'en', 'an']) MODS[m].ex.forEach((e, i) => pool.push([m, i])); }
+  const [m, i] = pool[Math.floor(Math.random() * pool.length)]; openEx(m, i);
+}
+
+/* ============ módulo ============ */
+const TLBL = { mc: 'Opción múltiple', order: 'Ordenar', fill: 'Completar', write: 'Escribir', fix: 'Encuentra el error', speak: 'Responder' };
+const STLBL = { ok: 'Resuelto', sol: 'Con solución', try: 'Intentado' };
+function renderModule() {
+  const m = MODS[cur.sec], lv = cur.lvl, c = count(cur.sec);
+  const isCheat = lv === 4;
+  $('#view').innerHTML = `
+  <section class="card hero modhead" style="background:linear-gradient(160deg,color-mix(in srgb,${m.color} 22%,transparent),var(--glass) 70%)">
+    <h1>${m.name}</h1><p>${m.desc}</p>
+    <div class="row"><span class="lbl">Dominio</span><b>${c.ok} de ${c.n}</b></div>
+    <div class="bar" style="margin-top:8px"><i style="width:${c.ok / c.n * 100}%"></i></div>
+  </section>
+  <div class="tabs" role="tablist" style="margin-top:14px">${m.levels.map((l, i) => { const cc = i < 4 ? count(cur.sec, i) : null; return `<button class="tab" role="tab" data-lv="${i}" aria-selected="${i === lv}">${i < 4 ? (i + 1) + '. ' : ''}${l[0]}${cc ? '<span>' + cc.ok + '/' + cc.n + '</span>' : ''}</button>`; }).join('')}</div>
+  ${isCheat ? '<section class="card" id="cheat">' + window.CHEATS[cur.sec] + '</section>' : `<p class="lvintro">${m.levels[lv][1]}</p>
+  ${cur.sec === 'sql' || cur.sec === 'an' ? '<div class="status" data-sqlstatus></div>' : ''}
+  <div class="exlist">${m.ex.map((e, i) => e.lvl !== lv ? '' : `<button class="exi" data-i="${i}"><span class="num">${m.ex.filter((x, j) => x.lvl === lv && j <= i).length}</span><span><span class="t">${esc(e.title)}</span><br><span class="k">${TLBL[e.t]}</span></span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : '<span class="st">Nuevo</span>'}</button>`).join('')}</div>`}`;
+  $('#view').querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { cur.lvl = +t.dataset.lv; render(); }));
+  $('#view').querySelectorAll('.exi').forEach(b => b.addEventListener('click', () => openEx(cur.sec, +b.dataset.i)));
+  if (isCheat && cur.sec === 'en') { $('#phrases').innerHTML = window.PHRASES.map((p, i) => `<div class="phr"><div>${esc(p[0])}<small>${esc(p[1])}</small></div><button class="ib" data-say="${i}" aria-label="Escuchar">${SPK}</button></div>`).join(''); $('#phrases').addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) speak(window.PHRASES[+b.dataset.say][0]); }); }
+  refreshStatus();
+  const sameLv = m.ex.map((e, i) => [e, i]).filter(([e]) => e.lvl === lv);
+  const next = sameLv.find(([e]) => P.done[e.id] !== 'ok');
+  $('#fab').innerHTML = isCheat ? '' : `<button class="pill coral" id="fabStart"${next ? '' : ' disabled'}>${next ? 'Empezar donde voy' : 'Nivel completo'}</button><button class="pill sky" id="fabNext"${lv < 3 ? '' : ' disabled'}>Siguiente nivel</button>`;
+  if (!isCheat) { $('#fabStart').addEventListener('click', () => next && openEx(cur.sec, next[1])); $('#fabNext').addEventListener('click', () => { if (lv < 3) { cur.lvl = lv + 1; render(); window.scrollTo(0, 0); } }); }
+}
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+
+/* ============ ejercicio ============ */
+function openEx(mod, i) { cur = { sec: mod, lvl: MODS[mod].ex[i].lvl, ex: i }; P.last = { mod, i }; save(); if (location.hash.slice(1) !== HASH[mod]) { try { history.replaceState(null, '', '#' + HASH[mod]); } catch (e) {} } render(); window.scrollTo(0, 0); }
+function render() {
+  setAcc(); renderNav(); $('#secName').textContent = SECNAME[cur.sec];
+  if (cur.sec === 'home') return renderHome();
+  if (cur.ex == null) return renderModule();
+  renderExercise();
+}
+function renderExercise() {
+  const m = MODS[cur.sec], e = m.ex[cur.ex];
+  const sib = m.ex.map((x, i) => [x, i]).filter(([x]) => x.lvl === e.lvl), pos = sib.findIndex(([, i]) => i === cur.ex);
+  $('#view').innerHTML = `<button class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>${m.levels[e.lvl][0]}</button>
+  <section class="card ex"><div class="exhead"><span class="c">${TLBL[e.t]} · ${pos + 1} de ${sib.length}</span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : ''}</div>
+  <h2>${esc(e.title)}</h2><div id="body"></div><div id="fb"></div><div class="acts" id="acts"></div></section>`;
+  $('#back').addEventListener('click', () => { cur.ex = null; render(); });
+  const prev = sib[pos - 1], next = sib[pos + 1];
+  $('#fab').innerHTML = `<button class="pill ghost" id="fPrev"${prev ? '' : ' disabled'}>Anterior</button><button class="pill sky" id="fNext">${next ? 'Siguiente' : 'Terminar nivel'}</button>`;
+  $('#fPrev').addEventListener('click', () => prev && openEx(cur.sec, prev[1]));
+  $('#fNext').addEventListener('click', () => next ? openEx(cur.sec, next[1]) : (cur.ex = null, cur.lvl = Math.min(3, e.lvl + 1), render(), window.scrollTo(0, 0)));
+  ({ mc: rMC, order: rOrder, fill: rFill, write: rWrite, fix: rFix, speak: rSpeak })[e.t](e);
+}
+const fb = (ok, head, html) => { $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b class="h">${head}</b>${html || ''}</div>`; };
+const acts = html => { $('#acts').innerHTML = html; };
+const codeBlock = (src, lang) => '<pre class="code">' + hl(src, lang) + '</pre>';
+
+/* --- opción múltiple --- */
+function mcHTML(q, idp) { const ord = shuffle(q.opts.map((o, i) => i), hash(q.prompt)); return `<p class="prompt">${q.prompt}</p><div class="opts" id="${idp}">${ord.map(i => `<button class="opt" data-o="${i}">${/[=()\[\]']/.test(q.opts[i]) && q.opts[i].length < 90 ? '<code>' + esc(q.opts[i]) + '</code>' : esc(q.opts[i])}</button>`).join('')}</div>`; }
+function bindMC(q, idp, onDone) { const box = document.getElementById(idp); let first = true; box.addEventListener('click', ev => { const b = ev.target.closest('.opt'); if (!b) return; const o = +b.dataset.o, ok = o === q.a; b.classList.add(ok ? 'right' : 'wrong'); if (ok) box.querySelectorAll('.opt').forEach(x => x.disabled = true); onDone(ok, first); first = false; }); }
+function rMC(e) {
+  $('#body').innerHTML = (e.code ? codeBlock(e.code, e.lang) : '') + mcHTML(e, 'mcbox');
+  bindMC(e, 'mcbox', (ok, first) => { if (ok) { mark(e.id, first ? 'ok' : 'sol'); fb(true, first ? 'Correcto' : 'Ahora sí', '<p>' + e.why + '</p>'); } else { mark(e.id, 'try'); fb(false, 'No es esa', '<p>Vuelve a leer el código línea por línea y prueba otra opción.</p>'); } });
+}
+
+/* --- arrastrar y soltar (pointer events: funciona con dedo y mouse) --- */
+function dnd(root, api) {
+  let drag = null;
+  root.addEventListener('pointerdown', ev => {
+    const chip = ev.target.closest('.chip'); if (!chip || chip.disabled) return;
+    drag = { chip, x: ev.clientX, y: ev.clientY, moved: false, ghost: null, id: ev.pointerId };
+    try { chip.setPointerCapture(ev.pointerId); } catch (err) {}
+  });
+  root.addEventListener('pointermove', ev => {
+    if (!drag || ev.pointerId !== drag.id) return;
+    if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 7) return;
+    if (!drag.moved) { drag.moved = true; drag.ghost = drag.chip.cloneNode(true); drag.ghost.classList.add('dragghost'); drag.ghost.style.width = drag.chip.offsetWidth + 'px'; document.body.appendChild(drag.ghost); drag.chip.classList.add('placeholder'); }
+    drag.ghost.style.left = ev.clientX + 'px'; drag.ghost.style.top = ev.clientY + 'px';
+    root.querySelectorAll('.hot').forEach(z => z.classList.remove('hot'));
+    const t = targetAt(ev.clientX, ev.clientY); if (t) t.classList.add('hot');
+    ev.preventDefault();
+  });
+  const end = ev => {
+    if (!drag || ev.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    root.querySelectorAll('.hot').forEach(z => z.classList.remove('hot'));
+    if (d.ghost) d.ghost.remove();
+    d.chip.classList.remove('placeholder');
+    if (!d.moved) { api.tap(d.chip); return; }
+    const t = targetAt(ev.clientX, ev.clientY); if (t) api.drop(d.chip, t, ev.clientX, ev.clientY);
+  };
+  root.addEventListener('pointerup', end); root.addEventListener('pointercancel', ev => { if (drag && drag.ghost) drag.ghost.remove(); if (drag) drag.chip.classList.remove('placeholder'); drag = null; });
+  function targetAt(x, y) { const el = document.elementFromPoint(x, y); if (!el || !root.contains(el)) return null; return el.closest('.blank') || el.closest('.zone'); }
+}
+function insertIndex(zone, x, y, block) {
+  const chips = [...zone.querySelectorAll('.chip')];
+  for (let i = 0; i < chips.length; i++) { const r = chips[i].getBoundingClientRect(); if (block) { if (y < r.top + r.height / 2) return i; } else { if (y < r.top) return i; if (y <= r.bottom && x < r.left + r.width / 2) return i; } }
+  return chips.length;
+}
+
+/* --- ordenar --- */
+function rOrder(e) {
+  const all = e.pieces.concat(e.extra || []), block = !!e.block;
+  const st = { line: [], bank: shuffle(all.map((p, i) => i), hash(e.id)) };
+  const chipCls = 'chip' + (e.word ? ' word' : '');
+  $('#body').innerHTML = `<p class="prompt">${e.prompt}</p><div class="zlbl">Tu respuesta</div><div class="zone ans ${block ? 'blocky' : ''}" id="line" data-z="line" data-empty="Arrastra o toca piezas para ponerlas aquí"></div><div class="zlbl">Piezas</div><div class="zone ${block ? 'blocky' : ''}" id="bank" data-z="bank"></div>`;
+  const draw = marks => {
+    $('#line').innerHTML = st.line.map((i, k) => `<button class="${chipCls}${marks ? (marks[k] ? ' good' : ' badc') : ''}" data-i="${i}"><span>${e.lang && !e.word ? hl(all[i], e.lang) : esc(all[i])}</span></button>`).join('');
+    $('#bank').innerHTML = st.bank.map(i => `<button class="${chipCls}" data-i="${i}"><span>${e.lang && !e.word ? hl(all[i], e.lang) : esc(all[i])}</span></button>`).join('');
+  };
+  const move = (i, to, idx) => { st.line = st.line.filter(x => x !== i); st.bank = st.bank.filter(x => x !== i); const arr = to === 'line' ? st.line : st.bank; arr.splice(idx == null ? arr.length : idx, 0, i); $('#fb').innerHTML = ''; draw(); };
+  dnd($('#body'), {
+    tap: chip => { const i = +chip.dataset.i; move(i, st.line.includes(i) ? 'bank' : 'line'); },
+    drop: (chip, zone, x, y) => { const i = +chip.dataset.i, z = zone.dataset.z; if (z === 'line') { const tmp = st.line.filter(v => v !== i); st.line = tmp; const idx = insertIndex($('#line'), x, y, block); /* índice relativo a chips visibles (incluye el arrastrado) */ const chips = [...$('#line').querySelectorAll('.chip')].map(c => +c.dataset.i); let real = 0; for (let k = 0; k < idx && k < chips.length; k++) if (chips[k] !== i) real++; st.line = tmp; move(i, 'line', real); } else move(i, 'bank'); }
+  });
+  draw();
+  const sentence = arr => arr.map(i => all[i]).join(block ? '\n' : ' ');
+  acts(`<button class="pill coral" id="chk">Revisar</button><button class="pill ghost" id="rst">Reiniciar</button><button class="pill ghost" id="sol">Ver solución</button>${e.word ? '<button class="pill ghost" id="say">' + SPK + ' Escuchar</button>' : ''}`);
+  let tries = 0;
+  $('#chk').addEventListener('click', () => {
+    if (!st.line.length) return fb(false, 'Aún no hay nada', '<p>Pon piezas en tu respuesta primero.</p>');
+    const got = sentence(st.line), targets = [e.pieces].concat(e.alts || []).map(a => a.join(block ? '\n' : ' '));
+    tries++;
+    if (targets.includes(got)) { mark(e.id, tries === 1 ? 'ok' : 'ok'); draw(st.line.map(() => true)); fb(true, 'Correcto', (e.lang && !e.word ? '<p>Así se ve completa:</p>' + codeBlock(got, e.lang) : '<p>' + esc(got) + '</p>') + (e.extra && e.extra.length ? '<p class="note">Sobraba: ' + e.extra.map(x => '<code>' + esc(x) + '</code>').join(', ') + '</p>' : '')); }
+    else { mark(e.id, 'try'); const best = targets[0].split(block ? '\n' : ' '); const marks = st.line.map((i, k) => all[i] === best[k]); draw(marks); const usedExtra = st.line.some(i => i >= e.pieces.length); fb(false, 'Todavía no', `<p>En verde lo que está en su lugar. ${st.line.length < e.pieces.length ? 'Faltan piezas. ' : ''}${usedExtra ? 'Usaste una pieza que sobra.' : ''}</p>`); }
+  });
+  $('#rst').addEventListener('click', () => { st.line = []; st.bank = shuffle(all.map((p, i) => i), hash(e.id) + 1); $('#fb').innerHTML = ''; draw(); });
+  $('#sol').addEventListener('click', () => { mark(e.id, 'sol'); const t = e.pieces.join(block ? '\n' : ' '); fb(false, 'Solución', (e.lang && !e.word ? codeBlock(t, e.lang) : '<p>' + esc(t) + '</p>') + '<p class="note">Reinicia y ármala tú sin mirar.</p>'); });
+  if (e.word) $('#say').addEventListener('click', () => speak(e.pieces.join(' ')));
+}
+
+/* --- completar --- */
+function rFill(e) {
+  const opts = e.ans.concat(e.extra || []), segs = e.tpl.split('__');
+  const st = { blanks: e.ans.map(() => null), bank: shuffle(opts.map((o, i) => i), hash(e.id)) };
+  const lang = e.word ? null : e.lang;
+  $('#body').innerHTML = `<p class="prompt">${e.word ? 'Completa la oración.' : 'Completa el código.'}</p><div id="tpl"></div><div class="zlbl">Piezas</div><div class="zone" id="bank" data-z="bank"></div>`;
+  const draw = marks => {
+    let h = ''; segs.forEach((s, k) => { h += lang ? hl(s, lang) : esc(s); if (k < e.ans.length) { const v = st.blanks[k]; h += `<span class="blank${v == null ? ' empty' : ''}${marks ? (marks[k] ? ' good' : ' badc') : ''}" data-b="${k}" role="button" tabindex="0" aria-label="Hueco ${k + 1}">${v == null ? '_____' : esc(opts[v])}</span>`; } });
+    $('#tpl').innerHTML = e.word ? '<div class="sent">' + h + '</div>' : '<pre class="code">' + h + '</pre>';
+    $('#bank').innerHTML = st.bank.map(i => `<button class="chip${e.word ? ' word' : ''}" data-i="${i}">${esc(opts[i])}</button>`).join('');
+  };
+  const place = (i, k) => { st.bank = st.bank.filter(x => x !== i); if (st.blanks[k] != null) st.bank.push(st.blanks[k]); st.blanks[k] = i; $('#fb').innerHTML = ''; draw(); };
+  dnd($('#body'), {
+    tap: chip => { const i = +chip.dataset.i; const k = st.blanks.indexOf(null); if (k >= 0) place(i, k); },
+    drop: (chip, t) => { const i = +chip.dataset.i; if (t.dataset.b != null) place(i, +t.dataset.b); }
+  });
+  $('#tpl').addEventListener('click', ev => { const b = ev.target.closest('.blank'); if (!b) return; const k = +b.dataset.b; if (st.blanks[k] != null) { st.bank.push(st.blanks[k]); st.blanks[k] = null; $('#fb').innerHTML = ''; draw(); } });
+  draw();
+  acts(`<button class="pill coral" id="chk">Revisar</button><button class="pill ghost" id="sol">Ver solución</button>${e.word ? '<button class="pill ghost" id="say">' + SPK + ' Escuchar</button>' : ''}`);
+  const full = () => segs.map((s, k) => s + (k < e.ans.length ? e.ans[k] : '')).join('');
+  $('#chk').addEventListener('click', () => {
+    if (st.blanks.includes(null)) return fb(false, 'Faltan huecos', '<p>Llena todos los huecos antes de revisar.</p>');
+    const marks = st.blanks.map((v, k) => opts[v] === e.ans[k]); draw(marks);
+    if (marks.every(Boolean)) { mark(e.id, 'ok'); fb(true, 'Correcto', e.why ? '<p>' + e.why + '</p>' : ''); }
+    else { mark(e.id, 'try'); fb(false, 'Revisa los huecos en rojo', '<p>Toca un hueco para vaciarlo y prueba otra pieza.</p>'); }
+  });
+  $('#sol').addEventListener('click', () => { mark(e.id, 'sol'); fb(false, 'Solución', (e.word ? '<p>' + esc(full()) + '</p>' : codeBlock(full(), e.lang)) + (e.why ? '<p>' + e.why + '</p>' : '')); });
+  if (e.word) $('#say').addEventListener('click', () => speak(full()));
+}
+
+/* --- escribir --- */
+const SNIP = { sql: ['SELECT ', 'FROM ', 'WHERE ', 'JOIN ', 'LEFT JOIN ', ' ON ', 'GROUP BY ', 'HAVING ', 'ORDER BY ', ' DESC', 'COUNT(*)', 'SUM()', 'AVG()', 'CASE WHEN  THEN 1.0 ELSE 0 END', 'IS NULL', 'WITH x AS (\n\n)', "'completed'", 'drivers d', 'trips t', 'online_hours'], py: ['import pandas as pd', "pd.read_csv('')", "[['']]", "['']", ' == ', ' & ', '.groupby()', '.agg()', '.merge()', "on='driver_id'", "how='left'", '.sum()', '.mean()', '.count()', '.sort_values(ascending=False)', '.head()', '.isna()', '.value_counts()', 'print()'] };
+function rWrite(e) {
+  const lang = e.id.startsWith('p') ? 'py' : 'sql';
+  $('#body').innerHTML = `<p class="prompt">${e.prompt}</p>${lang === 'sql' ? '<div class="status" data-sqlstatus></div>' : '<p class="note">DataFrames disponibles: drivers, trips, online_hours (y los archivos drivers.csv, trips.csv, online_hours.csv).</p>'}
+  <textarea id="code" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="${lang === 'sql' ? 'SELECT ...' : '# tu código'}" aria-label="Tu código"></textarea>
+  <div class="snips" id="snips">${SNIP[lang].map((s, i) => `<button data-s="${i}">${esc(s.trim().replace(/\n/g, ' '))}</button>`).join('')}</div><div id="out"></div><div id="then"></div>`;
+  refreshStatus();
+  const ta = $('#code');
+  const draftKey = 'draft-' + e.id; try { ta.value = sessionStorage.getItem(draftKey) || ''; } catch (err) {}
+  ta.addEventListener('input', () => { try { sessionStorage.setItem(draftKey, ta.value); } catch (err) {} });
+  $('#snips').addEventListener('click', ev => { const b = ev.target.closest('[data-s]'); if (!b) return; const s = SNIP[lang][+b.dataset.s]; const a = ta.selectionStart, z = ta.selectionEnd; ta.value = ta.value.slice(0, a) + s + ta.value.slice(z); let p = a + s.length; const m = s.match(/\(\)|''|\[\]/); if (m) p = a + s.indexOf(m[0]) + 1; ta.focus(); ta.setSelectionRange(p, p); ta.dispatchEvent(new Event('input')); });
+  let hintN = 0;
+  acts(`<button class="pill coral" id="run">${lang === 'sql' ? 'Ejecutar y revisar' : 'Revisar estructura'}</button>${lang === 'py' ? '<button class="pill sky" id="pyrun">Ejecutar en Python</button>' : ''}<button class="pill ghost" id="hint">Pista</button><button class="pill ghost" id="sol">Ver solución</button>`);
+  const showThen = () => { if (!e.then || $('#thenBox')) return; $('#then').innerHTML = '<div class="fb" id="thenBox"><b class="h" style="color:var(--an)">Interpreta</b>' + mcHTML(e.then, 'thenOpts') + '<div id="thenFb"></div></div>'; bindMC(e.then, 'thenOpts', ok => { $('#thenFb').innerHTML = '<p>' + (ok ? '<b style="color:var(--good)">Bien.</b> ' + e.then.why : 'Prueba otra.') + '</p>'; }); };
+  $('#hint').addEventListener('click', () => { const hs = e.hints || (e.must || []).map(m => m[1]); if (!hs.length) return; const h = hs.slice(0, Math.min(hs.length, ++hintN)); fb(false, 'Pista' + (h.length > 1 ? 's' : ''), '<ul>' + h.map(x => '<li>' + x + '</li>').join('') + '</ul>'); });
+  $('#sol').addEventListener('click', () => { mark(e.id, 'sol'); let extra = ''; if (lang === 'sql' && DB) { try { extra = tableHTML(runSQL(e.sol), 'Resultado esperado', 15); } catch (err) {} } fb(false, 'Una solución posible', codeBlock(e.sol, lang) + extra + '<p class="note">Bórrala de tu cabeza y escríbela tú mañana, sin mirar.</p>'); showThen(); });
+  if (lang === 'sql') {
+    $('#run').addEventListener('click', () => {
+      const q = ta.value.trim(); if (!q) return fb(false, 'Escribe algo primero', '');
+      if (!DB) { const norm = s => s.toLowerCase().replace(/;/g, '').replace(/\s+/g, ' ').trim(); const ok = norm(q) === norm(e.sol); if (ok) mark(e.id, 'ok'); else mark(e.id, 'try'); return fb(ok, ok ? 'Coincide con la solución' : 'Sin motor SQL no puedo ejecutar', ok ? '' : '<p>Solo puedo comparar texto. Revisa con la pista o la solución.</p>'); }
+      let mine; try { mine = runSQL(q); } catch (err) { mark(e.id, 'try'); const h = sqlHint(err.message); $('#out').innerHTML = ''; return fb(false, 'La consulta dio error', '<p class="mono" style="font-size:13px">' + esc(err.message) + '</p>' + (h ? '<p>' + h + '</p>' : '')); }
+      $('#out').innerHTML = tableHTML(mine, 'Tu resultado', 15);
+      const exp = runSQL(e.sol), cmp = sameResult(mine, exp, false);
+      if (cmp.ok) { mark(e.id, 'ok'); fb(true, 'Correcto: tu resultado coincide', '<p>Comparé valores, no nombres de columnas ni el texto. Otra forma de escribirla:</p>' + codeBlock(e.sol, 'sql')); showThen(); }
+      else { mark(e.id, 'try'); fb(false, 'Corre, pero no da lo esperado', '<p>' + cmp.why + '</p><p class="note">Pide una pista si te atoras más de 5 minutos.</p>'); }
+    });
+  } else {
+    $('#run').addEventListener('click', () => {
+      const code = ta.value; if (!code.trim()) return fb(false, 'Escribe algo primero', '');
+      const res = e.must.map(([re, lbl]) => [re.test(code), lbl]); const errs = [];
+      if (/\band\b|\bor\b/.test(code) && /\]\s*(==|>|<)/.test(code)) errs.push('Parece que usas and/or entre condiciones de pandas: usa & o | con paréntesis.');
+      if (/\(\s*['"][^'"]*$/.test(code.split('\n').pop())) errs.push('Hay una comilla o paréntesis sin cerrar en la última línea.');
+      const ok = res.every(r => r[0]) && !errs.length; mark(e.id, ok ? 'ok' : 'try');
+      fb(ok, ok ? 'La estructura es correcta' : 'Le falta algo', '<div class="chk">' + res.map(([y, l]) => `<div><i class="${y ? 'y' : 'n'}">${y ? 'Sí' : 'Falta'}</i><span>${l}</span></div>`).join('') + '</div>' + errs.map(x => '<p>' + x + '</p>').join('') + '<p class="note">Esta revisión busca la forma del código. Para ver si de verdad corre, usa "Ejecutar en Python".</p>');
+    });
+    $('#pyrun').addEventListener('click', () => runPy(ta.value));
+  }
+}
+
+/* --- Python real con Pyodide, bajo demanda --- */
+let PY = null, pyLoading = null;
+function csv(t) { const q = v => v == null ? '' : /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v); return t.cols.join(',') + '\n' + t.rows.map(r => r.map(q).join(',')).join('\n') + '\n'; }
+function loadPy(status) {
+  if (PY) return Promise.resolve(PY); if (pyLoading) return pyLoading;
+  pyLoading = new Promise((res, rej) => {
+    status('Descargando Python (unos 15 MB la primera vez)...');
+    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+    s.onload = async () => { try { const py = await window.loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/' }); status('Cargando pandas...'); await py.loadPackage(['pandas']); for (const [n, t] of Object.entries(TABLES)) py.FS.writeFile(n + '.csv', csv(t)); await py.runPythonAsync("import pandas as pd\nimport numpy as np\ndrivers = pd.read_csv('drivers.csv')\ntrips = pd.read_csv('trips.csv')\nonline_hours = pd.read_csv('online_hours.csv')\npd.set_option('display.width', 60)\npd.set_option('display.max_columns', 8)"); PY = py; res(py); } catch (err) { pyLoading = null; rej(err); } };
+    s.onerror = () => { pyLoading = null; rej(new Error('No se pudo descargar Python')); };
+    document.body.appendChild(s);
+  });
+  return pyLoading;
+}
+async function runPy(code) {
+  const out = $('#out'); const status = m => { out.innerHTML = '<p class="status"><i></i>' + esc(m) + '</p>'; };
+  try {
+    const py = await loadPy(status); status('Ejecutando...');
+    const lines = []; py.setStdout({ batched: s => lines.push(s) }); py.setStderr({ batched: s => lines.push(s) });
+    await py.runPythonAsync("drivers = pd.read_csv('drivers.csv')\ntrips = pd.read_csv('trips.csv')\nonline_hours = pd.read_csv('online_hours.csv')");
+    let r = await py.runPythonAsync(code); let txt = '';
+    if (r !== undefined && r !== null) { txt = r.toString(); if (r.destroy) r.destroy(); }
+    const all = lines.concat(txt ? [txt] : []).join('\n');
+    out.innerHTML = '<pre class="code">' + esc(all || '(sin salida: termina con una expresión o usa print)') + '</pre>';
+  } catch (err) {
+    const msg = String(err.message || err); const last = msg.trim().split('\n').pop();
+    let tip = ''; if (/KeyError/.test(last)) tip = 'KeyError: esa columna no existe. Revisa el nombre exacto.'; else if (/SyntaxError/.test(last)) tip = 'Error de sintaxis: revisa paréntesis, comillas y dos puntos.'; else if (/NameError/.test(last)) tip = 'NameError: usas una variable que no has creado o está mal escrita.'; else if (/truth value of a Series is ambiguous/.test(last)) tip = 'Usaste and/or con Series: cambia por & o | y pon cada condición entre paréntesis.'; else if (/IndentationError/.test(last)) tip = 'La sangría no cuadra: el cuerpo de una función va con 4 espacios.';
+    out.innerHTML = '<div class="fb no"><b class="h">Error al ejecutar</b><p class="mono" style="font-size:13px">' + esc(last) + '</p>' + (tip ? '<p>' + tip + '</p>' : '') + '</div>';
+  }
+}
+
+/* --- encuentra el error (inglés) --- */
+function rFix(e) {
+  $('#body').innerHTML = `<p class="prompt">Toca la palabra o frase que está mal.</p><div class="words" id="words">${e.words.map((w, i) => `<button class="wbtn" data-w="${i}">${esc(w)}</button>`).join('')}</div>`;
+  let first = true;
+  $('#words').addEventListener('click', ev => { const b = ev.target.closest('[data-w]'); if (!b) return; const i = +b.dataset.w, ok = i === e.bad; b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { $('#words').querySelectorAll('button').forEach(x => x.disabled = true); mark(e.id, first ? 'ok' : 'sol'); fb(true, first ? 'Exacto' : 'Ahí está', `<p class="err"><s>${esc(e.words.join(' '))}</s><br><ins>${esc(e.fixed)}</ins></p><p>${e.why}</p>`); acts('<button class="pill ghost" id="say">' + SPK + ' Escuchar la correcta</button>'); $('#say').addEventListener('click', () => speak(e.fixed)); }
+    else { mark(e.id, 'try'); fb(false, 'Esa está bien', '<p>Lee la oración en voz alta: ¿qué suena a traducción del español?</p>'); }
+    first = false; });
+}
+
+/* --- responder (inglés hablado/escrito) --- */
+function rSpeak(e) {
+  $('#body').innerHTML = `<p class="prompt">${e.ctx}</p><div class="frame">${e.frame.map(f => `<div><b>${f[0]}.</b> ${f[1]}</div>`).join('')}</div>
+  <textarea id="ans" class="prose" rows="7" placeholder="Write your answer in English..." aria-label="Tu respuesta en inglés"></textarea>
+  <div id="spk"></div>
+  <details><summary>Ver respuesta modelo</summary><div class="model">${esc(e.model)}</div>${e.note ? '<p class="note">' + e.note + '</p>' : ''}<div class="acts"><button class="pill ghost" id="say">${SPK} Escuchar modelo</button></div></details>`;
+  const ta = $('#ans'); const dk = 'draft-' + e.id; try { ta.value = localStorage.getItem(dk) || ''; } catch (err) {}
+  ta.addEventListener('input', () => { try { localStorage.setItem(dk, ta.value); } catch (err) {} });
+  $('#say').addEventListener('click', () => { if (!speak(e.model)) fb(false, 'Tu navegador no tiene voz', '<p>Lee el modelo en voz alta tú mismo.</p>'); });
+  acts(`<button class="pill coral" id="chk">Revisar mi inglés</button><button class="pill sky" id="tmr">Decirla en voz alta (${e.min} s)</button><button class="pill ghost" id="mine">${SPK} Escuchar la mía</button>`);
+  $('#mine').addEventListener('click', () => { if (ta.value.trim()) speak(ta.value); });
+  $('#chk').addEventListener('click', () => {
+    const t = ta.value.trim(); if (!t) return fb(false, 'Escribe tu respuesta primero', '<p>Aunque sea con errores: para eso es esto.</p>');
+    const words = t.split(/\s+/).length, errs = englishErrors(t), keys = e.keys.map(([re, l]) => [re.test(t), l]);
+    const nk = keys.filter(k => k[0]).length, minW = Math.round(e.min * 1.6);
+    const ok = !errs.length && nk >= Math.ceil(keys.length * 0.75) && words >= Math.min(minW, 35);
+    mark(e.id, ok ? 'ok' : 'try');
+    fb(ok, ok ? 'Bien armada' : 'Hay que ajustar', `<p>${words} palabras. ${words < minW ? 'Para ' + e.min + ' segundos hablando necesitas cerca de ' + minW + '.' : 'Buen largo para ' + e.min + ' segundos.'}</p>
+      <div class="chk">${keys.map(([y, l]) => `<div><i class="${y ? 'y' : 'n'}">${y ? 'Sí' : 'Falta'}</i><span>${l}</span></div>`).join('')}</div>
+      ${errs.length ? '<p><b>Errores de español traducido:</b></p>' + errs.map(x => `<div class="err"><s>${esc(x.found)}</s> → <ins>${esc(x.good)}</ins><br><span class="note">${x.why}</span></div>`).join('') : '<p class="note">No encontré los errores típicos que reviso. Eso no garantiza que todo esté perfecto: compara con el modelo.</p>'}`);
+  });
+  let iv = null;
+  $('#tmr').addEventListener('click', () => {
+    if (iv) { clearInterval(iv); iv = null; $('#spk').innerHTML = ''; $('#tmr').textContent = 'Decirla en voz alta (' + e.min + ' s)'; return; }
+    let s = e.min; $('#tmr').textContent = 'Detener';
+    const draw = () => { $('#spk').innerHTML = `<div class="card" style="margin-top:12px;text-align:center"><div class="lbl">Habla sin leer. Si te trabas, usa una frase de rescate.</div><div class="timer">${s}</div><div class="bar"><i style="width:${s / e.min * 100}%;background:var(--en)"></i></div></div>`; };
+    draw(); iv = setInterval(() => { s--; if (s <= 0) { clearInterval(iv); iv = null; $('#tmr').textContent = 'Otra vez (' + e.min + ' s)'; $('#spk').innerHTML = '<div class="fb ok" style="margin-top:12px"><b class="h">Tiempo</b><p>¿Terminaste la idea? ¿Dijiste el resultado al final? Repite hasta que no necesites el texto.</p></div>'; return; } draw(); }, 1000);
+  });
+}
+
+/* ============ hoja de base de datos y consola ============ */
+function openDB() {
+  const sh = $('#sheet'); $('#sheetTitle').textContent = 'Base de datos de práctica';
+  $('#sheetBody').innerHTML = '<p class="note">Datos sintéticos de una plataforma de transporte: no son de DiDi. Tienen un viaje duplicado y un conductor sin ciudad a propósito.</p>' + Object.entries(TABLES).map(([n, t]) => `<h3 style="margin:18px 0 4px">${n} <span class="note">(${t.rows.length} filas)</span></h3><p class="note" style="margin:0 0 6px">${t.desc}</p>` + tableHTML({ columns: t.cols, values: t.rows }, null, 8)).join('') +
+  `<h3 style="margin:22px 0 6px">Consola libre</h3><p class="note">Prueba lo que quieras. No cuenta para tu avance.</p><div class="status" data-sqlstatus></div><textarea id="cons" rows="4" spellcheck="false" autocapitalize="off">SELECT status, COUNT(*) AS n\nFROM trips\nGROUP BY status;</textarea><div class="acts"><button class="pill coral" id="consRun">Ejecutar</button></div><div id="consOut"></div>`;
+  refreshStatus(); sh.classList.add('open'); $('#sheetClose').focus();
+  $('#consRun').addEventListener('click', () => { if (!DB) return $('#consOut').innerHTML = '<p class="note">El motor SQL no está listo.</p>'; try { $('#consOut').innerHTML = tableHTML(runSQL($('#cons').value), null, 50); } catch (err) { const h = sqlHint(err.message); $('#consOut').innerHTML = '<div class="fb no"><p class="mono" style="font-size:13px">' + esc(err.message) + '</p>' + (h ? '<p>' + h + '</p>' : '') + '</div>'; } });
+}
+const closeSheet = () => $('#sheet').classList.remove('open');
+$('#dbBtn').addEventListener('click', openDB);
+$('#sheetClose').addEventListener('click', closeSheet);
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* ============ arranque ============ */
+const startSec = UNHASH[location.hash.slice(1)];
+cur.sec = startSec || 'home';
+render(); loadSQL();
+}
+</script>
+</body>
+</html>

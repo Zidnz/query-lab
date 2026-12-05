@@ -88,10 +88,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <style>
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--navbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);border-radius:30px 30px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;z-index:30}
-.nav button{border:0;background:none;border-radius:22px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;color:var(--mute);min-height:58px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--navbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);border-radius:30px 30px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;z-index:30}
+.nav button{border:0;background:none;border-radius:20px;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mute);min-height:58px}
 .nav button[aria-current=page]{background:var(--glass2);color:var(--ink)}
-.nav svg{width:26px;height:26px}
+.nav svg{width:24px;height:24px}
 </style>
 <nav class="nav" id="nav" aria-label="Secciones"></nav>
 
@@ -202,6 +202,65 @@ summary{cursor:pointer;color:var(--mute);min-height:40px;display:flex;align-item
 .phr small{display:block;color:var(--dim)}
 @media(max-width:600px){.cheat table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--dim)}}
 </style>
+<style>
+.lvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 2px 0;font-size:15px;color:var(--mute)}
+.lvbar b{color:var(--ink)}
+.linkb{border:0;background:none;color:var(--acc);font-weight:600;min-height:40px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.tog{display:flex;align-items:center;gap:6px;min-height:40px;margin-left:auto}
+.tog input{width:20px;height:20px;accent-color:var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--glass);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg1);border-color:transparent;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpi{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:14px 16px}
+.kpi .v{font-size:clamp(28px,8vw,36px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:14px;color:var(--mute)}
+.kpi .s{font-size:13px;color:var(--dim)}
+.sect h3{margin:0 0 4px;font-size:19px}
+.sect .sub2{color:var(--mute);font-size:14px;margin:0 0 12px}
+.cols{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:6px;border-bottom:1px solid var(--line)}
+.cols .c{flex:1 1 0;display:flex;flex-direction:column-reverse;height:100%;min-width:0}
+.cols .c i{display:block;width:100%}
+.cols .c i:last-child{border-radius:5px 5px 0 0}
+.cols .c.today{outline:1px dashed var(--line);outline-offset:1px}
+.xl{display:flex;gap:3px;font-size:12px;color:var(--dim);margin-top:4px}
+.xl span{flex:1 1 0;text-align:center;min-width:0;white-space:nowrap;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hb{display:grid;grid-template-columns:7.5em 1fr 4.2em;gap:10px;align-items:center;padding:7px 0}
+.hb .t{font-size:14px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .bar{height:12px}
+.hb .n{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;white-space:nowrap}
+.hb small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+.heat{display:grid;grid-template-columns:5.2em repeat(4,minmax(0,1fr));gap:5px;font-size:13px}
+.heat .h{color:var(--dim);text-align:center;padding-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.heat .rl{color:var(--ink2);display:flex;align-items:center}
+.heat .cell{border-radius:10px;min-height:44px;display:grid;place-items:center;font-weight:600;font-variant-numeric:tabular-nums;border:1px solid var(--line)}
+.rev{display:grid;gap:8px}
+.insight{border-left:3px solid var(--acc);padding:4px 0 4px 12px;color:var(--ink2);margin:12px 0 0}
+.empty{color:var(--mute);text-align:center;padding:18px 6px}
+#splash{position:fixed;inset:0;z-index:90;background:radial-gradient(120% 60% at 85% 0%,var(--glow1) 0%,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg1));overflow-y:auto;display:none}
+#splash.on{display:block}
+#splash .wrap{max-width:560px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+.splogo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:20px 0 8px}
+.splogo svg{width:96px;height:96px}
+.splogo h1{margin:0;font-size:44px;line-height:1;letter-spacing:-.5px}
+.splogo h1 span{font-weight:400}
+.splogo p{margin:0;color:var(--mute);font-size:17px;max-width:30ch}
+.load{width:min(260px,70%);height:6px;border-radius:9px;background:rgba(var(--fg),.12);overflow:hidden;margin-top:10px}
+.load i{display:block;height:100%;width:8%;background:var(--coral);border-radius:9px;transition:width .6s}
+.loadt{font-size:13px;color:var(--dim)}
+.pick{margin-top:18px}
+.pick h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
+.pick h3 i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:5px}
+.seg button{border:0;background:none;border-radius:14px;min-height:44px;font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg1);font-weight:600}
+.pdesc{font-size:14px;color:var(--ink2);margin:8px 4px 0;min-height:2.6em}
+.spfoot{position:sticky;bottom:0;padding:14px 0 calc(6px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg1) 35%)}
+@media(max-width:380px){.hb{grid-template-columns:6.2em 1fr 3.8em}}
+</style>
+<div id="splash" role="dialog" aria-modal="true" aria-label="Bienvenida y nivel"><div class="wrap" id="splashIn"></div></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="in"><div class="row"><h2 id="sheetTitle">Base de datos</h2><button class="ib" id="sheetClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="sheetBody"></div></div></div>
 <div class="fab" id="fab"></div>
 
@@ -466,6 +525,72 @@ an: { name: 'Análisis', color: 'var(--an)', hex: '#c9b2ff', desc: 'Lo que pasa 
 
 <script>
 {
+/* ============ niveles, ejercicios avanzados y resultados equivalentes ============ */
+const M = window.MODS;
+const D = {s1:1,s2:1,s3:2,s4:2,s5:1,s6:2,s7:3,s8:1,s9:2,s10:2,s11:2,s12:3,s13:3,s14:1,s15:2,s16:2,s17:2,s18:1,s19:3,s20:1,s21:1,s22:2,s23:2,s24:2,s25:2,s26:2,s27:3,
+ p1:1,p2:1,p3:2,p4:2,p5:2,p6:1,p7:1,p8:1,p9:2,p10:2,p11:2,p12:2,p13:2,p14:1,p15:2,p16:2,p17:1,p18:2,p19:1,p20:1,p21:1,p22:1,p23:1,p24:2,p25:2,p26:2,p27:1,
+ e1:1,e2:2,e3:2,e4:1,e5:2,e6:1,e7:1,e8:2,e9:2,e10:2,e11:1,e12:2,e13:1,e14:1,e15:1,e16:1,e17:2,e18:2,e19:2,e20:2,e21:2,e22:1,e23:2,e24:2,e25:1,e26:2,e27:1,e28:2,e29:2,e30:2,e31:2,e32:1,e33:1,
+ a1:1,a2:1,a3:1,a4:2,a5:1,a6:1,a7:1,a8:1,a9:1,a10:2,a11:2,a12:2,a13:2,a14:2,a15:2,a16:1,a17:2,a18:1,a19:1,a20:2};
+M.sql.ex.push(
+ { id:'s28', d:3, lvl:0, t:'mc', title:'Empates: RANK contra ROW_NUMBER', code:'SELECT driver_id, COUNT(*) AS viajes,\n  RANK() OVER (ORDER BY COUNT(*) DESC) AS rk,\n  ROW_NUMBER() OVER (ORDER BY COUNT(*) DESC) AS rn\nFROM trips\nGROUP BY driver_id;', lang:'sql', prompt:'Dos conductores tienen el mismo número de viajes. ¿Qué pasa con rk y rn?', opts:['Los dos dan el mismo número a ambos','rk les da el mismo lugar y luego salta; rn les da números distintos aunque empaten','rn repite y rk no','Da error: no se puede usar COUNT dentro de OVER'], a:1, why:'RANK respeta empates (1, 2, 2, 4). ROW_NUMBER siempre numera 1, 2, 3, 4 y desempata de forma arbitraria. Para "top 3 sin que se cuele nadie de más" importa cuál usas.' },
+ { id:'s29', d:3, lvl:0, t:'mc', title:'El LEFT JOIN que deja de ser LEFT', code:"SELECT d.name, t.trip_id\nFROM drivers d\nLEFT JOIN trips t ON d.driver_id = t.driver_id\nWHERE t.status = 'completed';", lang:'sql', prompt:'¿Aparece Mónica, que no tiene viajes?', opts:['Sí, con trip_id NULL','No: el WHERE descarta las filas donde t.status es NULL, y el LEFT JOIN se comporta como JOIN','Sí, dos veces','Da error'], a:1, why:"Para conservar a todos, el filtro de la tabla derecha va en el ON: LEFT JOIN trips t ON d.driver_id = t.driver_id AND t.status = 'completed'." },
+ { id:'s30', d:3, lvl:1, t:'order', title:'Días entre viajes', prompt:'Calcula los días desde el viaje anterior de cada conductor.', lang:'sql', pieces:['WITH v AS (','SELECT driver_id, trip_date,','LAG(trip_date) OVER (PARTITION BY driver_id ORDER BY trip_date) AS anterior','FROM trips',')','SELECT driver_id, trip_date,','JULIANDAY(trip_date) - JULIANDAY(anterior) AS dias','FROM v'], extra:['GROUP BY driver_id'] },
+ { id:'s31', d:3, lvl:2, t:'fill', title:'Ingreso acumulado', lang:'sql', tpl:"SELECT driver_id, trip_date,\n  __(fare_mxn) OVER (PARTITION BY driver_id __ BY trip_date) AS acumulado\nFROM trips\nWHERE status = 'completed';", ans:['SUM','ORDER'], extra:['COUNT','GROUP','LAG'], why:'SUM con OVER y ORDER BY da una suma corrida: cada fila suma todo lo anterior de ese conductor.' },
+ { id:'s32', d:3, lvl:3, t:'write', title:'El segundo viaje', prompt:'Para cada conductor con al menos dos viajes: <b>driver_id</b> y la <b>fecha de su segundo viaje</b>. Usa ROW_NUMBER.', sol:'WITH n AS (\n  SELECT driver_id, trip_date,\n    ROW_NUMBER() OVER (PARTITION BY driver_id ORDER BY trip_date, trip_id) AS rn\n  FROM trips\n)\nSELECT driver_id, trip_date\nFROM n\nWHERE rn = 2;', hints:['No puedes filtrar una función de ventana en el mismo WHERE: ponla en una CTE.','Afuera: WHERE rn = 2.'] },
+ { id:'s33', d:3, lvl:3, t:'write', title:'Frecuencia promedio', prompt:'Por conductor: <b>driver_id</b> y el <b>promedio de días entre viajes consecutivos</b>. Solo cuenta conductores con 2 o más viajes.', sol:'WITH v AS (\n  SELECT driver_id,\n    JULIANDAY(trip_date) - JULIANDAY(LAG(trip_date) OVER (PARTITION BY driver_id ORDER BY trip_date)) AS dias\n  FROM trips\n)\nSELECT driver_id, AVG(dias) AS prom_dias\nFROM v\nWHERE dias IS NOT NULL\nGROUP BY driver_id;', hints:['LAG para la fecha anterior, JULIANDAY para restar fechas en SQLite.','El primer viaje de cada conductor da NULL: descártalo antes de promediar.'] },
+ { id:'s34', d:3, lvl:3, t:'write', title:'Ranking dentro de cada ciudad', prompt:'Por conductor: <b>city</b>, <b>driver_id</b>, <b>ingreso</b> de viajes completados y su <b>lugar dentro de su ciudad</b> (1 = el que más ingresa). Usa RANK.', sol:"WITH ing AS (\n  SELECT d.city, t.driver_id, SUM(t.fare_mxn) AS ingreso\n  FROM trips t JOIN drivers d ON t.driver_id = d.driver_id\n  WHERE t.status = 'completed'\n  GROUP BY d.city, t.driver_id\n)\nSELECT city, driver_id, ingreso,\n  RANK() OVER (PARTITION BY city ORDER BY ingreso DESC) AS lugar\nFROM ing;", hints:['Primero agrega ingreso por conductor (CTE).','Luego RANK() OVER (PARTITION BY city ORDER BY ingreso DESC).'] }
+);
+M.py.ex.push(
+ { id:'p28', d:3, lvl:0, t:'mc', title:'shift: el valor anterior', code:"trips = trips.sort_values('trip_date')\ntrips['anterior'] = trips.groupby('driver_id')['trip_date'].shift(1)", lang:'py', show:"trips[['driver_id', 'trip_date', 'anterior']].sort_values(['driver_id', 'trip_date']).head(8)", prompt:'¿Qué queda en anterior?', opts:['La fecha del viaje anterior del mismo conductor; NaN en su primer viaje','La fecha anterior de toda la tabla','El número de viaje','Siempre NaN'], a:0, why:'Es el LAG de pandas. groupby hace que el corrimiento no cruce de un conductor a otro.', eq:"SELECT driver_id, trip_date, LAG(trip_date) OVER (PARTITION BY driver_id ORDER BY trip_date) AS anterior FROM trips ORDER BY driver_id, trip_date LIMIT 8" },
+ { id:'p29', d:3, lvl:0, t:'mc', title:'Tabla dinámica', code:"pd.pivot_table(trips.merge(drivers[['driver_id', 'city']], on='driver_id'),\n               index='city', columns='status', values='trip_id', aggfunc='count')", lang:'py', prompt:'¿Qué forma tiene el resultado?', opts:['Una fila por viaje','Una fila por ciudad y una columna por estado, con conteos','Una sola columna','Una fila por estado'], a:1, why:'Es la tabla dinámica de Excel: index son las filas, columns las columnas y aggfunc lo que se calcula en cada celda. Ojo: la ciudad NULL desaparece porque pivot_table descarta NaN en el índice.', eq:"SELECT d.city, SUM(t.status = 'cancelled') AS cancelled, SUM(t.status = 'completed') AS completed FROM trips t JOIN drivers d ON t.driver_id = d.driver_id WHERE d.city IS NOT NULL GROUP BY d.city" },
+ { id:'p30', d:3, lvl:1, t:'order', title:'Promedio de días entre viajes', prompt:'Fechas, orden, diferencia por conductor y promedio.', lang:'py', block:true, pieces:["trips['trip_date'] = pd.to_datetime(trips['trip_date'])","trips = trips.sort_values(['driver_id', 'trip_date'])","trips['dias'] = trips.groupby('driver_id')['trip_date'].diff().dt.days","trips.groupby('driver_id')['dias'].mean()"], extra:["trips['dias'] = trips['trip_date'].diff().dt.days"] },
+ { id:'p31', d:3, lvl:2, t:'fill', title:'Numerar viajes', lang:'py', tpl:"trips = trips.sort_values('trip_date')\ntrips['n'] = trips.groupby('driver_id').__() + __", ans:['cumcount','1'], extra:['count','rank','0'], why:'cumcount empieza en 0; sumando 1 obtienes el ROW_NUMBER de SQL.' },
+ { id:'p32', d:3, lvl:3, t:'write', title:'Pivote ciudad por estado', prompt:'Una tabla con una fila por ciudad y una columna por status, contando viajes.', sol:"base = trips.merge(drivers[['driver_id', 'city']], on='driver_id')\npd.pivot_table(base, index='city', columns='status', values='trip_id', aggfunc='count')", must:[[/merge\(/, 'Unir para tener la ciudad'], [/pivot_table\(|crosstab\(|unstack\(/, 'Pivotear con pivot_table, crosstab o unstack'], [/city/, 'Ciudad como filas'], [/status/, 'Estado como columnas']] },
+ { id:'p33', d:3, lvl:3, t:'write', title:'Primer viaje de cada conductor', prompt:'Una fila por conductor con su primer viaje completo (todas las columnas).', sol:"trips.sort_values('trip_date').groupby('driver_id').head(1)", must:[[/sort_values\(/, 'Ordenar por fecha'], [/groupby\(\s*['"]driver_id['"]\s*\)/, 'Agrupar por conductor'], [/\.head\(\s*1\s*\)|\.first\(\)|idxmin|nth\(\s*0\s*\)/, 'Quedarte con la primera fila de cada grupo']] }
+);
+M.en.ex.push(
+ { id:'e34', d:3, lvl:0, t:'fix', title:'A pesar de', words:['Despite','of','the','delay,','we','delivered','on','time.'], bad:1, fixed:'Despite the delay, we delivered on time.', why:'"Despite" no lleva of. "In spite of" sí.' },
+ { id:'e35', d:3, lvl:0, t:'fix', title:'Cerrar un correo', words:['I','look','forward','to','work','with','you.'], bad:4, fixed:'I look forward to working with you.', why:'Aquí "to" es preposición: va seguida de -ing.' },
+ { id:'e36', d:3, lvl:0, t:'fix', title:'Sugerir', words:['I','suggest','you','to','check','the','data','first.'], bad:3, fixed:'I suggest that you check the data first.', why:'"Suggest" no usa "someone to do": suggest (that) you check / suggest checking.' },
+ { id:'e37', d:3, lvl:2, t:'fill', title:'Matizar un resultado', word:true, tpl:'The data __ that the bonus works, but the sample is small, so I would __ it with a larger test.', ans:['suggests','validate'], extra:['proves','confirm totally'], why:'Con una muestra pequeña no "prove": "suggest" deja claro el grado de certeza. Matizar suena senior, no inseguro.' },
+ { id:'e38', d:3, lvl:3, t:'speak', title:'Push back on a launch', min:60, ctx:'Producto quiere lanzar un bono a todos sin probarlo. Tienes que decir que no sin sonar negativo.', frame:[['Reconoce','El objetivo es bueno.'],['El riesgo','Sin control no sabremos si funcionó.'],['Propuesta','Prueba corta y pequeña, con fecha.']], model:"I agree that reactivating drivers is a priority. My concern is that if we launch the bonus to everyone, we won't know how many drivers would have come back anyway, so we can't tell if the money was well spent. I'd suggest a two-week test with ten percent of inactive drivers as a control group. If the lift is clear, we roll it out to everyone with a much better estimate of the cost per reactivated driver.", keys:[[/\b(agree|understand|priority|good idea)\b/i, 'Reconoces el objetivo'], [/\b(concern|risk|won't know|can't tell)\b/i, 'Explicas el riesgo'], [/\b(suggest|propose|recommend)\b/i, 'Propones algo concreto'], [/\b(control|test)\b/i, 'Mencionas el grupo control o la prueba']] },
+ { id:'e39', d:3, lvl:3, t:'speak', title:'Explain to a non-technical manager', min:45, ctx:'Explica un resultado sin jerga: nada de p-values ni "statistically significant" sin traducir.', frame:[['El resultado','Qué pasó, con un número.'],['Qué tan seguro','En palabras simples.'],['Qué hacer','Una recomendación.']], model:"In short, the bonus worked. Out of every hundred inactive drivers who got it, about twenty-two came back, compared with eighteen who came back without it. The difference is large enough that it's very unlikely to be luck. Each extra driver cost us around three hundred pesos, so I recommend we keep it in Monterrey and test it in one more city before scaling.", note:'Las cifras del modelo son de ejemplo.', keys:[[/\b(in short|basically|the main point)\b/i, 'Empiezas con la conclusión'], [/\b(out of|compared with|compared to)\b/i, 'Comparas contra un punto de referencia'], [/\b(luck|chance|confident)\b/i, 'Explicas la certeza sin jerga'], [/\b(recommend|suggest|next step)\b/i, 'Cierras con una recomendación']] }
+);
+M.an.ex.push(
+ { id:'a21', d:3, lvl:2, t:'mc', title:'La paradoja de Simpson', prompt:'En cada ciudad la tasa de finalización de motos es mayor que la de autos, pero en el total los autos ganan. ¿Cómo puede ser?', opts:['Es un error de cálculo seguro','Las motos se concentran en la ciudad con peor tasa general; al juntar, la composición por ciudad domina el total','Las motos tienen más viajes','No puede pasar'], a:1, why:'Cuando los grupos tienen composiciones distintas, el total puede invertir la tendencia de cada segmento. Por eso se compara dentro de segmentos comparables.' },
+ { id:'a22', d:3, lvl:2, t:'mc', title:'El reparto no cuadra', prompt:'Diseñaste un A/B 50/50 y llegaron 5,300 conductores a tratamiento y 4,700 a control. ¿Qué haces?', opts:['Analizo normal: es casi 50/50','Freno el análisis: con 10,000 conductores esa diferencia casi nunca sale por azar (sample ratio mismatch). Busco el error de asignación primero','Recorto tratamiento a 4,700 al azar','Uso solo control'], a:1, why:'Un desbalance así suele indicar que algo filtra o duplica a un grupo. Cualquier resultado sobre esa asignación está contaminado.' },
+ { id:'a23', d:3, lvl:2, t:'mc', title:'Interferencia en un marketplace', prompt:'Das bono a la mitad de los conductores de una ciudad. Los tratados toman más viajes. ¿Qué puede estar mal?', opts:['Nada, es un A/B normal','Los tratados le quitan viajes a los de control, que compiten por los mismos pasajeros: el efecto se infla. Conviene aleatorizar por ciudad o por ventanas de tiempo','El bono es muy alto','Faltan métricas guardrail'], a:1, why:'En un marketplace las unidades no son independientes. Si el control empeora por culpa del tratamiento, la diferencia exagera el efecto real.' },
+ { id:'a24', d:3, lvl:2, t:'mc', title:'Efecto novedad', prompt:'El nuevo incentivo subió los viajes 20% la primera semana y 3% la tercera. ¿Qué reportas?', opts:['20%, fue el pico','El efecto estable, alrededor de 3%, y explico que la primera semana tuvo efecto novedad','El promedio de las tres semanas sin más','Que no funcionó'], a:1, why:'Las decisiones de largo plazo dependen del efecto que se sostiene. Por eso los experimentos corren varias semanas.' },
+ { id:'a25', d:3, lvl:3, t:'write', title:'¿Quién siguió activo?', prompt:'De los conductores con algún viaje <b>completado</b> del 1 al 15 de noviembre, ¿qué proporción también completó alguno del 16 al 30? Una sola columna.', sol:"WITH a AS (\n  SELECT DISTINCT driver_id FROM trips\n  WHERE status = 'completed' AND trip_date <= '2026-11-15'\n), b AS (\n  SELECT DISTINCT driver_id FROM trips\n  WHERE status = 'completed' AND trip_date > '2026-11-15'\n)\nSELECT COUNT(b.driver_id) * 1.0 / COUNT(*) AS retencion\nFROM a LEFT JOIN b ON a.driver_id = b.driver_id;", hints:['Dos listas de conductores: primera quincena y segunda.','LEFT JOIN de la primera a la segunda; los que no aparecen dan NULL.'], then:{ prompt:'Sale una retención alta. ¿Qué te preocupa antes de celebrar?', opts:['Nada','Que la muestra es de pocos conductores y que quienes se registraron en noviembre no tuvieron la misma oportunidad de estar en ambas quincenas','Que usé LEFT JOIN','Que debería ser por semana'], a:1, why:'La definición de la cohorte importa: alguien que se registró el día 14 casi no tuvo primera quincena.' } }
+);
+const EQ = {
+ p1:"SELECT driver_id, COUNT(trip_id) AS trip_id FROM trips GROUP BY driver_id",
+ p2:"SELECT * FROM trips WHERE status = 'completed'",
+ p4:"SELECT d.*, t.trip_id, t.trip_date, t.status AS status_viaje FROM drivers d LEFT JOIN trips t ON d.driver_id = t.driver_id WHERE d.driver_id IN (110, 111, 112)",
+ p5:"SELECT driver_id, COUNT(trip_id) AS viajes, SUM(fare_mxn) AS ingreso FROM trips GROUP BY driver_id",
+ p6:"SELECT status, ROUND(COUNT(*) * 1.0 / (SELECT COUNT(*) FROM trips), 3) AS proportion FROM trips GROUP BY status",
+ p7:"SELECT SUM(trip_id IS NULL) AS trip_id, SUM(driver_id IS NULL) AS driver_id, SUM(trip_date IS NULL) AS trip_date, SUM(status IS NULL) AS status, SUM(fare_mxn IS NULL) AS fare_mxn, SUM(distance_km IS NULL) AS distance_km FROM trips",
+ p9:"SELECT d.city, SUM(t.fare_mxn) AS fare_mxn FROM trips t JOIN drivers d ON t.driver_id = d.driver_id WHERE t.status = 'completed' GROUP BY d.city ORDER BY 2 DESC",
+ p10:"SELECT driver_id, AVG(status = 'cancelled') AS cancelado FROM trips GROUP BY driver_id ORDER BY 2 DESC LIMIT 3",
+ p11:"SELECT d.driver_id, d.name FROM drivers d LEFT JOIN trips t ON d.driver_id = t.driver_id WHERE t.trip_id IS NULL",
+ p12:"SELECT STRFTIME('%W', trip_date) + 0 AS semana, COUNT(trip_id) AS trip_id FROM trips GROUP BY 1",
+ p13:"SELECT AVG(status = 'cancelled') AS tasa FROM trips",
+ p14:"SELECT driver_id, SUM(fare_mxn) AS fare_mxn FROM trips GROUP BY driver_id",
+ p15:"SELECT d.driver_id, d.name, t.trip_id, t.status FROM drivers d LEFT JOIN trips t ON d.driver_id = t.driver_id WHERE d.driver_id IN (110, 111)",
+ p16:"SELECT * FROM trips WHERE status = 'completed' AND fare_mxn > 100",
+ p17:"SELECT SUM(fare_mxn IS NULL) AS nulos FROM trips",
+ p18:"SELECT driver_id, COUNT(trip_id) AS viajes, SUM(fare_mxn) AS ingreso FROM trips GROUP BY driver_id",
+ p19:"SELECT city, ROUND(COUNT(*) * 1.0 / (SELECT COUNT(city) FROM drivers), 3) AS proportion FROM drivers WHERE city IS NOT NULL GROUP BY city ORDER BY 2 DESC",
+ p20:"SELECT * FROM trips ORDER BY fare_mxn DESC LIMIT 5",
+ p30:"WITH v AS (SELECT driver_id, JULIANDAY(trip_date) - JULIANDAY(LAG(trip_date) OVER (PARTITION BY driver_id ORDER BY trip_date)) AS dias FROM trips) SELECT driver_id, AVG(dias) AS dias FROM v GROUP BY driver_id",
+ p31:"SELECT driver_id, trip_date, ROW_NUMBER() OVER (PARTITION BY driver_id ORDER BY trip_date) AS n FROM trips ORDER BY driver_id, trip_date LIMIT 10"
+};
+const SHOW = { p2:'completados.head()', p4:"base[base['driver_id'].isin([110, 111, 112])]", p10:'', p12:'', p13:'', p30:'', p31:"trips[['driver_id', 'trip_date', 'n']].sort_values(['driver_id', 'trip_date']).head(10)", p9:'', p11:'', p8:'' };
+for (const m of Object.values(M)) for (const e of m.ex) { if (e.d == null) e.d = D[e.id] || 2; if (EQ[e.id]) e.eq = EQ[e.id]; if (SHOW[e.id] && !e.show) e.show = SHOW[e.id]; }
+}
+</script>
+<script>
+{
 /* ============ chuletas ============ */
 const C = window.CHEATS = {};
 C.sql = `<div class="cheat"><h3>Orden en que se escribe</h3><p><code>SELECT</code> → <code>FROM</code> → <code>JOIN ... ON</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>ORDER BY</code> → <code>LIMIT</code></p>
@@ -515,14 +640,20 @@ window.PHRASES = [["Could you repeat the question, please?","¿Puede repetir la 
 {
 /* ============ estado ============ */
 const KEY = 'practica-tecnica-omar-v1';
-let P = { done: {}, last: null, day: {} };
+let P = { done: {}, last: null, day: {}, log: [], levels: null, showAll: false };
 try { const raw = localStorage.getItem(KEY); if (raw) P = Object.assign(P, JSON.parse(raw)); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
-const MODS = window.MODS, ORDER = ['home', 'sql', 'py', 'en', 'an'];
-const HASH = { home: 'inicio', sql: 'sql', py: 'python', en: 'ingles', an: 'analisis' };
+const MODS = window.MODS, ORDER = ['home', 'sql', 'py', 'en', 'an', 'prog'];
+const HASH = { home: 'inicio', sql: 'sql', py: 'python', en: 'ingles', an: 'analisis', prog: 'progreso' };
 const UNHASH = Object.fromEntries(Object.entries(HASH).map(([k, v]) => [v, k]));
-function mark(id, st) { const prev = P.done[id]; if (prev === 'ok') return; if (st === 'ok') { const d = today(); P.day[d] = (P.day[d] || 0) + 1; } if (st === 'ok' || !prev || (st === 'sol' && prev === 'try')) P.done[id] = st; save(); }
-const count = (mod, lvl) => { const ex = MODS[mod].ex.filter(e => lvl == null || e.lvl === lvl); return { ok: ex.filter(e => P.done[e.id] === 'ok').length, n: ex.length }; };
+const MODOF = { s: 'sql', p: 'py', e: 'en', a: 'an' };
+const modOf = id => MODOF[id[0]];
+const lvlOf = mod => (P.levels && P.levels[mod]) || 2;
+const visible = e => P.showAll || e.d <= lvlOf(modOf(e.id));
+let openedAt = Date.now();
+function logEv(id, r) { const now = Date.now(); const ms = Math.min(now - openedAt, 15 * 60000); openedAt = now; const e = MODS[modOf(id)].ex.find(x => x.id === id); P.log.push({ t: now, id, r, ms, lvl: e ? e.lvl : 0, d: e ? e.d : 2, ty: e ? e.t : '' }); if (P.log.length > 4000) P.log = P.log.slice(-4000); }
+function mark(id, st) { logEv(id, st); const prev = P.done[id]; if (prev === 'ok') { save(); return; } if (st === 'ok') { const d = today(); P.day[d] = (P.day[d] || 0) + 1; } if (st === 'ok' || !prev || (st === 'sol' && prev === 'try')) P.done[id] = st; save(); }
+const count = (mod, lvl) => { const ex = MODS[mod].ex.filter(e => (lvl == null || e.lvl === lvl) && visible(e)); return { ok: ex.filter(e => P.done[e.id] === 'ok').length, n: ex.length }; };
 let cur = { sec: 'home', lvl: 0, ex: null };
 
 /* ============ iconos ============ */
@@ -531,9 +662,10 @@ const ICON = {
   sql: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--sql)" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg>',
   py: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--py)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>',
   en: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--en)" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg>',
-  an: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--an)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 12V10M10.5 12V8M13 12v-3"/></svg>'
+  an: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--an)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 12V10M10.5 12V8M13 12v-3"/></svg>',
+  prog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>'
 };
-const SECNAME = { home: 'Inicio', sql: 'SQL', py: 'Python', en: 'Inglés', an: 'Análisis' };
+const SECNAME = { home: 'Inicio', sql: 'SQL', py: 'Python', en: 'Inglés', an: 'Análisis', prog: 'Progreso' };
 function renderNav() { $('#nav').innerHTML = ORDER.map(k => '<button data-sec="' + k + '"' + (cur.sec === k ? ' aria-current="page"' : '') + '>' + ICON[k] + '<span>' + SECNAME[k] + '</span></button>').join(''); }
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-sec]'); if (b) go(b.dataset.sec); });
 const PALS = [['vino','Vino y oro','Fondo vino, acentos oro y rosa',['#2e0f20','#f2c14e','#ff8fb1','#8fd3ff']],['grafito','Grafito y lima','Gris carbón con lima y naranja',['#1d2126','#c6f04a','#ff9a4a','#7cc8ff']],['arena','Claro arena','Fondo claro, terracota y azul',['#f8f2e8','#c4552d','#2f6fa8','#a8730c']],['bosque','Bosque y menta','Verde profundo, coral y menta',['#0c2a1f','#ff8a7a','#6fe3a8','#ffd36e']]];
@@ -546,7 +678,7 @@ $('#palBtn').addEventListener('click', () => {
   $('#sheet').classList.add('open');
   $('#sheetBody').querySelector('.pals').addEventListener('click', ev => { const b = ev.target.closest('[data-p]'); if (!b) return; pal = b.dataset.p; try { localStorage.setItem('querylab-pal', pal); } catch (e) {} applyPal(); setAcc(); $('#sheetBody').querySelectorAll('.palo').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === pal)); });
 });
-function setAcc() { document.documentElement.style.setProperty('--acc', cur.sec === 'home' ? 'var(--coral)' : MODS[cur.sec].color); }
+function setAcc() { document.documentElement.style.setProperty('--acc', cur.sec === 'home' || cur.sec === 'prog' ? 'var(--coral)' : MODS[cur.sec].color); }
 function go(sec, lvl) { cur = { sec, lvl: lvl || 0, ex: null }; if (location.hash.slice(1) !== HASH[sec]) { try { history.replaceState(null, '', '#' + HASH[sec]); } catch (e) { location.hash = HASH[sec]; } } render(); window.scrollTo(0, 0); }
 window.addEventListener('hashchange', () => { const s = UNHASH[location.hash.slice(1)]; if (s && s !== cur.sec) go(s); });
 
@@ -597,12 +729,13 @@ function renderHome() {
   $('#fabRand').addEventListener('click', randomEx);
 }
 function randomEx() {
-  const pool = []; for (const m of ['sql', 'py', 'en', 'an']) MODS[m].ex.forEach((e, i) => { if (P.done[e.id] !== 'ok') pool.push([m, i]); });
-  if (!pool.length) { for (const m of ['sql', 'py', 'en', 'an']) MODS[m].ex.forEach((e, i) => pool.push([m, i])); }
+  const pool = []; for (const m of ['sql', 'py', 'en', 'an']) MODS[m].ex.forEach((e, i) => { if (P.done[e.id] !== 'ok' && visible(e)) pool.push([m, i]); });
+  if (!pool.length) { for (const m of ['sql', 'py', 'en', 'an']) MODS[m].ex.forEach((e, i) => { if (visible(e)) pool.push([m, i]); }); }
   const [m, i] = pool[Math.floor(Math.random() * pool.length)]; openEx(m, i);
 }
 
 /* ============ módulo ============ */
+const DLBL = { 1: 'Básico', 2: 'Intermedio', 3: 'Avanzado' };
 const TLBL = { mc: 'Opción múltiple', order: 'Ordenar', fill: 'Completar', write: 'Escribir', fix: 'Encuentra el error', speak: 'Responder' };
 const STLBL = { ok: 'Resuelto', sol: 'Con solución', try: 'Intentado' };
 function renderModule() {
@@ -615,14 +748,15 @@ function renderModule() {
     <div class="bar" style="margin-top:8px"><i style="width:${c.ok / c.n * 100}%"></i></div>
   </section>
   <div class="tabs" role="tablist" style="margin-top:14px">${m.levels.map((l, i) => { const cc = i < 4 ? count(cur.sec, i) : null; return `<button class="tab" role="tab" data-lv="${i}" aria-selected="${i === lv}">${i < 4 ? (i + 1) + '. ' : ''}${l[0]}${cc ? '<span>' + cc.ok + '/' + cc.n + '</span>' : ''}</button>`; }).join('')}</div>
-  ${isCheat ? '<section class="card" id="cheat">' + window.CHEATS[cur.sec] + '</section>' : `<p class="lvintro">${m.levels[lv][1]}</p>
+  ${isCheat ? '<section class="card" id="cheat">' + window.CHEATS[cur.sec] + '</section>' : `<div class="lvbar"><span>Tu nivel: <b>${DLBL[lvlOf(cur.sec)]}</b></span><button class="linkb" id="chgLvl">Cambiar</button><label class="tog"><input type="checkbox" id="showAll"${P.showAll ? ' checked' : ''}> Ver todos</label></div><p class="lvintro">${m.levels[lv][1]}</p>
   ${cur.sec === 'sql' || cur.sec === 'an' ? '<div class="status" data-sqlstatus></div>' : ''}
-  <div class="exlist">${m.ex.map((e, i) => e.lvl !== lv ? '' : `<button class="exi" data-i="${i}"><span class="num">${m.ex.filter((x, j) => x.lvl === lv && j <= i).length}</span><span><span class="t">${esc(e.title)}</span><br><span class="k">${TLBL[e.t]}</span></span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : '<span class="st">Nuevo</span>'}</button>`).join('')}</div>`}`;
+  <div class="exlist">${m.ex.map((e, i) => e.lvl !== lv || !visible(e) ? '' : `<button class="exi" data-i="${i}"><span class="num">${m.ex.filter((x, j) => x.lvl === lv && visible(x) && j <= i).length}</span><span><span class="t">${esc(e.title)}</span><br><span class="k">${TLBL[e.t]} · ${DLBL[e.d]}</span></span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : '<span class="st">Nuevo</span>'}</button>`).join('')}</div>`}`;
   $('#view').querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { cur.lvl = +t.dataset.lv; render(); }));
   $('#view').querySelectorAll('.exi').forEach(b => b.addEventListener('click', () => openEx(cur.sec, +b.dataset.i)));
+  if ($('#chgLvl')) { $('#chgLvl').addEventListener('click', () => showSplash(true)); $('#showAll').addEventListener('change', ev => { P.showAll = ev.target.checked; save(); render(); }); }
   if (isCheat && cur.sec === 'en') { $('#phrases').innerHTML = window.PHRASES.map((p, i) => `<div class="phr"><div>${esc(p[0])}<small>${esc(p[1])}</small></div><button class="ib" data-say="${i}" aria-label="Escuchar">${SPK}</button></div>`).join(''); $('#phrases').addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) speak(window.PHRASES[+b.dataset.say][0]); }); }
   refreshStatus();
-  const sameLv = m.ex.map((e, i) => [e, i]).filter(([e]) => e.lvl === lv);
+  const sameLv = m.ex.map((e, i) => [e, i]).filter(([e]) => e.lvl === lv && visible(e));
   const next = sameLv.find(([e]) => P.done[e.id] !== 'ok');
   $('#fab').innerHTML = isCheat ? '' : `<button class="pill coral" id="fabStart"${next ? '' : ' disabled'}>${next ? 'Empezar donde voy' : 'Nivel completo'}</button><button class="pill sky" id="fabNext"${lv < 3 ? '' : ' disabled'}>Siguiente nivel</button>`;
   if (!isCheat) { $('#fabStart').addEventListener('click', () => next && openEx(cur.sec, next[1])); $('#fabNext').addEventListener('click', () => { if (lv < 3) { cur.lvl = lv + 1; render(); window.scrollTo(0, 0); } }); }
@@ -630,18 +764,19 @@ function renderModule() {
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
 
 /* ============ ejercicio ============ */
-function openEx(mod, i) { cur = { sec: mod, lvl: MODS[mod].ex[i].lvl, ex: i }; P.last = { mod, i }; save(); if (location.hash.slice(1) !== HASH[mod]) { try { history.replaceState(null, '', '#' + HASH[mod]); } catch (e) {} } render(); window.scrollTo(0, 0); }
+function openEx(mod, i) { openedAt = Date.now(); cur = { sec: mod, lvl: MODS[mod].ex[i].lvl, ex: i }; P.last = { mod, i }; save(); if (location.hash.slice(1) !== HASH[mod]) { try { history.replaceState(null, '', '#' + HASH[mod]); } catch (e) {} } render(); window.scrollTo(0, 0); }
 function render() {
   setAcc(); renderNav(); $('#secName').textContent = SECNAME[cur.sec];
   if (cur.sec === 'home') return renderHome();
+  if (cur.sec === 'prog') return renderProg();
   if (cur.ex == null) return renderModule();
   renderExercise();
 }
 function renderExercise() {
   const m = MODS[cur.sec], e = m.ex[cur.ex];
-  const sib = m.ex.map((x, i) => [x, i]).filter(([x]) => x.lvl === e.lvl), pos = sib.findIndex(([, i]) => i === cur.ex);
+  const sib = m.ex.map((x, i) => [x, i]).filter(([x, i]) => x.lvl === e.lvl && (visible(x) || i === cur.ex)), pos = sib.findIndex(([, i]) => i === cur.ex);
   $('#view').innerHTML = `<button class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>${m.levels[e.lvl][0]}</button>
-  <section class="card ex"><div class="exhead"><span class="c">${TLBL[e.t]} · ${pos + 1} de ${sib.length}</span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : ''}</div>
+  <section class="card ex"><div class="exhead"><span class="c">${TLBL[e.t]} · ${DLBL[e.d]} · ${pos + 1} de ${sib.length}</span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : ''}</div>
   <h2>${esc(e.title)}</h2><div id="body"></div><div id="fb"></div><div class="acts" id="acts"></div></section>`;
   $('#back').addEventListener('click', () => { cur.ex = null; render(); });
   const prev = sib[pos - 1], next = sib[pos + 1];
@@ -655,10 +790,29 @@ const acts = html => { $('#acts').innerHTML = html; };
 const codeBlock = (src, lang) => '<pre class="code">' + hl(src, lang) + '</pre>';
 
 /* --- opción múltiple --- */
-function mcHTML(q, idp) { const ord = shuffle(q.opts.map((o, i) => i), hash(q.prompt)); return `<p class="prompt">${q.prompt}</p><div class="opts" id="${idp}">${ord.map(i => `<button class="opt" data-o="${i}">${/[=()\[\]']/.test(q.opts[i]) && q.opts[i].length < 90 ? '<code>' + esc(q.opts[i]) + '</code>' : esc(q.opts[i])}</button>`).join('')}</div>`; }
+const isCode = o => /^(SELECT|WITH|FROM|trips|drivers|df|pd\.|COUNT|SUM|MIN|AVG)/.test(o) || (o.length < 45 && /[=()\[\]]/.test(o) && !/ (el|la|los|las|de|que|y|con|por) /.test(' ' + o + ' '));
+/* --- ver el resultado de un código --- */
+function showRun(e, code, box) {
+  box = box || $('#runbox'); if (!box) return;
+  const lang = e.lang || (e.id[0] === 'p' ? 'py' : 'sql');
+  if (lang === 'sql') {
+    if (!DB) { box.innerHTML = '<p class="note">El motor SQL todavía no está listo.</p>'; return; }
+    try { box.innerHTML = tableHTML(runSQL(code), 'Resultado de la consulta sobre la base de práctica', 20) + '<p class="note">Abre la base de datos (arriba a la derecha) para ver las tablas completas.</p>'; }
+    catch (err) { box.innerHTML = '<div class="fb no"><b class="h">Esta consulta da error</b><p class="mono" style="font-size:13px">' + esc(err.message) + '</p><p>' + (sqlHint(err.message) || '') + '</p></div>'; }
+    return;
+  }
+  let h = '';
+  if (e.eq && DB) { try { h += tableHTML(runSQL(e.eq), 'Así se ve el resultado (calculado al instante con el motor SQL de la app)', 15); } catch (err) {} }
+  h += '<div class="acts" style="margin-top:10px"><button class="pill ghost" data-pyrun>Ejecutar en Python real</button></div><div data-pyout></div>';
+  if (!e.eq) h = '<p class="note">Para ver qué hace este código, ejecútalo con Python. La primera vez descarga unos 15 MB.</p>' + h;
+  box.innerHTML = h;
+  box.querySelector('[data-pyrun]').addEventListener('click', () => runPy(code + (e.show ? '\n' + e.show : ''), box.querySelector('[data-pyout]')));
+}
+function mcHTML(q, idp) { const ord = shuffle(q.opts.map((o, i) => i), hash(q.prompt)); return `<p class="prompt">${q.prompt}</p><div class="opts" id="${idp}">${ord.map(i => `<button class="opt" data-o="${i}">${isCode(q.opts[i]) ? '<code>' + esc(q.opts[i]) + '</code>' : esc(q.opts[i])}</button>`).join('')}</div>`; }
 function bindMC(q, idp, onDone) { const box = document.getElementById(idp); let first = true; box.addEventListener('click', ev => { const b = ev.target.closest('.opt'); if (!b) return; const o = +b.dataset.o, ok = o === q.a; b.classList.add(ok ? 'right' : 'wrong'); if (ok) box.querySelectorAll('.opt').forEach(x => x.disabled = true); onDone(ok, first); first = false; }); }
 function rMC(e) {
-  $('#body').innerHTML = (e.code ? codeBlock(e.code, e.lang) : '') + mcHTML(e, 'mcbox');
+  $('#body').innerHTML = (e.code ? codeBlock(e.code, e.lang) + '<div class="acts" style="margin:0 0 6px"><button class="pill ghost" id="seeRes">Ver resultado</button></div><div id="runbox"></div>' : '') + mcHTML(e, 'mcbox');
+  if (e.code) $('#seeRes').addEventListener('click', () => showRun(e, e.code));
   bindMC(e, 'mcbox', (ok, first) => { if (ok) { mark(e.id, first ? 'ok' : 'sol'); fb(true, first ? 'Correcto' : 'Ahora sí', '<p>' + e.why + '</p>'); } else { mark(e.id, 'try'); fb(false, 'No es esa', '<p>Vuelve a leer el código línea por línea y prueba otra opción.</p>'); } });
 }
 
@@ -702,7 +856,7 @@ function rOrder(e) {
   const all = e.pieces.concat(e.extra || []), block = !!e.block;
   const st = { line: [], bank: shuffle(all.map((p, i) => i), hash(e.id)) };
   const chipCls = 'chip' + (e.word ? ' word' : '');
-  $('#body').innerHTML = `<p class="prompt">${e.prompt}</p><div class="zlbl">Tu respuesta</div><div class="zone ans ${block ? 'blocky' : ''}" id="line" data-z="line" data-empty="Arrastra o toca piezas para ponerlas aquí"></div><div class="zlbl">Piezas</div><div class="zone ${block ? 'blocky' : ''}" id="bank" data-z="bank"></div>`;
+  $('#body').innerHTML = `<p class="prompt">${e.prompt}</p><div class="zlbl">Tu respuesta</div><div class="zone ans ${block ? 'blocky' : ''}" id="line" data-z="line" data-empty="Arrastra o toca piezas para ponerlas aquí"></div><div class="zlbl">Piezas</div><div class="zone ${block ? 'blocky' : ''}" id="bank" data-z="bank"></div><div id="runbox"></div>`;
   const draw = marks => {
     $('#line').innerHTML = st.line.map((i, k) => `<button class="${chipCls}${marks ? (marks[k] ? ' good' : ' badc') : ''}" data-i="${i}"><span>${e.lang && !e.word ? hl(all[i], e.lang) : esc(all[i])}</span></button>`).join('');
     $('#bank').innerHTML = st.bank.map(i => `<button class="${chipCls}" data-i="${i}"><span>${e.lang && !e.word ? hl(all[i], e.lang) : esc(all[i])}</span></button>`).join('');
@@ -720,11 +874,11 @@ function rOrder(e) {
     if (!st.line.length) return fb(false, 'Aún no hay nada', '<p>Pon piezas en tu respuesta primero.</p>');
     const got = sentence(st.line), targets = [e.pieces].concat(e.alts || []).map(a => a.join(block ? '\n' : ' '));
     tries++;
-    if (targets.includes(got)) { mark(e.id, tries === 1 ? 'ok' : 'ok'); draw(st.line.map(() => true)); fb(true, 'Correcto', (e.lang && !e.word ? '<p>Así se ve completa:</p>' + codeBlock(got, e.lang) : '<p>' + esc(got) + '</p>') + (e.extra && e.extra.length ? '<p class="note">Sobraba: ' + e.extra.map(x => '<code>' + esc(x) + '</code>').join(', ') + '</p>' : '')); }
+    if (targets.includes(got)) { mark(e.id, tries === 1 ? 'ok' : 'ok'); draw(st.line.map(() => true)); fb(true, 'Correcto', (e.lang && !e.word ? '<p>Así se ve completa:</p>' + codeBlock(got, e.lang) : '<p>' + esc(got) + '</p>') + (e.extra && e.extra.length ? '<p class="note">Sobraba: ' + e.extra.map(x => '<code>' + esc(x) + '</code>').join(', ') + '</p>' : '')); if (e.lang && !e.word) showRun(e, e.pieces.join('\n')); }
     else { mark(e.id, 'try'); const best = targets[0].split(block ? '\n' : ' '); const marks = st.line.map((i, k) => all[i] === best[k]); draw(marks); const usedExtra = st.line.some(i => i >= e.pieces.length); fb(false, 'Todavía no', `<p>En verde lo que está en su lugar. ${st.line.length < e.pieces.length ? 'Faltan piezas. ' : ''}${usedExtra ? 'Usaste una pieza que sobra.' : ''}</p>`); }
   });
   $('#rst').addEventListener('click', () => { st.line = []; st.bank = shuffle(all.map((p, i) => i), hash(e.id) + 1); $('#fb').innerHTML = ''; draw(); });
-  $('#sol').addEventListener('click', () => { mark(e.id, 'sol'); const t = e.pieces.join(block ? '\n' : ' '); fb(false, 'Solución', (e.lang && !e.word ? codeBlock(t, e.lang) : '<p>' + esc(t) + '</p>') + '<p class="note">Reinicia y ármala tú sin mirar.</p>'); });
+  $('#sol').addEventListener('click', () => { mark(e.id, 'sol'); const t = e.pieces.join(block ? '\n' : ' '); fb(false, 'Solución', (e.lang && !e.word ? codeBlock(t, e.lang) : '<p>' + esc(t) + '</p>') + '<p class="note">Reinicia y ármala tú sin mirar.</p>'); if (e.lang && !e.word) showRun(e, e.pieces.join('\n')); });
   if (e.word) $('#say').addEventListener('click', () => speak(e.pieces.join(' ')));
 }
 
@@ -733,7 +887,7 @@ function rFill(e) {
   const opts = e.ans.concat(e.extra || []), segs = e.tpl.split('__');
   const st = { blanks: e.ans.map(() => null), bank: shuffle(opts.map((o, i) => i), hash(e.id)) };
   const lang = e.word ? null : e.lang;
-  $('#body').innerHTML = `<p class="prompt">${e.word ? 'Completa la oración.' : 'Completa el código.'}</p><div id="tpl"></div><div class="zlbl">Piezas</div><div class="zone" id="bank" data-z="bank"></div>`;
+  $('#body').innerHTML = `<p class="prompt">${e.word ? 'Completa la oración.' : 'Completa el código.'}</p><div id="tpl"></div><div class="zlbl">Piezas</div><div class="zone" id="bank" data-z="bank"></div><div id="runbox"></div>`;
   const draw = marks => {
     let h = ''; segs.forEach((s, k) => { h += lang ? hl(s, lang) : esc(s); if (k < e.ans.length) { const v = st.blanks[k]; h += `<span class="blank${v == null ? ' empty' : ''}${marks ? (marks[k] ? ' good' : ' badc') : ''}" data-b="${k}" role="button" tabindex="0" aria-label="Hueco ${k + 1}">${v == null ? '_____' : esc(opts[v])}</span>`; } });
     $('#tpl').innerHTML = e.word ? '<div class="sent">' + h + '</div>' : '<pre class="code">' + h + '</pre>';
@@ -751,10 +905,10 @@ function rFill(e) {
   $('#chk').addEventListener('click', () => {
     if (st.blanks.includes(null)) return fb(false, 'Faltan huecos', '<p>Llena todos los huecos antes de revisar.</p>');
     const marks = st.blanks.map((v, k) => opts[v] === e.ans[k]); draw(marks);
-    if (marks.every(Boolean)) { mark(e.id, 'ok'); fb(true, 'Correcto', e.why ? '<p>' + e.why + '</p>' : ''); }
+    if (marks.every(Boolean)) { mark(e.id, 'ok'); fb(true, 'Correcto', e.why ? '<p>' + e.why + '</p>' : ''); if (!e.word) showRun(e, full()); }
     else { mark(e.id, 'try'); fb(false, 'Revisa los huecos en rojo', '<p>Toca un hueco para vaciarlo y prueba otra pieza.</p>'); }
   });
-  $('#sol').addEventListener('click', () => { mark(e.id, 'sol'); fb(false, 'Solución', (e.word ? '<p>' + esc(full()) + '</p>' : codeBlock(full(), e.lang)) + (e.why ? '<p>' + e.why + '</p>' : '')); });
+  $('#sol').addEventListener('click', () => { mark(e.id, 'sol'); fb(false, 'Solución', (e.word ? '<p>' + esc(full()) + '</p>' : codeBlock(full(), e.lang)) + (e.why ? '<p>' + e.why + '</p>' : '')); if (!e.word) showRun(e, full()); });
   if (e.word) $('#say').addEventListener('click', () => speak(full()));
 }
 
@@ -794,7 +948,7 @@ function rWrite(e) {
       const ok = res.every(r => r[0]) && !errs.length; mark(e.id, ok ? 'ok' : 'try');
       fb(ok, ok ? 'La estructura es correcta' : 'Le falta algo', '<div class="chk">' + res.map(([y, l]) => `<div><i class="${y ? 'y' : 'n'}">${y ? 'Sí' : 'Falta'}</i><span>${l}</span></div>`).join('') + '</div>' + errs.map(x => '<p>' + x + '</p>').join('') + '<p class="note">Esta revisión busca la forma del código. Para ver si de verdad corre, usa "Ejecutar en Python".</p>');
     });
-    $('#pyrun').addEventListener('click', () => runPy(ta.value));
+    $('#pyrun').addEventListener('click', () => runPy(ta.value, $('#out')));
   }
 }
 
@@ -812,8 +966,8 @@ function loadPy(status) {
   });
   return pyLoading;
 }
-async function runPy(code) {
-  const out = $('#out'); const status = m => { out.innerHTML = '<p class="status"><i></i>' + esc(m) + '</p>'; };
+async function runPy(code, out) {
+  out = out || $('#out'); const status = m => { out.innerHTML = '<p class="status"><i></i>' + esc(m) + '</p>'; };
   try {
     const py = await loadPy(status); status('Ejecutando...');
     const lines = []; py.setStdout({ batched: s => lines.push(s) }); py.setStderr({ batched: s => lines.push(s) });
@@ -869,6 +1023,100 @@ function rSpeak(e) {
   });
 }
 
+/* ============ progreso ============ */
+let progF = { mod: 'all', per: 30 };
+const STEPS = ['Leer', 'Ordenar', 'Completar', 'Escribir'];
+const fmtMin = ms => { const m = Math.round(ms / 60000); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+const dkey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const pct = (a, b) => b ? Math.round(a / b * 100) : null;
+function hbar(label, ok, n, color, sub) { const p = pct(ok, n); return `<div class="hb"><span class="t">${esc(label)}</span><span class="bar"><i style="width:${p || 0}%;background:${color}"></i></span><span class="n">${p == null ? '·' : p + '%'}<small>${sub != null ? sub : n + ' int.'}</small></span></div>`; }
+function renderProg() {
+  const now = Date.now(), since = progF.per ? now - progF.per * 864e5 : 0;
+  const mods = progF.mod === 'all' ? ['sql', 'py', 'en', 'an'] : [progF.mod];
+  const L = P.log.filter(l => l.t >= since && mods.includes(modOf(l.id)));
+  const tries = L.filter(l => l.r !== 'sol'), oks = tries.filter(l => l.r === 'ok');
+  const first = {}; for (const l of P.log.filter(l => mods.includes(modOf(l.id)))) if (!first[l.id]) first[l.id] = l;
+  const firstIn = Object.values(first).filter(l => l.t >= since), firstOk = firstIn.filter(l => l.r === 'ok').length;
+  const vis = mods.flatMap(m => MODS[m].ex.filter(visible)), solved = vis.filter(e => P.done[e.id] === 'ok').length;
+  const days = new Set(P.log.map(l => dkey(l.t))); let streak = 0; { const d = new Date(); if (!days.has(dkey(d))) d.setDate(d.getDate() - 1); while (days.has(dkey(d))) { streak++; d.setDate(d.getDate() - 1); } }
+  const nd = progF.per || 30, cols = [];
+  for (let i = nd - 1; i >= 0; i--) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i); const k = dkey(d); const ls = L.filter(l => dkey(l.t) === k); cols.push({ k, day: d.getDate(), ok: ls.filter(l => l.r === 'ok').length, no: ls.filter(l => l.r === 'try').length, sol: ls.filter(l => l.r === 'sol').length }); }
+  const mx = Math.max(1, ...cols.map(c => c.ok + c.no + c.sol));
+  const byStep = STEPS.map((n, i) => { const t = tries.filter(l => l.lvl === i); return [n, t.filter(l => l.r === 'ok').length, t.length]; });
+  const byD = [1, 2, 3].map(d => { const t = tries.filter(l => l.d === d); return [DLBL[d], t.filter(l => l.r === 'ok').length, t.length]; });
+  const TY = { mc: 'Opción múltiple', order: 'Ordenar', fill: 'Completar', write: 'Escribir código', fix: 'Encontrar error', speak: 'Responder' };
+  const byT = Object.keys(TY).map(k => { const t = tries.filter(l => l.ty === k); return [TY[k], t.filter(l => l.r === 'ok').length, t.length]; }).filter(x => x[2]);
+  const fails = {}; for (const l of L) if (l.r === 'try') fails[l.id] = (fails[l.id] || 0) + 1;
+  const rev = Object.entries(fails).filter(([id]) => P.done[id] !== 'ok').sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const readAcc = pct(byStep[0][1], byStep[0][2]), writeAcc = pct(byStep[3][1], byStep[3][2]);
+  let insight = '';
+  if (readAcc != null && writeAcc != null && byStep[3][2] >= 3) insight = readAcc - writeAcc >= 20 ? `Aciertas ${readAcc}% al leer y ${writeAcc}% al escribir. Esa brecha es justo la que quieres cerrar: dedica más tiempo a Completar y Escribir.` : `Tu precisión al escribir (${writeAcc}%) ya se acerca a la de leer (${readAcc}%). Sube un nivel en las áreas donde vas así.`;
+  else if (tries.length) insight = 'Todavía hay pocos intentos en Escribir. Las métricas de producir código se vuelven útiles después de unos 5 intentos.';
+  const color = progF.mod === 'all' ? 'var(--coral)' : MODS[progF.mod].color;
+  $('#view').innerHTML = `
+  <section class="card hero"><h1 style="font-size:34px">Tu progreso</h1><p class="sub" style="margin:4px 0 14px">Cómo vas, dónde fallas y qué repasar.</p>
+    <div class="chips" id="fMod">${[['all', 'Todo'], ['sql', 'SQL'], ['py', 'Python'], ['en', 'Inglés'], ['an', 'Análisis']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${progF.mod === k}">${n}</button>`).join('')}</div>
+    <div class="chips" id="fPer" style="margin-top:6px">${[[7, '7 días'], [30, '30 días'], [0, 'Todo']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${progF.per === k}">${n}</button>`).join('')}</div>
+  </section>
+  <div class="kpis">
+    <div class="kpi"><div class="l">Resueltos</div><div class="v">${solved}<span style="font-size:.5em;color:var(--mute)"> / ${vis.length}</span></div><div class="s">de tu nivel actual</div></div>
+    <div class="kpi"><div class="l">Primer intento</div><div class="v">${firstIn.length ? pct(firstOk, firstIn.length) + '%' : '·'}</div><div class="s">${firstOk} de ${firstIn.length} ejercicios nuevos</div></div>
+    <div class="kpi"><div class="l">Aciertos por intento</div><div class="v">${tries.length ? pct(oks.length, tries.length) + '%' : '·'}</div><div class="s">${tries.length} intentos · ${L.filter(l => l.r === 'sol').length} con solución</div></div>
+    <div class="kpi"><div class="l">Tiempo y racha</div><div class="v" style="font-size:clamp(22px,6.4vw,28px)">${fmtMin(L.reduce((a, l) => a + (l.ms || 0), 0))}</div><div class="s">${streak} ${streak === 1 ? 'día seguido' : 'días seguidos'} practicando</div></div>
+  </div>
+  ${!L.length ? '<section class="card"><p class="empty">Aún no hay intentos en este periodo. Resuelve ejercicios y aquí aparecerán tus métricas.</p></section>' : `
+  <section class="card sect"><h3>Actividad por día</h3><p class="sub2">Intentos de los últimos ${nd} días.</p>
+    <div class="cols">${cols.map((c, i) => `<div class="c${i === cols.length - 1 ? ' today' : ''}" title="${c.k}: ${c.ok} bien, ${c.no} mal, ${c.sol} con solución"><i style="height:${c.ok / mx * 100}%;background:var(--good)"></i><i style="height:${c.no / mx * 100}%;background:var(--bad)"></i><i style="height:${c.sol / mx * 100}%;background:var(--py)"></i></div>`).join('')}</div>
+    <div class="xl">${cols.map((c, i) => `<span>${i % Math.ceil(nd / 7) === 0 || i === cols.length - 1 ? c.day : ''}</span>`).join('')}</div>
+    <div class="legend"><span><i style="background:var(--good)"></i>Correctos</span><span><i style="background:var(--bad)"></i>Incorrectos</span><span><i style="background:var(--py)"></i>Con solución</span></div>
+  </section>
+  <section class="card sect"><h3>Reconocer contra producir</h3><p class="sub2">Aciertos por escalón. Leer mide reconocer; Escribir mide producir.</p>
+    ${byStep.map(([n, o, t]) => hbar(n, o, t, color)).join('')}${insight ? '<p class="insight">' + insight + '</p>' : ''}
+  </section>
+  <section class="card sect"><h3>Por dificultad</h3><p class="sub2">Si vas arriba de 80% en tu nivel, súbelo.</p>${byD.map(([n, o, t]) => hbar(n, o, t, color)).join('')}</section>
+  <section class="card sect"><h3>Por tipo de ejercicio</h3><p class="sub2">Qué formato te cuesta más.</p>${byT.map(([n, o, t]) => hbar(n, o, t, color)).join('')}</section>
+  <section class="card sect"><h3>Para repasar</h3><p class="sub2">Los que más has fallado y aún no resuelves.</p>${rev.length ? '<div class="rev">' + rev.map(([id, n]) => { const m = modOf(id), i = MODS[m].ex.findIndex(x => x.id === id), e = MODS[m].ex[i]; return `<button class="exi" data-m="${m}" data-i="${i}" style="--c:${MODS[m].color}"><span class="num" style="color:${MODS[m].color}">${n}</span><span><span class="t">${esc(e.title)}</span><br><span class="k">${MODS[m].name} · ${STEPS[e.lvl] || ''} · ${DLBL[e.d]}</span></span><span class="st try">${n} fallo${n === 1 ? '' : 's'}</span></button>`; }).join('') + '</div>' : '<p class="empty">Nada pendiente en este periodo.</p>'}</section>`}
+  <section class="card sect"><h3>Avance por área y escalón</h3><p class="sub2">Porcentaje resuelto de tu nivel. Siempre muestra todas las áreas.</p>
+    <div class="heat"><span></span>${STEPS.map(n => `<span class="h">${n}</span>`).join('')}${['sql', 'py', 'en', 'an'].map(m => `<span class="rl">${MODS[m].name}</span>` + [0, 1, 2, 3].map(lv => { const c = count(m, lv), p = c.n ? Math.round(c.ok / c.n * 100) : 0; return `<span class="cell" style="background:color-mix(in srgb,${MODS[m].color} ${Math.round(p * 0.85)}%,transparent)" title="${c.ok} de ${c.n}">${c.n ? p + '%' : '·'}</span>`; }).join('')).join('')}</div>
+  </section>
+  <section class="card sect"><h3>Tus niveles</h3>${['sql', 'py', 'en', 'an'].map(m => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${MODS[m].name}</span><b>${DLBL[lvlOf(m)]}${m === 'en' ? ' (' + ['', 'A2', 'B1', 'B2'][lvlOf(m)] + ')' : ''}</b></div>`).join('')}
+    <div class="acts"><button class="pill ghost" id="pLvl">Cambiar niveles</button></div></section>
+  <section class="card sect"><h3>Tus datos</h3><p class="sub2">Se guardan solo en este navegador. Copia tu avance si vas a cambiar de teléfono o borrar datos.</p>
+    <div class="acts"><button class="pill ghost" id="pCopy">Copiar mi avance</button><button class="pill ghost" id="pReset">Reiniciar avance</button></div><div id="pMsg"></div></section>`;
+  $('#fMod').addEventListener('click', ev => { const b = ev.target.closest('[data-v]'); if (b) { progF.mod = b.dataset.v; renderProg(); } });
+  $('#fPer').addEventListener('click', ev => { const b = ev.target.closest('[data-v]'); if (b) { progF.per = +b.dataset.v; renderProg(); } });
+  $('#view').querySelectorAll('.rev .exi').forEach(b => b.addEventListener('click', () => openEx(b.dataset.m, +b.dataset.i)));
+  $('#pLvl').addEventListener('click', () => showSplash(true));
+  $('#pCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(JSON.stringify(P)); $('#pMsg').innerHTML = '<p class="note">Copiado. Pégalo en una nota para guardarlo.</p>'; } catch (e) { $('#pMsg').innerHTML = '<p class="note">Tu navegador no dejó copiar.</p>'; } });
+  let armed = false;
+  $('#pReset').addEventListener('click', () => { if (!armed) { armed = true; $('#pReset').textContent = 'Toca otra vez para borrar todo'; return; } const lv = P.levels; P = { done: {}, last: null, day: {}, log: [], levels: lv, showAll: false }; save(); renderProg(); });
+  $('#fab').innerHTML = '';
+}
+
+/* ============ pantalla de inicio y niveles ============ */
+const LVINFO = {
+  sql: ['Entiendo SELECT y WHERE; agrupar y unir tablas todavía me cuesta.', 'Uso JOIN, GROUP BY y CASE, pero me cuesta escribirlos sin ayuda.', 'Quiero funciones de ventana, CTE encadenadas, rankings y cohortes.'],
+  py: ['Sé qué es un DataFrame; filtrar y agrupar es nuevo para mí.', 'Filtro, agrupo y uno tablas con apoyo de ejemplos.', 'Quiero fechas, shift, cumcount y tablas dinámicas.'],
+  en: ['A2: me trabo armando oraciones y traduzco del español.', 'B1: me doy a entender, pero con errores y pausas.', 'B2: quiero sonar natural, matizar y defender una idea.'],
+  an: ['Quiero aprender qué revisar antes de consultar.', 'Métricas de negocio, casos y validación de resultados.', 'Experimentos: reparto, interferencia, novedad y Simpson.']
+};
+function showSplash(edit) {
+  const sp = $('#splash'), lv = Object.assign({ sql: 2, py: 2, en: 2, an: 2 }, P.levels || {});
+  const draw = () => {
+    $('#splashIn').innerHTML = `<div class="splogo">${document.querySelector('.brand svg').outerHTML}<h1>Query <span>Lab</span></h1><p>Práctica por escalones de SQL, Python, inglés y análisis para entrevistas de datos.</p>
+      ${edit ? '' : `<div class="load" aria-hidden="true"><i id="ldBar"></i></div><div class="loadt" id="ldTxt">Preparando la base de práctica...</div>`}</div>
+      <h2 style="margin:22px 0 2px;font-size:24px">${edit ? 'Cambia tu nivel' : 'Elige tu nivel en cada área'}</h2><p class="note" style="margin-top:4px">Decide qué ejercicios ves. Puedes cambiarlo cuando quieras y también ver todos.</p>
+      ${['sql', 'py', 'en', 'an'].map(m => `<div class="pick"><h3><i style="background:${MODS[m].color}"></i>${MODS[m].name}</h3><div class="seg" data-m="${m}">${[1, 2, 3].map(d => `<button data-d="${d}" aria-pressed="${lv[m] === d}">${DLBL[d]}${m === 'en' ? ' ' + ['', 'A2', 'B1', 'B2'][d] : ''}</button>`).join('')}</div><p class="pdesc">${LVINFO[m][lv[m] - 1]}</p></div>`).join('')}
+      <details><summary>Qué nivel cubre Query Lab</summary><div class="cheat"><p><b>SQL:</b> de básico a intermedio alto. Cubre lo que suele pedir una prueba de analista junior: agregaciones, JOIN, CASE, HAVING, CTE y funciones de ventana. No cubre índices, optimización ni subconsultas correlacionadas.</p><p><b>Python:</b> pandas de básico a intermedio: filtrar, agrupar, unir, fechas y pivotes. No cubre visualización, estadística formal ni modelos.</p><p><b>Inglés:</b> de A2 a B2, solo vocabulario y respuestas de entrevista de datos. No sustituye un curso general.</p><p><b>Análisis:</b> razonamiento de analista junior: calidad de datos, métricas y diseño de experimentos.</p></div></details>
+      <div class="spfoot"><button class="pill coral" id="spGo" style="width:100%">${edit ? 'Guardar' : 'Empezar'}</button></div>`;
+    $('#splashIn').querySelectorAll('.seg').forEach(g => g.addEventListener('click', ev => { const b = ev.target.closest('[data-d]'); if (!b) return; lv[g.dataset.m] = +b.dataset.d; const y = window.scrollY, st = sp.scrollTop; draw(); sp.scrollTop = st; }));
+    $('#spGo').addEventListener('click', () => { P.levels = lv; save(); sp.classList.remove('on'); render(); });
+    if (!edit) tick();
+  };
+  const tick = () => { const b = $('#ldBar'), t = $('#ldTxt'); if (!b) return; if (sqlState === 'listo') { b.style.width = '100%'; t.textContent = 'Base lista: ' + TRIPS.length + ' viajes, ' + DRIVERS.length + ' conductores'; } else if (sqlState === 'error') { b.style.width = '100%'; t.textContent = 'Sin motor SQL; el resto funciona'; } else { b.style.width = '55%'; setTimeout(tick, 300); } };
+  sp.classList.add('on'); draw();
+}
+
 /* ============ hoja de base de datos y consola ============ */
 function openDB() {
   const sh = $('#sheet'); $('#sheetTitle').textContent = 'Base de datos de práctica';
@@ -887,6 +1135,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet()
 const startSec = UNHASH[location.hash.slice(1)];
 cur.sec = startSec || 'home';
 render(); loadSQL();
+if (!P.levels) showSplash(false);
 }
 </script>
 </body>

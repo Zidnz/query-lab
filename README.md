@@ -1,6 +1,6 @@
-# Query Lab
+# Escalón
 
-Práctica por escalones para entrevistas de analista de datos: SQL, Python (pandas), inglés de entrevista y razonamiento analítico.
+Escalón es una app de práctica por escalones para entrevistas de analista de datos: SQL, Python (pandas), inglés de entrevista y razonamiento analítico.
 
 **Ver en línea:** https://zidnz.github.io/query-lab/
 
@@ -18,7 +18,8 @@ Práctica por escalones para entrevistas de analista de datos: SQL, Python (pand
 - Es una sola página estática: no hay servidor ni base de datos en línea.
 - La base de práctica (`drivers`, `trips`, `online_hours`) se crea en el navegador con [sql.js](https://github.com/sql-js/sql.js) (SQLite compilado a WebAssembly), incluido en `vendor/`.
 - La ejecución de Python usa [Pyodide](https://pyodide.org) y se descarga solo si la pides.
-- El avance y la paleta de colores se guardan en el `localStorage` del navegador.
+- El avance, tu nombre, tus niveles y la paleta (8 opciones) se guardan en el `localStorage` del navegador.
+- Incluye pantalla de bienvenida con selector de nivel por área (básico, intermedio, avanzado) y un tablero de progreso con métricas por escalón, dificultad y tipo de ejercicio.
 - Los datos son sintéticos e incluyen un viaje duplicado y un conductor sin ciudad a propósito, para practicar revisión de calidad.
 
 ## Instalar en el celular

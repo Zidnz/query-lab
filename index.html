@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#2e0f20">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Query Lab</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect x=%222%22 y=%222%22 width=%2244%22 height=%2244%22 rx=%2214%22 fill=%22%23f2c14e%22/%3E%3Cpath d=%22M19 11h10M20.5 11v9.5L12.5 34a3.2 3.2 0 0 0 2.8 4.8h17.4a3.2 3.2 0 0 0 2.8-4.8L27.5 20.5V11%22 fill=%22none%22 stroke=%22%232b1600%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<title>Escalón</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect x=%222%22 y=%222%22 width=%2244%22 height=%2244%22 rx=%2214%22 fill=%22%23f2c14e%22/%3E%3Cpath d=%22M10 37.5h6.5v-7h7v-7h7v-7H38v21z%22 fill=%22%232b1600%22/%3E%3Ccircle cx=%2234.2%22 cy=%2210.8%22 r=%223.2%22 fill=%22%232b1600%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -19,6 +19,10 @@
 :root[data-pal=grafito]{color-scheme:dark;--fg:255,255,255;--bg1:#0e1012;--bg2:#1d2126;--glow1:#2d353d;--glow2:#22282e;--ink:#f1f3f2;--ink2:#d9dedb;--mute:#aab3ad;--dim:#848d87;--well:rgba(0,0,0,.32);--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.12);--sql:#7cc8ff;--py:#c6f04a;--en:#ff9a4a;--an:#d0a8ff;--good:#c6f04a;--goodr:198,240,74;--bad:#ff7a6b;--badr:255,122,107;--coral:#c6f04a;--onA:#182000;--sky:#ff9a4a;--onB:#2a1000;--onAcc:#111;--k1:#7cc8ff;--k2:#ffb07a;--k3:#c6f04a;--k5:#d0a8ff;--topbg:rgba(29,33,38,.88);--navbg:rgba(18,20,23,.95);--sheetbg:linear-gradient(180deg,#262b31,#141619);--solid:#2a3036;--herobg:linear-gradient(160deg,rgba(198,240,74,.16),rgba(255,154,74,.08) 60%,rgba(255,255,255,.03));--acc:var(--coral)}
 :root[data-pal=arena]{color-scheme:light;--fg:70,45,20;--bg1:#efe4d3;--bg2:#f8f2e8;--glow1:#f3dcc4;--glow2:#e9e0cf;--ink:#2a211a;--ink2:#3f342a;--mute:#6e5e4f;--dim:#8d7c6c;--well:#fffaf3;--glass:rgba(255,255,255,.6);--glass2:rgba(255,255,255,.85);--line:rgba(70,45,20,.15);--sql:#2f6fa8;--py:#a8730c;--en:#c4552d;--an:#7a4fb8;--good:#1f8a5b;--goodr:31,138,91;--bad:#c0392b;--badr:192,57,43;--coral:#c4552d;--onA:#fff;--sky:#2f6fa8;--onB:#fff;--onAcc:#fff;--k1:#2f6fa8;--k2:#b4531f;--k3:#2d7d46;--k5:#7a4fb8;--topbg:rgba(248,242,232,.9);--navbg:rgba(250,245,237,.96);--sheetbg:#fbf6ee;--solid:#fffaf3;--herobg:linear-gradient(160deg,rgba(196,85,45,.14),rgba(47,111,168,.08) 60%,rgba(255,255,255,.5));--acc:var(--coral)}
 :root[data-pal=bosque]{color-scheme:dark;--fg:255,255,255;--bg1:#051410;--bg2:#0c2a1f;--glow1:#1a4a36;--glow2:#103a2a;--ink:#eef8f2;--ink2:#d4e9dd;--mute:#a3c4b2;--dim:#7c9c8b;--well:rgba(0,0,0,.3);--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.11);--line:rgba(255,255,255,.13);--sql:#7cd4ff;--py:#ffd36e;--en:#ff8a7a;--an:#b8a6ff;--good:#6fe3a8;--goodr:111,227,168;--bad:#ff8080;--badr:255,128,128;--coral:#ff8a7a;--onA:#3a0f08;--sky:#6fe3a8;--onB:#052a18;--onAcc:#052a18;--k1:#7cd4ff;--k2:#ffb58a;--k3:#b9e89a;--k5:#b8a6ff;--topbg:rgba(12,42,31,.88);--navbg:rgba(6,22,16,.95);--sheetbg:linear-gradient(180deg,#123a2b,#071a13);--solid:#143a2c;--herobg:linear-gradient(160deg,rgba(111,227,168,.18),rgba(255,138,122,.08) 60%,rgba(255,255,255,.04));--acc:var(--sky)}
+:root[data-pal=petroleo]{color-scheme:dark;--fg:255,255,255;--bg1:#06161e;--bg2:#0c2f3b;--glow1:#1d4a66;--glow2:#0f3b45;--ink:#eef6f7;--ink2:#d6e7ea;--mute:#a7c0c6;--dim:#7d98a0;--well:rgba(0,0,0,.32);--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.11);--line:rgba(255,255,255,.13);--sql:#7cd4ff;--py:#ffcf6b;--en:#ff8d7a;--an:#c9b2ff;--good:#7ee2b8;--goodr:126,226,184;--bad:#ff8080;--badr:255,128,128;--coral:#ff8d7a;--onA:#3a0f08;--sky:#7cd4ff;--onB:#062433;--onAcc:#071a22;--k1:#7cd4ff;--k2:#ffb58a;--k3:#b9e89a;--k5:#c9b2ff;--topbg:rgba(10,40,52,.88);--navbg:rgba(6,22,30,.95);--sheetbg:linear-gradient(180deg,#0f3442,#081d26);--solid:#123744;--herobg:linear-gradient(160deg,rgba(124,212,255,.2),rgba(255,141,122,.08) 60%,rgba(255,255,255,.04));--acc:var(--coral)}
+:root[data-pal=indigo]{color-scheme:dark;--fg:255,255,255;--bg1:#0b0d24;--bg2:#171a45;--glow1:#2b2f7a;--glow2:#1c1f55;--ink:#f0f1ff;--ink2:#d9dbf7;--mute:#a9acd8;--dim:#7f83b3;--well:rgba(0,0,0,.3);--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.11);--line:rgba(255,255,255,.13);--sql:#7cc6ff;--py:#ffc857;--en:#ff8fa3;--an:#b8a4ff;--good:#7be0b0;--goodr:123,224,176;--bad:#ff7a8a;--badr:255,122,138;--coral:#ffc857;--onA:#2a1a00;--sky:#8ea2ff;--onB:#0b0d24;--onAcc:#0b0d24;--k1:#8ec5ff;--k2:#ffb38a;--k3:#b9e89a;--k5:#b8a4ff;--topbg:rgba(23,26,69,.88);--navbg:rgba(11,13,36,.95);--sheetbg:linear-gradient(180deg,#22265e,#0f1130);--solid:#22265e;--herobg:linear-gradient(160deg,rgba(255,200,87,.16),rgba(142,162,255,.12) 60%,rgba(255,255,255,.04));--acc:var(--coral)}
+:root[data-pal=mar]{color-scheme:light;--fg:15,60,60;--bg1:#dcefee;--bg2:#f2f9f8;--glow1:#cde9f0;--glow2:#e3f1ea;--ink:#0f2a2a;--ink2:#23403f;--mute:#4f6b6a;--dim:#6f8a89;--well:#ffffff;--glass:rgba(255,255,255,.65);--glass2:rgba(255,255,255,.9);--line:rgba(15,60,60,.14);--sql:#0f6fa8;--py:#a06a00;--en:#d1495b;--an:#6a4cb3;--good:#13805a;--goodr:19,128,90;--bad:#c0392b;--badr:192,57,43;--coral:#0f766e;--onA:#fff;--sky:#e4572e;--onB:#fff;--onAcc:#fff;--k1:#0f6fa8;--k2:#b4531f;--k3:#2d7d46;--k5:#6a4cb3;--topbg:rgba(242,249,248,.9);--navbg:rgba(246,251,250,.96);--sheetbg:#f7fcfb;--solid:#ffffff;--herobg:linear-gradient(160deg,rgba(15,118,110,.14),rgba(228,87,46,.08) 60%,rgba(255,255,255,.5));--acc:var(--coral)}
+:root[data-pal=tinta]{color-scheme:light;--fg:20,20,20;--bg1:#ecebe6;--bg2:#fafaf7;--glow1:#f1efe8;--glow2:#f4f3ee;--ink:#111111;--ink2:#2b2b2b;--mute:#5c5c5c;--dim:#7a7a7a;--well:#ffffff;--glass:rgba(255,255,255,.7);--glass2:#ffffff;--line:rgba(0,0,0,.12);--sql:#1d4ed8;--py:#a16207;--en:#d62828;--an:#7c3aed;--good:#15803d;--goodr:21,128,61;--bad:#d62828;--badr:214,40,40;--coral:#111111;--onA:#fff;--sky:#d62828;--onB:#fff;--onAcc:#fff;--k1:#1d4ed8;--k2:#b45309;--k3:#15803d;--k5:#7c3aed;--topbg:rgba(250,250,247,.92);--navbg:rgba(250,250,247,.97);--sheetbg:#fafaf7;--solid:#ffffff;--herobg:linear-gradient(160deg,rgba(0,0,0,.05),rgba(214,40,40,.06) 60%,rgba(255,255,255,.6));--acc:var(--coral)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{background:radial-gradient(120% 60% at 85% 0%,var(--glow1) 0%,transparent 60%),radial-gradient(90% 50% at 0% 40%,var(--glow2) 0%,transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg1) 70%);background-attachment:fixed;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -31,7 +35,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 <style>
 .app{max-width:560px;margin:0 auto;padding:0 14px calc(150px + env(safe-area-inset-bottom))}
-.top{position:sticky;top:0;z-index:20;margin:0 -14px;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;background:var(--topbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);border-radius:0 0 26px 26px;display:grid;grid-template-columns:1fr 44px 44px;gap:6px;align-items:center}
+.top{position:sticky;top:0;z-index:20;margin:0 -14px;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;background:var(--topbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);border-radius:0 0 26px 26px;display:grid;grid-template-columns:1fr 44px 44px 44px;gap:2px;align-items:center}
+.ib.on{background:var(--glass2);color:var(--coral)}
 .brand{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.05;letter-spacing:-.2px}
 .brand b{font-weight:700}
 .brand small{display:block;font-size:13px;color:var(--mute);letter-spacing:0;margin-top:2px}
@@ -46,7 +51,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <div class="app" id="app">
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="var(--coral)"/><path d="M19 11h10M20.5 11v9.5L12.5 34a3.2 3.2 0 0 0 2.8 4.8h17.4a3.2 3.2 0 0 0 2.8-4.8L27.5 20.5V11" fill="none" stroke="var(--onA)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.6 29h16.8l2.5 4.6a1.9 1.9 0 0 1-1.7 2.8H14.8a1.9 1.9 0 0 1-1.7-2.8z" fill="var(--onA)" opacity=".9"/><path d="M15 32.6h18M21 29v7.4M27 29v7.4" stroke="var(--coral)" stroke-width="1.4"/><circle cx="25.5" cy="24.5" r="1.4" fill="var(--onA)"/><circle cx="22.5" cy="21.5" r="1" fill="var(--onA)"/></svg><div><b>Query</b> Lab<small id="secName">Inicio</small></div></div>
+  <div class="brand"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="var(--coral)"/><path d="M10 37.5h6.5v-7h7v-7h7v-7H38v21z" fill="var(--onA)"/><circle cx="34.2" cy="10.8" r="3.2" fill="var(--onA)"/></svg><div><b>Escalón</b><small id="secName">Inicio</small></div></div>
+  <button class="ib" id="progBtn" aria-label="Ver mi progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></button>
   <button class="ib" id="palBtn" aria-label="Cambiar colores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.7-1-2.8 0-1 .8-1.6 1.8-1.6h2.2a3.7 3.7 0 0 0 3.7-3.7C20.5 6.8 16.7 3.5 12 3.5z"/><circle cx="7.8" cy="11.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.8" r="1.2" fill="currentColor"/><circle cx="15" cy="7.8" r="1.2" fill="currentColor"/></svg></button>
   <button class="ib" id="dbBtn" aria-label="Ver tablas de la base de datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></button>
 </header>
@@ -88,7 +94,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <style>
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--navbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);border-radius:30px 30px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;z-index:30}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--navbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);border-radius:30px 30px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;z-index:30}
 .nav button{border:0;background:none;border-radius:20px;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mute);min-height:58px}
 .nav button[aria-current=page]{background:var(--glass2);color:var(--ink)}
 .nav svg{width:24px;height:24px}
@@ -259,6 +265,47 @@ summary{cursor:pointer;color:var(--mute);min-height:40px;display:flex;align-item
 .pdesc{font-size:14px;color:var(--ink2);margin:8px 4px 0;min-height:2.6em}
 .spfoot{position:sticky;bottom:0;padding:14px 0 calc(6px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg1) 35%)}
 @media(max-width:380px){.hb{grid-template-columns:6.2em 1fr 3.8em}}
+</style>
+<style>
+.homehero{padding:22px 20px}
+.hh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.homehero h1{font-size:clamp(26px,7.4vw,36px)}
+.homehero .quote{margin:10px 0 0;font-size:16px}
+.bigring{position:relative;width:132px;height:132px}
+.ring .arc{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.rin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.rin b{font-size:38px;font-weight:700;font-variant-numeric:tabular-nums}
+.rin span{font-size:13px;color:var(--mute);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.stats div{background:rgba(var(--fg),.07);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column}
+.stats b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats span{font-size:12px;color:var(--mute);line-height:1.2}
+.ct{margin:0;font-size:19px}
+.stair{display:flex;align-items:flex-end;gap:8px;height:200px;margin-top:14px}
+.stp{flex:1 1 0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:6px;min-width:0}
+.blk{position:relative;border-radius:14px 14px 6px 6px;background:rgba(var(--fg),.08);border:1px solid var(--line);overflow:hidden;display:flex;align-items:flex-end}
+.blk i{display:block;width:100%;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);opacity:.9}
+.sl{font-size:13px;color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:12px;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag.on{background:var(--coral);color:var(--onA);border-radius:99px;padding:3px 0;font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.dot2{width:100%;max-width:42px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink)}
+.wd.today .dot2{outline:2px solid var(--coral);outline-offset:2px}
+.wd.today{color:var(--ink);font-weight:600}
+.mcards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.mcards::-webkit-scrollbar{display:none}
+.mc{flex:0 0 46%;max-width:200px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 18%,transparent),var(--glass) 70%);border-radius:24px;padding:14px;color:var(--ink);position:relative}
+.mc .mi{position:absolute;right:12px;top:12px;opacity:.9}
+.mc .mi svg{width:22px;height:22px}
+.mc b{font-size:18px}
+.mc span{font-size:13px;color:var(--mute)}
+.daycard h3{margin:4px 0 4px;font-size:22px;line-height:1.2}
+.tipt{margin:6px 0 0;font-size:18px;line-height:1.4}
+.namef{margin-top:18px}
+.namef label{display:block;font-weight:600;font-size:18px;margin-bottom:8px}
+.namef input{font-family:Outfit,sans-serif;font-size:18px}
+@media(max-width:370px){.bigring{width:108px;height:108px}.bigring svg{width:108px;height:108px}.rin b{font-size:30px}}
 </style>
 <div id="splash" role="dialog" aria-modal="true" aria-label="Bienvenida y nivel"><div class="wrap" id="splashIn"></div></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="in"><div class="row"><h2 id="sheetTitle">Base de datos</h2><button class="ib" id="sheetClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="sheetBody"></div></div></div>
@@ -666,9 +713,11 @@ const ICON = {
   prog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>'
 };
 const SECNAME = { home: 'Inicio', sql: 'SQL', py: 'Python', en: 'Inglés', an: 'Análisis', prog: 'Progreso' };
-function renderNav() { $('#nav').innerHTML = ORDER.map(k => '<button data-sec="' + k + '"' + (cur.sec === k ? ' aria-current="page"' : '') + '>' + ICON[k] + '<span>' + SECNAME[k] + '</span></button>').join(''); }
+const NAV = ['home', 'sql', 'py', 'en', 'an'];
+function renderNav() { $('#progBtn').classList.toggle('on', cur.sec === 'prog'); $('#nav').innerHTML = NAV.map(k => '<button data-sec="' + k + '"' + (cur.sec === k ? ' aria-current="page"' : '') + '>' + ICON[k] + '<span>' + SECNAME[k] + '</span></button>').join(''); }
+$('#progBtn').addEventListener('click', () => go('prog'));
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-sec]'); if (b) go(b.dataset.sec); });
-const PALS = [['vino','Vino y oro','Fondo vino, acentos oro y rosa',['#2e0f20','#f2c14e','#ff8fb1','#8fd3ff']],['grafito','Grafito y lima','Gris carbón con lima y naranja',['#1d2126','#c6f04a','#ff9a4a','#7cc8ff']],['arena','Claro arena','Fondo claro, terracota y azul',['#f8f2e8','#c4552d','#2f6fa8','#a8730c']],['bosque','Bosque y menta','Verde profundo, coral y menta',['#0c2a1f','#ff8a7a','#6fe3a8','#ffd36e']]];
+const PALS = [['petroleo','Petróleo y cielo','Azul profundo, coral y cielo',['#0c2f3b','#ff8d7a','#7cd4ff','#ffcf6b']],['indigo','Índigo y ámbar','Noche índigo, ámbar y lavanda',['#171a45','#ffc857','#8ea2ff','#ff8fa3']],['mar','Mar claro','Fondo claro, verde azulado y coral',['#f2f9f8','#0f766e','#e4572e','#0f6fa8']],['tinta','Tinta y papel','Blanco y negro con rojo',['#fafaf7','#111111','#d62828','#1d4ed8']],['vino','Vino y oro','Fondo vino, acentos oro y rosa',['#2e0f20','#f2c14e','#ff8fb1','#8fd3ff']],['grafito','Grafito y lima','Gris carbón con lima y naranja',['#1d2126','#c6f04a','#ff9a4a','#7cc8ff']],['arena','Claro arena','Fondo claro, terracota y azul',['#f8f2e8','#c4552d','#2f6fa8','#a8730c']],['bosque','Bosque y menta','Verde profundo, coral y menta',['#0c2a1f','#ff8a7a','#6fe3a8','#ffd36e']]];
 let pal = 'vino'; try { pal = localStorage.getItem('querylab-pal') || 'vino'; } catch (e) {}
 const applyPal = () => { document.documentElement.dataset.pal = pal; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = PALS.find(x => x[0] === pal)[3][0]; };
 applyPal();
@@ -685,32 +734,67 @@ window.addEventListener('hashchange', () => { const s = UNHASH[location.hash.sli
 /* ============ inicio ============ */
 function greet() { const h = new Date().getHours(); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; }
 const QUOTES = ['Lo que se repite, se aprende.', 'Reconocer no es lo mismo que escribir. Escribe.', 'Diez minutos diarios le ganan a tres horas un domingo.', 'Equivocarte aquí es gratis.', 'Primero la pregunta, luego la consulta.'];
+const TIPS = [['SQL', 'WHERE filtra filas antes de agrupar; HAVING filtra grupos después.'], ['SQL', 'COUNT(columna) ignora los NULL; COUNT(*) cuenta todas las filas.'], ['SQL', 'Un filtro de la tabla derecha en WHERE convierte tu LEFT JOIN en JOIN normal.'], ['SQL', '= NULL nunca es verdadero. Usa IS NULL.'], ['Python', 'Con Series usa & y |, no and ni or, y pon cada condición entre paréntesis.'], ['Python', 'merge sin how es inner: pierdes las filas sin pareja.'], ['Python', 'groupby deja el grupo como índice; reset_index() lo vuelve columna.'], ['Inglés', '"Actually" es "en realidad". "Actualmente" es "currently".'], ['Inglés', '"Explain me" no existe: es "explain to me".'], ['Análisis', 'Una tasa sin su n engaña: muestra siempre el denominador.'], ['Análisis', 'Para la flota, suma sobre suma; no promedies cocientes.'], ['Análisis', 'Sin grupo control no tienes efecto, solo un antes y después.']];
+let homeStair = 'all', tipI = null;
+const ringSVG = (p, size, stroke, color, inner) => { const r = (size - stroke) / 2, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(var(--fg),.12)" stroke-width="${stroke}"/><circle class="arc" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${c * (1 - p)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>${inner || ''}</svg>`; };
+function streakDays() { const days = new Set(P.log.map(l => dkey(l.t))); let n = 0; const d = new Date(); if (!days.has(dkey(d))) d.setDate(d.getDate() - 1); while (days.has(dkey(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
+function animateIn(root) {
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    root.querySelectorAll('.arc').forEach(a => a.style.strokeDashoffset = a.dataset.off);
+    root.querySelectorAll('[data-h]').forEach(el => el.style.height = el.dataset.h);
+    root.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count; if (reduce || !to) { el.textContent = to; return; } const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  }));
+}
 function renderHome() {
   const all = ['sql', 'py', 'en', 'an'];
   const tot = all.reduce((a, m) => { const c = count(m); return { ok: a.ok + c.ok, n: a.n + c.n }; }, { ok: 0, n: 0 });
-  const td = P.day[today()] || 0, goal = 10, sol = Object.values(P.done).filter(v => v === 'sol').length;
+  const td = P.day[today()] || 0, goal = 10, streak = streakDays();
   const d = new Date(); const fecha = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+  const todayMs = P.log.filter(l => dkey(l.t) === today()).reduce((a, l) => a + (l.ms || 0), 0);
+  const wk = []; for (let i = 6; i >= 0; i--) { const x = new Date(); x.setDate(x.getDate() - i); const k = dkey(x); wk.push({ k, l: 'DLMMJVS'[x.getDay()], n: P.log.filter(l => dkey(l.t) === k && l.r !== 'sol').length, today: i === 0 }); }
+  const wmax = Math.max(5, ...wk.map(w => w.n));
+  const sm = homeStair === 'all' ? all : [homeStair];
+  const steps = [0, 1, 2, 3].map(lv => { const c = sm.reduce((a, m) => { const k = count(m, lv); return { ok: a.ok + k.ok, n: a.n + k.n }; }, { ok: 0, n: 0 }); return c.n ? c.ok / c.n : 0; });
+  const here = steps.findIndex(p => p < 0.8); const stairColor = homeStair === 'all' ? 'var(--coral)' : MODS[homeStair].color;
+  const pool = []; all.forEach(m => MODS[m].ex.forEach((e, i) => { if (visible(e) && P.done[e.id] !== 'ok' && e.lvl >= 1) pool.push([m, i]); }));
+  const dayPick = pool.length ? pool[hash(today()) % pool.length] : null;
+  if (tipI == null) tipI = hash(today()) % TIPS.length;
+  const tip = TIPS[tipI];
   $('#view').innerHTML = `
-  <section class="card hero">
-    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><g fill="var(--ink)"><rect x="30" y="30" width="62" height="62" rx="18"/><rect x="108" y="30" width="62" height="62" rx="18"/><rect x="30" y="108" width="62" height="62" rx="18"/><rect x="108" y="108" width="62" height="62" rx="18"/></g></svg>
-    <h1>${greet()}, Omar</h1>
-    <div class="sub">${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))}</div>
-    <p class="quote">"${QUOTES[d.getDate() % QUOTES.length]}"</p>
-    <div class="lbl">Ejercicios resueltos</div>
-    <div class="big">${tot.ok}<small> de ${tot.n}</small></div>
-    <div class="lbl" style="margin-top:8px">Vistos con solución: ${sol} · Pendientes: ${tot.n - tot.ok}</div>
+  <section class="card hero homehero">
+    <div class="hh">
+      <div><h1>${greet()}${P.name ? ', ' + esc(P.name) : ''}</h1><div class="sub">${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))}</div><p class="quote">"${QUOTES[d.getDate() % QUOTES.length]}"</p></div>
+      <div class="bigring">${ringSVG(tot.n ? tot.ok / tot.n : 0, 132, 12, 'var(--coral)')}<div class="rin"><b data-count="${tot.ok}">0</b><span>de ${tot.n}</span></div></div>
+    </div>
+    <div class="stats">
+      <div><b data-count="${td}">0</b><span>hoy de ${goal}</span></div>
+      <div><b data-count="${streak}">0</b><span>${streak === 1 ? 'día seguido' : 'días seguidos'}</span></div>
+      <div><b>${fmtMin(todayMs)}</b><span>practicado hoy</span></div>
+    </div>
+    <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100, td / goal * 100)}%;background:var(--coral)"></i></div>
   </section>
-  <section class="card goal">
-    <h3>Tu meta de hoy</h3>
-    <div class="n">${td} de ${goal} ejercicios</div>
-    <div class="bar"><i style="width:${Math.min(100, td / goal * 100)}%;background:var(--coral)"></i></div>
-    <p class="note">Solo cuentan los resueltos sin ver la solución.</p>
+
+  <section class="card">
+    <div class="row"><h3 class="ct">Tu escalera</h3><span class="lbl" style="font-size:14px">Leer → Escribir</span></div>
+    <div class="chips" id="stFil" style="margin-top:8px">${[['all', 'Todo'], ['sql', 'SQL'], ['py', 'Python'], ['en', 'Inglés'], ['an', 'Análisis']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${homeStair === k}">${n}</button>`).join('')}</div>
+    <div class="stair">${steps.map((p, i) => `<div class="stp"><span class="tag${i === here ? ' on' : ''}">${i === here ? 'Estás aquí' : Math.round(p * 100) + '%'}</span><div class="blk" style="height:${34 + i * 18}%"><i data-h="${Math.round(p * 100)}%" style="background:${stairColor}"></i></div><span class="sl">${STEPS[i]}</span></div>`).join('')}</div>
+    <p class="note" style="margin-top:8px">Cada escalón se llena con lo que resuelves de tu nivel. Llegar a 80% en uno es la señal para concentrarte en el siguiente.</p>
   </section>
-  <section class="card rows">
-    ${all.map(m => { const c = count(m); return `<button class="r" data-go="${m}" style="--c:${MODS[m].color}"><span class="dot"></span><span>${MODS[m].name}</span><span class="v">${c.ok} / ${c.n}</span><span class="bar"><i style="width:${c.n ? c.ok / c.n * 100 : 0}%;background:${MODS[m].color}"></i></span></button>`; }).join('')}
+
+  <section class="card">
+    <div class="row"><h3 class="ct">Esta semana</h3><span class="lbl" style="font-size:14px">${wk.reduce((a, w) => a + w.n, 0)} intentos</span></div>
+    <div class="week">${wk.map(w => `<div class="wd${w.today ? ' today' : ''}"><span class="dot2" style="background:color-mix(in srgb,var(--coral) ${w.n ? 25 + Math.round(w.n / wmax * 75) : 0}%,rgba(var(--fg),.08))">${w.n || ''}</span><span>${w.l}</span></div>`).join('')}</div>
   </section>
-  <section class="card plan">
-    <h3 style="margin:0;font-size:20px">Plan para esta semana</h3>
+
+  <div class="row" style="margin:20px 4px 0"><h3 class="ct">Tus áreas</h3><span class="lbl" style="font-size:14px">Desliza</span></div>
+  <div class="mcards">${all.map(m => { const c = count(m); const p = c.n ? c.ok / c.n : 0; return `<button class="mc" data-go="${m}" style="--c:${MODS[m].color}"><span class="mi">${ICON[m]}</span>${ringSVG(p, 64, 7, MODS[m].color, `<text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${Math.round(p * 100)}%</text>`)}<b>${MODS[m].name}</b><span>${DLBL[lvlOf(m)]} · ${c.n - c.ok} pendientes</span></button>`; }).join('')}</div>
+
+  ${dayPick ? (() => { const [m, i] = dayPick, e = MODS[m].ex[i]; return `<section class="card daycard" style="background:linear-gradient(150deg,color-mix(in srgb,${MODS[m].color} 26%,transparent),var(--glass) 75%)"><span class="lbl" style="font-size:14px">Ejercicio del día</span><h3>${esc(e.title)}</h3><p class="note" style="margin:0 0 12px">${MODS[m].name} · ${STEPS[e.lvl]} · ${DLBL[e.d]}</p><button class="pill coral" id="dayGo" data-m="${m}" data-i="${i}" style="min-height:48px;font-size:17px;box-shadow:none">Resolverlo</button></section>`; })() : ''}
+
+  <section class="card tipc"><div class="row"><span class="lbl" style="font-size:14px">Dato rápido · ${tip[0]}</span><button class="linkb" id="tipNext">Otro</button></div><p class="tipt">${esc(tip[1])}</p></section>
+
+  <section class="card plan"><details><summary style="font-size:18px;color:var(--ink);font-weight:600">Plan para esta semana</summary>
     <ol>
       <li><b>Día 1.</b> SQL: Leer y Ordenar. Inglés: Errores.</li>
       <li><b>Día 2.</b> SQL: Completar. Python: Leer. Di "Tell me about yourself" en voz alta tres veces.</li>
@@ -718,11 +802,14 @@ function renderHome() {
       <li><b>Día 4.</b> Python: Completar. Inglés: tu automatización y el A/B.</li>
       <li><b>Día 5.</b> SQL: Escribir 5 a 7. Python: Escribir. Análisis: Explora.</li>
       <li><b>Después.</b> Usa "Reto al azar": prioriza lo que no has resuelto.</li>
-    </ol>
-    <p class="note">Si un ejercicio de Escribir te bloquea, regresa un escalón y haz el mismo tema en Completar. Así se cierra la brecha entre leer y escribir.</p>
-  </section>
-  <p class="note" style="text-align:center;margin:18px 0 0">Query Lab · Datos de práctica sintéticos; no son de DiDi. Tu avance se guarda solo en este navegador.</p>`;
-  $('#view').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+    </ol></details></section>
+  <p class="note" style="text-align:center;margin:18px 0 0">Escalón · Datos de práctica sintéticos; no son de DiDi. Tu avance se guarda solo en este navegador.</p>`;
+  const v = $('#view');
+  v.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+  $('#stFil').addEventListener('click', ev => { const b = ev.target.closest('[data-v]'); if (b) { homeStair = b.dataset.v; const y = window.scrollY; renderHome(); window.scrollTo(0, y); } });
+  if ($('#dayGo')) $('#dayGo').addEventListener('click', ev => openEx(ev.currentTarget.dataset.m, +ev.currentTarget.dataset.i));
+  $('#tipNext').addEventListener('click', () => { tipI = (tipI + 1) % TIPS.length; const t = TIPS[tipI]; v.querySelector('.tipc .lbl').textContent = 'Dato rápido · ' + t[0]; v.querySelector('.tipt').textContent = t[1]; });
+  animateIn(v);
   const lastOk = P.last && MODS[P.last.mod] && MODS[P.last.mod].ex[P.last.i];
   $('#fab').innerHTML = `<button class="pill coral" id="fabCont"${lastOk ? '' : ' disabled'}>Continuar</button><button class="pill sky" id="fabRand">Reto al azar</button>`;
   $('#fabCont').addEventListener('click', () => { if (lastOk) openEx(P.last.mod, P.last.i); });
@@ -1102,15 +1189,18 @@ const LVINFO = {
 };
 function showSplash(edit) {
   const sp = $('#splash'), lv = Object.assign({ sql: 2, py: 2, en: 2, an: 2 }, P.levels || {});
+  let nameVal = P.name || '';
   const draw = () => {
-    $('#splashIn').innerHTML = `<div class="splogo">${document.querySelector('.brand svg').outerHTML}<h1>Query <span>Lab</span></h1><p>Práctica por escalones de SQL, Python, inglés y análisis para entrevistas de datos.</p>
+    $('#splashIn').innerHTML = `<div class="splogo">${document.querySelector('.brand svg').outerHTML}<h1>Escalón</h1><p>Práctica por escalones de SQL, Python, inglés y análisis para entrevistas de datos.</p>
       ${edit ? '' : `<div class="load" aria-hidden="true"><i id="ldBar"></i></div><div class="loadt" id="ldTxt">Preparando la base de práctica...</div>`}</div>
-      <h2 style="margin:22px 0 2px;font-size:24px">${edit ? 'Cambia tu nivel' : 'Elige tu nivel en cada área'}</h2><p class="note" style="margin-top:4px">Decide qué ejercicios ves. Puedes cambiarlo cuando quieras y también ver todos.</p>
+      <div class="namef"><label for="nameIn">¿Cómo quieres que te llame?</label><input type="text" id="nameIn" maxlength="24" autocomplete="given-name" placeholder="Tu nombre o apodo" value="${esc(nameVal)}"></div>
+      <h2 style="margin:22px 0 2px;font-size:24px">${edit ? 'Tu nivel' : 'Elige tu nivel en cada área'}</h2><p class="note" style="margin-top:4px">Decide qué ejercicios ves. Puedes cambiarlo cuando quieras y también ver todos.</p>
       ${['sql', 'py', 'en', 'an'].map(m => `<div class="pick"><h3><i style="background:${MODS[m].color}"></i>${MODS[m].name}</h3><div class="seg" data-m="${m}">${[1, 2, 3].map(d => `<button data-d="${d}" aria-pressed="${lv[m] === d}">${DLBL[d]}${m === 'en' ? ' ' + ['', 'A2', 'B1', 'B2'][d] : ''}</button>`).join('')}</div><p class="pdesc">${LVINFO[m][lv[m] - 1]}</p></div>`).join('')}
-      <details><summary>Qué nivel cubre Query Lab</summary><div class="cheat"><p><b>SQL:</b> de básico a intermedio alto. Cubre lo que suele pedir una prueba de analista junior: agregaciones, JOIN, CASE, HAVING, CTE y funciones de ventana. No cubre índices, optimización ni subconsultas correlacionadas.</p><p><b>Python:</b> pandas de básico a intermedio: filtrar, agrupar, unir, fechas y pivotes. No cubre visualización, estadística formal ni modelos.</p><p><b>Inglés:</b> de A2 a B2, solo vocabulario y respuestas de entrevista de datos. No sustituye un curso general.</p><p><b>Análisis:</b> razonamiento de analista junior: calidad de datos, métricas y diseño de experimentos.</p></div></details>
+      <details><summary>Qué nivel cubre Escalón</summary><div class="cheat"><p><b>SQL:</b> de básico a intermedio alto. Cubre lo que suele pedir una prueba de analista junior: agregaciones, JOIN, CASE, HAVING, CTE y funciones de ventana. No cubre índices, optimización ni subconsultas correlacionadas.</p><p><b>Python:</b> pandas de básico a intermedio: filtrar, agrupar, unir, fechas y pivotes. No cubre visualización, estadística formal ni modelos.</p><p><b>Inglés:</b> de A2 a B2, solo vocabulario y respuestas de entrevista de datos. No sustituye un curso general.</p><p><b>Análisis:</b> razonamiento de analista junior: calidad de datos, métricas y diseño de experimentos.</p></div></details>
       <div class="spfoot"><button class="pill coral" id="spGo" style="width:100%">${edit ? 'Guardar' : 'Empezar'}</button></div>`;
+    $('#nameIn').addEventListener('input', ev => { nameVal = ev.target.value; });
     $('#splashIn').querySelectorAll('.seg').forEach(g => g.addEventListener('click', ev => { const b = ev.target.closest('[data-d]'); if (!b) return; lv[g.dataset.m] = +b.dataset.d; const y = window.scrollY, st = sp.scrollTop; draw(); sp.scrollTop = st; }));
-    $('#spGo').addEventListener('click', () => { P.levels = lv; save(); sp.classList.remove('on'); render(); });
+    $('#spGo').addEventListener('click', () => { P.levels = lv; P.name = nameVal.trim(); save(); sp.classList.remove('on'); render(); });
     if (!edit) tick();
   };
   const tick = () => { const b = $('#ldBar'), t = $('#ldTxt'); if (!b) return; if (sqlState === 'listo') { b.style.width = '100%'; t.textContent = 'Base lista: ' + TRIPS.length + ' viajes, ' + DRIVERS.length + ' conductores'; } else if (sqlState === 'error') { b.style.width = '100%'; t.textContent = 'Sin motor SQL; el resto funciona'; } else { b.style.width = '55%'; setTimeout(tick, 300); } };
@@ -1135,7 +1225,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet()
 const startSec = UNHASH[location.hash.slice(1)];
 cur.sec = startSec || 'home';
 render(); loadSQL();
-if (!P.levels) showSplash(false);
+if (!P.levels || P.name === undefined) showSplash(false);
 }
 </script>
 </body>

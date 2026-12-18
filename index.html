@@ -896,9 +896,20 @@ function render() {
 function renderExercise() {
   const m = MODS[cur.sec], e = m.ex[cur.ex];
   const sib = m.ex.map((x, i) => [x, i]).filter(([x, i]) => x.lvl === e.lvl && (visible(x) || i === cur.ex)), pos = sib.findIndex(([, i]) => i === cur.ex);
-  $('#view').innerHTML = `<button class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>${m.levels[e.lvl][0]}</button>
+  const TIPT = { mc: 'Descarta primero las opciones que no pueden ser. Si dudas entre dos, busca la palabra que las distingue.', order: 'Arma primero la estructura (SELECT, FROM) y luego los filtros. Sobran piezas a propósito.', fill: 'Lee la consulta completa antes de llenar. El hueco casi siempre depende de lo que viene después.', write: 'Escribe la consulta mínima que funcione, ejecútala y refina. Equivocarte aquí es gratis.', fix: 'Busca el error más barato de ver: nombre de columna, comillas, un filtro en el lugar equivocado.', speak: 'Responde en voz alta primero. Después escribe. El orden importa: hablar es lo que te van a pedir.', dict: 'Escucha la frase completa una vez antes de escribir. Puedes repetirla tantas veces como quieras.', trans: 'Traduce la idea, no palabra por palabra. Las falsas amigas son la trampa habitual.' };
+  const rdots = sib.map(([x, i], k) => `<button class="${P.done[x.id] || ''}${i === cur.ex ? ' cur' : ''}" data-j="${i}" title="${esc(x.title)}">${k + 1}</button>`).join('');
+  let tbls = '';
+  if (DB && cur.sec !== 'en') { try { tbls = DB.exec("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")[0].values.map(([n]) => { const cols = DB.exec('PRAGMA table_info(' + n + ')')[0].values.map(r => r[1]); return `<div class="tbl"><b>${n}</b><div>${cols.map(c => '<span>' + c + '</span>').join('')}</div></div>`; }).join(''); } catch (err) { tbls = ''; } }
+  const doneN = sib.filter(([x]) => P.done[x.id] === 'ok').length;
+  const rail = `<aside class="rail">
+    <section class="card"><h4>${m.levels[e.lvl][0]} · ${doneN} de ${sib.length}</h4><div class="bar"><i style="width:${sib.length ? doneN / sib.length * 100 : 0}%"></i></div><div class="rdots" id="rdots">${rdots}</div></section>
+    <section class="card"><h4>Cómo abordarlo</h4><p>${TIPT[e.t] || ''}</p></section>
+    ${tbls ? `<section class="card"><h4>Tablas de práctica</h4>${tbls}</section>` : ''}
+  </aside>`;
+  $('#view').innerHTML = `<div class="exwrap"><div class="exmain"><button class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>${m.levels[e.lvl][0]}</button>
   <section class="card ex"><div class="exhead"><span class="c">${TLBL[e.t]} · ${DLBL[e.d]} · ${pos + 1} de ${sib.length}</span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : ''}</div>
-  <h2>${esc(e.title)}</h2><div id="body"></div><div id="fb"></div><div class="acts" id="acts"></div></section>`;
+  <h2>${esc(e.title)}</h2><div id="body"></div><div id="fb"></div><div class="acts" id="acts"></div></section></div>${rail}</div>`;
+  $('#rdots').addEventListener('click', ev => { const b = ev.target.closest('[data-j]'); if (b) openEx(cur.sec, +b.dataset.j); });
   $('#back').addEventListener('click', () => { cur.ex = null; render(); });
   const prev = sib[pos - 1], next = sib[pos + 1];
   $('#fab').innerHTML = `<button class="pill ghost" id="fPrev"${prev ? '' : ' disabled'}>Anterior</button><button class="pill sky" id="fNext">${next ? 'Siguiente' : 'Terminar nivel'}</button>`;

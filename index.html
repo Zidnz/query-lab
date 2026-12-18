@@ -773,8 +773,12 @@ function renderHome() {
   const dayPick = pool.length ? pool[hash(today()) % pool.length] : null;
   if (tipI == null) tipI = hash(today()) % TIPS.length;
   const tip = TIPS[tipI];
+  const hc = {}; P.log.forEach(l => { if (l.r !== 'sol') { const k = dkey(l.t); hc[k] = (hc[k] || 0) + 1; } });
+  const radarItems = all.map(m => { const c = count(m); return { name: MODS[m].name, v: c.n ? c.ok / c.n : 0, color: MODS[m].color }; });
+  const DAYS = [['Día 1', 'SQL: Leer y Ordenar. Inglés: Errores.'], ['Día 2', 'SQL: Completar. Python: Leer. Di "Tell me about yourself" en voz alta tres veces.'], ['Día 3', 'SQL: Escribir 1 a 4. Python: Ordenar. Análisis: Proceso.'], ['Día 4', 'Python: Completar. Inglés: tu automatización y el A/B.'], ['Día 5', 'SQL: Escribir 5 a 7. Python: Escribir. Análisis: Explora.'], ['Después', 'Usa "Reto al azar": prioriza lo que no has resuelto.']];
   $('#view').innerHTML = `
-  <section class="card hero homehero">
+  <section class="card hero homehero g-hero">
+    ${MD.art('home', 'heroart')}
     <div class="hh">
       <div><h1>${greet()}${P.name ? ', ' + esc(P.name) : ''}</h1><div class="sub">${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))}</div><p class="quote">"${QUOTES[d.getDate() % QUOTES.length]}"</p></div>
       <div class="bigring">${ringSVG(tot.n ? tot.ok / tot.n : 0, 132, 12, 'var(--coral)')}<div class="rin"><b data-count="${tot.ok}">0</b><span>de ${tot.n}</span></div></div>
@@ -784,38 +788,42 @@ function renderHome() {
       <div><b data-count="${streak}">0</b><span>${streak === 1 ? 'día seguido' : 'días seguidos'}</span></div>
       <div><b>${fmtMin(todayMs)}</b><span>practicado hoy</span></div>
     </div>
-    <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100, td / goal * 100)}%;background:var(--coral)"></i></div>
+    <div class="bar" style="margin-top:14px"><i style="width:${Math.min(100, td / goal * 100)}%;background:var(--coral)"></i></div>
   </section>
 
-  <section class="card">
+  <section class="card g-act">
+    <div class="row"><h3 class="ct">Actividad</h3><span class="lbl" style="font-size:14px">${wk.reduce((a, w) => a + w.n, 0)} intentos esta semana</span></div>
+    ${MD.heat(hc, 18)}
+    <div class="hlegend">menos ${[0, 1, 2, 3, 4].map(i => `<i class="hc l${i}"></i>`).join('')} más</div>
+    <div class="week">${wk.map(w => `<div class="wd${w.today ? ' today' : ''}"><span class="dot2" style="background:color-mix(in srgb,var(--coral) ${w.n ? 25 + Math.round(w.n / wmax * 75) : 0}%,rgba(var(--fg),.08))">${w.n || ''}</span><span>${w.l}</span></div>`).join('')}</div>
+  </section>
+
+  <section class="card g-stair">
     <div class="row"><h3 class="ct">Tu escalera</h3><span class="lbl" style="font-size:14px">Leer → Escribir</span></div>
     <div class="chips" id="stFil" style="margin-top:8px">${[['all', 'Todo'], ['sql', 'SQL'], ['py', 'Python'], ['en', 'Inglés'], ['an', 'Análisis']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${homeStair === k}">${n}</button>`).join('')}</div>
     <div class="stair">${steps.map((p, i) => `<div class="stp"><span class="tag${i === here ? ' on' : ''}">${i === here ? 'Estás aquí' : Math.round(p * 100) + '%'}</span><div class="blk" style="height:${34 + i * 18}%"><i data-h="${Math.round(p * 100)}%" style="background:${stairColor}"></i></div><span class="sl">${STEPS[i]}</span></div>`).join('')}</div>
     <p class="note" style="margin-top:8px">Cada escalón se llena con lo que resuelves de tu nivel. Llegar a 80% en uno es la señal para concentrarte en el siguiente.</p>
   </section>
 
-  <section class="card">
-    <div class="row"><h3 class="ct">Esta semana</h3><span class="lbl" style="font-size:14px">${wk.reduce((a, w) => a + w.n, 0)} intentos</span></div>
-    <div class="week">${wk.map(w => `<div class="wd${w.today ? ' today' : ''}"><span class="dot2" style="background:color-mix(in srgb,var(--coral) ${w.n ? 25 + Math.round(w.n / wmax * 75) : 0}%,rgba(var(--fg),.08))">${w.n || ''}</span><span>${w.l}</span></div>`).join('')}</div>
+  <section class="card g-radar">
+    <div class="row"><h3 class="ct">Mapa de dominio</h3><span class="lbl" style="font-size:14px">por área</span></div>
+    ${MD.radar(radarItems, 270)}
+    <div class="rleg">${radarItems.map(r => `<span><i style="background:${r.color}"></i>${r.name} ${Math.round(r.v * 100)}%</span>`).join('')}</div>
   </section>
 
-  <div class="row" style="margin:20px 4px 0"><h3 class="ct">Tus áreas</h3><span class="lbl" style="font-size:14px">Desliza</span></div>
-  <div class="mcards">${all.map(m => { const c = count(m); const p = c.n ? c.ok / c.n : 0; return `<button class="mc" data-go="${m}" style="--c:${MODS[m].color}"><span class="mi">${ICON[m]}</span>${ringSVG(p, 64, 7, MODS[m].color, `<text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${Math.round(p * 100)}%</text>`)}<b>${MODS[m].name}</b><span>${DLBL[lvlOf(m)]} · ${c.n - c.ok} pendientes</span></button>`; }).join('')}</div>
-
-  ${dayPick ? (() => { const [m, i] = dayPick, e = MODS[m].ex[i]; return `<section class="card daycard" style="background:linear-gradient(150deg,color-mix(in srgb,${MODS[m].color} 26%,transparent),var(--glass) 75%)"><span class="lbl" style="font-size:14px">Ejercicio del día</span><h3>${esc(e.title)}</h3><p class="note" style="margin:0 0 12px">${MODS[m].name} · ${STEPS[e.lvl]} · ${DLBL[e.d]}</p><button class="pill coral" id="dayGo" data-m="${m}" data-i="${i}" style="min-height:48px;font-size:17px;box-shadow:none">Resolverlo</button></section>`; })() : ''}
-
+  <div class="g-day stack">
+  ${dayPick ? (() => { const [m, i] = dayPick, e = MODS[m].ex[i]; return `<section class="card daycard dayc" style="background:linear-gradient(150deg,color-mix(in srgb,${MODS[m].color} 30%,transparent),var(--glass) 78%)">${MD.art(m, 'dart')}<span class="lbl" style="font-size:14px">Ejercicio del día</span><h3>${esc(e.title)}</h3><p class="note" style="margin:0 0 14px">${MODS[m].name} · ${STEPS[e.lvl]} · ${DLBL[e.d]}</p><button class="pill coral" id="dayGo" data-m="${m}" data-i="${i}" style="min-height:48px;font-size:17px">Resolverlo</button></section>`; })() : ''}
   <section class="card tipc"><div class="row"><span class="lbl" style="font-size:14px">Dato rápido · ${tip[0]}</span><button class="linkb" id="tipNext">Otro</button></div><p class="tipt">${esc(tip[1])}</p></section>
+  </div>
 
-  <section class="card plan"><details><summary style="font-size:18px;color:var(--ink);font-weight:600">Plan para esta semana</summary>
-    <ol>
-      <li><b>Día 1.</b> SQL: Leer y Ordenar. Inglés: Errores.</li>
-      <li><b>Día 2.</b> SQL: Completar. Python: Leer. Di "Tell me about yourself" en voz alta tres veces.</li>
-      <li><b>Día 3.</b> SQL: Escribir 1 a 4. Python: Ordenar. Análisis: Proceso.</li>
-      <li><b>Día 4.</b> Python: Completar. Inglés: tu automatización y el A/B.</li>
-      <li><b>Día 5.</b> SQL: Escribir 5 a 7. Python: Escribir. Análisis: Explora.</li>
-      <li><b>Después.</b> Usa "Reto al azar": prioriza lo que no has resuelto.</li>
-    </ol></details></section>
-  <p class="note" style="text-align:center;margin:18px 0 0">Escalón · Datos de práctica sintéticos; no son de DiDi. Tu avance se guarda solo en este navegador.</p>`;
+  <div class="areas g-full">
+    <div class="arh"><h3 class="ct">Tus áreas</h3><span class="lbl" style="font-size:14px">Cada barra es un escalón</span></div>
+    <div class="mcards">${all.map(m => { const c = count(m); const p = c.n ? c.ok / c.n : 0; return `<button class="mc" data-go="${m}" style="--c:${MODS[m].color}"><span class="mart">${MD.art(m)}</span><span class="mi">${ICON[m]}</span>${ringSVG(p, 64, 7, MODS[m].color, `<text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${Math.round(p * 100)}%</text>`)}<b>${MODS[m].name}</b><span>${DLBL[lvlOf(m)]} · ${c.n - c.ok} pendientes</span><span class="lv4">${[0, 1, 2, 3].map(lv => { const k = count(m, lv); return `<i style="--p:${k.n ? Math.round(k.ok / k.n * 100) : 0}%"></i>`; }).join('')}</span><span class="gt">Entrar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`; }).join('')}</div>
+  </div>
+
+  <section class="card plan g-plan"><details${window.innerWidth >= 900 ? ' open' : ''}><summary style="font-size:18px;color:var(--ink);font-weight:600">Plan para esta semana</summary>
+    <ol>${DAYS.map(([a, b]) => `<li><b>${a}</b>${esc(b)}</li>`).join('')}</ol></details></section>
+  <p class="note g-full g-note" style="margin:18px 0 0">Escalón · Datos de práctica sintéticos; no son de DiDi. Tu avance se guarda solo en este navegador.</p>`;
   const v = $('#view');
   v.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
   $('#stFil').addEventListener('click', ev => { const b = ev.target.closest('[data-v]'); if (b) { homeStair = b.dataset.v; const y = window.scrollY; renderHome(); window.scrollTo(0, y); } });

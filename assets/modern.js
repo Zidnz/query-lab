@@ -79,6 +79,7 @@
     return `<svg class="radar" viewBox="0 0 ${size} ${size}" role="img" aria-label="Dominio por área">
       ${[.25, .5, .75, 1].map(k => `<polygon points="${ring(k)}" fill="none" stroke="rgba(var(--fg),${k === 1 ? .22 : .12})" stroke-width="1"/>`).join('')}
       ${items.map((_, i) => { const p = pt(i, 1); return `<line x1="${c}" y1="${c}" x2="${p[0]}" y2="${p[1]}" stroke="rgba(var(--fg),.12)"/>`; }).join('')}
+      <polygon points="${ring(.8)}" fill="none" stroke="var(--good)" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="4 5"/>
       <polygon class="rpoly" points="${poly}" fill="var(--coral)" fill-opacity=".26" stroke="var(--coral)" stroke-width="2.5" stroke-linejoin="round"/>
       ${items.map((it, i) => { const p = pt(i, Math.max(.04, it.v)); return `<circle class="rdot" cx="${p[0]}" cy="${p[1]}" r="6" fill="${it.color}" stroke="var(--bg1)" stroke-width="2"/>`; }).join('')}
       ${items.map((it, i) => { const p = pt(i, 1.2); const a = i % 2 ? 'start' : 'middle'; const anchor = Math.abs(p[0] - c) < 4 ? 'middle' : (p[0] > c ? 'start' : 'end'); return `<text x="${p[0]}" y="${p[1] + 4}" text-anchor="${anchor}" font-size="13" font-weight="600" fill="currentColor">${it.name}</text>`; }).join('')}

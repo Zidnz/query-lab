@@ -689,6 +689,10 @@ window.PHRASES = [["Could you repeat the question, please?","¿Puede repetir la 
 <script src="assets/lab.js"></script>
 <script src="assets/desktop.js"></script>
 <script>window.PANELS = Object.assign(window.PANELS || {}, { sql: [{ id: 10, name: 'Laboratorio', mount: el => window.LAB.mount(el) }] });</script>
+<script src="assets/english-data.js"></script>
+<script src="assets/english.js"></script>
+<script>window.ENX.install(window.MODS, ERR, window.CHEATS);</script>
+<link rel="stylesheet" href="assets/english.css">
 <script>
 {
 /* ============ estado ============ */
@@ -830,6 +834,7 @@ function randomEx() {
 /* ============ módulo ============ */
 const DLBL = { 1: 'Básico', 2: 'Intermedio', 3: 'Avanzado' };
 const TLBL = { mc: 'Opción múltiple', order: 'Ordenar', fill: 'Completar', write: 'Escribir', fix: 'Encuentra el error', speak: 'Responder' };
+Object.assign(TLBL, window.XLBL || {});
 const STLBL = { ok: 'Resuelto', sol: 'Con solución', try: 'Intentado' };
 function renderModule() {
   const m = MODS[cur.sec], lv = cur.lvl, c = count(cur.sec);
@@ -877,7 +882,7 @@ function renderExercise() {
   $('#fab').innerHTML = `<button class="pill ghost" id="fPrev"${prev ? '' : ' disabled'}>Anterior</button><button class="pill sky" id="fNext">${next ? 'Siguiente' : 'Terminar nivel'}</button>`;
   $('#fPrev').addEventListener('click', () => prev && openEx(cur.sec, prev[1]));
   $('#fNext').addEventListener('click', () => next ? openEx(cur.sec, next[1]) : (cur.ex = null, cur.lvl = Math.min(3, e.lvl + 1), render(), window.scrollTo(0, 0)));
-  ({ mc: rMC, order: rOrder, fill: rFill, write: rWrite, fix: rFix, speak: rSpeak })[e.t](e);
+  ({ mc: rMC, order: rOrder, fill: rFill, write: rWrite, fix: rFix, speak: rSpeak }[e.t] || (window.XTYPES || {})[e.t])(e);
 }
 const fb = (ok, head, html) => { $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b class="h">${head}</b>${html || ''}</div>`; };
 const acts = html => { $('#acts').innerHTML = html; };
@@ -1098,6 +1103,19 @@ function rSpeak(e) {
   $('#say').addEventListener('click', () => { if (!speak(e.model)) fb(false, 'Tu navegador no tiene voz', '<p>Lee el modelo en voz alta tú mismo.</p>'); });
   acts(`<button class="pill coral" id="chk">Revisar mi inglés</button><button class="pill sky" id="tmr">Decirla en voz alta (${e.min} s)</button><button class="pill ghost" id="mine">${SPK} Escuchar la mía</button>`);
   $('#mine').addEventListener('click', () => { if (ta.value.trim()) speak(ta.value); });
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    $('#acts').insertAdjacentHTML('beforeend', '<button class="pill ghost" id="mic">Dictar con micrófono</button>');
+    let rec = null;
+    $('#mic').addEventListener('click', () => {
+      if (rec) { rec.stop(); return; }
+      rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = false;
+      rec.onresult = ev => { let t = ''; for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) t += ev.results[i][0].transcript; if (t) { ta.value = (ta.value ? ta.value.trimEnd() + ' ' : '') + t.trim(); ta.dispatchEvent(new Event('input')); } };
+      rec.onend = () => { rec = null; $('#mic').textContent = 'Dictar con micrófono'; };
+      rec.onerror = () => { rec = null; $('#mic').textContent = 'Dictar con micrófono'; fb(false, 'No pude usar el micrófono', '<p>Revisa el permiso del navegador. El dictado funciona sobre todo en Chrome y Edge.</p>'); };
+      try { rec.start(); $('#mic').textContent = 'Detener dictado'; } catch (err) { rec = null; }
+    });
+  }
   $('#chk').addEventListener('click', () => {
     const t = ta.value.trim(); if (!t) return fb(false, 'Escribe tu respuesta primero', '<p>Aunque sea con errores: para eso es esto.</p>');
     const words = t.split(/\s+/).length, errs = englishErrors(t), keys = e.keys.map(([re, l]) => [re.test(t), l]);
@@ -1138,7 +1156,7 @@ function renderProg() {
   const mx = Math.max(1, ...cols.map(c => c.ok + c.no + c.sol));
   const byStep = STEPS.map((n, i) => { const t = tries.filter(l => l.lvl === i); return [n, t.filter(l => l.r === 'ok').length, t.length]; });
   const byD = [1, 2, 3].map(d => { const t = tries.filter(l => l.d === d); return [DLBL[d], t.filter(l => l.r === 'ok').length, t.length]; });
-  const TY = { mc: 'Opción múltiple', order: 'Ordenar', fill: 'Completar', write: 'Escribir código', fix: 'Encontrar error', speak: 'Responder' };
+  const TY = Object.assign({ mc: 'Opción múltiple', order: 'Ordenar', fill: 'Completar', write: 'Escribir código', fix: 'Encontrar error', speak: 'Responder' }, window.XLBL || {});
   const byT = Object.keys(TY).map(k => { const t = tries.filter(l => l.ty === k); return [TY[k], t.filter(l => l.r === 'ok').length, t.length]; }).filter(x => x[2]);
   const fails = {}; for (const l of L) if (l.r === 'try') fails[l.id] = (fails[l.id] || 0) + 1;
   const rev = Object.entries(fails).filter(([id]) => P.done[id] !== 'ok').sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -1228,6 +1246,7 @@ $('#sheetClose').addEventListener('click', closeSheet);
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
+window.APP = { $, mark, fb, acts, SPK, shuffle, P: () => P, save };
 /* ============ arranque ============ */
 const startSec = UNHASH[location.hash.slice(1)];
 if (startSec) go(startSec); else { cur.sec = 'home'; render(); }

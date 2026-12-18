@@ -459,5 +459,6 @@
     el.querySelector('.lb-toc').addEventListener('click', ev => { const b = ev.target.closest('[data-to]'); if (b) el.querySelector('#' + b.dataset.to).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
     el.querySelector('#lb-rules').addEventListener('click', ev => { const b = ev.target.closest('.lb-dc'); if (!b) return; const j = el.querySelector('#lb-join'); j._setType(b.dataset.t); j.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }
+  if (window.CHEATS && window.CHEATS.sql && window.CHEATS.sql.indexOf('lb-cheatnote') < 0) window.CHEATS.sql = '<div class="lb-call info lb-cheatnote"><b>Para ver los JOINs en movimiento</b><p>Abre la pestaña Laboratorio: ahí puedes cambiar el tipo de JOIN, mover el filtro entre ON y WHERE y ver qué filas sobreviven.</p></div>' + window.CHEATS.sql;
   window.LAB = { mount };
 })();

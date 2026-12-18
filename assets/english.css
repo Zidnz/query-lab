@@ -1,0 +1,56 @@
+/* Inglés: lecciones, vocabulario, dictado y traducción. Reutiliza las piezas de lab.css (lb-hero, lb-kick, lb-call). */
+.en-hero{background:linear-gradient(150deg,color-mix(in srgb,var(--en) 24%,transparent),var(--glass) 72%)}
+.en-hero h1,.en-hero h2{margin:12px 0 8px;line-height:1.08}
+.en-hero p{color:var(--ink2);margin:0 0 14px;max-width:64ch;font-size:17px}
+.en-prog{display:inline-block;padding:8px 14px;border-radius:99px;background:rgba(var(--fg),.08);font-size:15px}
+.en-grid{display:grid;gap:12px;margin-top:16px}
+.en-lcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;color:inherit;margin-top:0;min-height:150px;transition:transform .2s,border-color .2s}
+.en-lcard:hover{transform:translateY(-2px);border-color:var(--lc)}
+.en-lcard h3{margin:2px 0 0;font-size:20px;line-height:1.2;padding-right:44px}
+.en-lcard p{margin:0;color:var(--mute);font-size:15px;line-height:1.4}
+.en-lvl{display:inline-block;font:700 12px/1 Outfit,sans-serif;letter-spacing:.06em;padding:6px 10px;border-radius:99px;background:color-mix(in srgb,var(--lc,var(--en)) 22%,transparent);color:var(--lc,var(--en))}
+.en-lcard .en-lvl{position:absolute;right:16px;top:16px}
+.en-st{margin-top:auto;font-size:13px;color:var(--dim);font-weight:600}
+.en-st.ok{color:var(--good)}
+.en-disc{margin-top:18px}
+.en-lesson h2{font-size:clamp(26px,6vw,34px);line-height:1.1;margin:12px 0 12px}
+.en-lesson h3{font-size:19px;margin:24px 0 8px}
+.en-rule{margin:0;padding-left:22px;display:grid;gap:10px;color:var(--ink2);font-size:16.5px;line-height:1.5}
+.en-rule i{color:var(--ink);font-style:italic}
+.en-pairs{display:grid;gap:10px}
+.en-pair{border:1px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--well)}
+.en-pair .bad{color:var(--bad);font-size:16px}
+.en-pair .good{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-size:17px}
+.en-pair ins{text-decoration:none;color:var(--good);font-weight:600}
+.en-pair s{text-decoration-thickness:2px}
+.en-pair p{margin:6px 0 0;color:var(--mute);font-size:14.5px}
+.en-say{display:grid;gap:8px}
+.en-say div{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--well)}
+.en-spk{flex:none;width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);display:inline-grid;place-items:center;vertical-align:middle}
+.en-spk:hover{border-color:var(--en)}
+.en-diff{line-height:2;font-size:18px}
+.en-diff span{padding:2px 4px;border-radius:6px}
+.en-diff .miss{background:color-mix(in srgb,var(--good) 22%,transparent);text-decoration:underline;text-decoration-thickness:2px}
+.en-diff .extra{background:color-mix(in srgb,var(--bad) 20%,transparent);text-decoration:line-through}
+.en-dict{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.en-es{font-size:clamp(22px,5vw,30px);line-height:1.25;font-weight:600;margin:6px 0 14px;text-wrap:balance}
+.en-acc{margin:6px 0;padding-left:20px;display:grid;gap:8px}
+.en-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:14px 0}
+.en-stats div{background:rgba(var(--fg),.07);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column}
+.en-stats b{font-size:26px;font-variant-numeric:tabular-nums}
+.en-stats span{font-size:13px;color:var(--mute)}
+.en-decks{display:grid;gap:8px;margin-top:10px}
+.en-deck{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--well);min-height:56px;cursor:pointer}
+.en-deck input{width:22px;height:22px;accent-color:var(--en);flex:none}
+.en-deck small{display:block;color:var(--mute);font-size:13px}
+.en-study{max-width:760px;margin-inline:auto}
+.en-box{display:inline-flex;gap:5px}
+.en-box i{width:18px;height:6px;border-radius:99px;background:rgba(var(--fg),.16)}
+.en-box i.on{background:var(--en)}
+.en-in{width:100%;font:inherit;font-size:20px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);min-height:56px}
+.en-in:focus{outline:none;border-color:var(--en)}
+.en-ans{font-size:22px;font-weight:700;margin:6px 0}
+.en-ten{margin:8px 0 0;padding-left:24px;display:grid;gap:8px;font-size:16px}
+.en-ten ins{text-decoration:none;color:var(--good);font-weight:600}
+@media (min-width:700px){.en-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.en-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -217,3 +217,10 @@
 .lvbarx i{display:block;height:100%;width:var(--p);background:var(--acc);border-radius:inherit}
 .ph>*:not(.heroart){position:relative;z-index:1}
 @media (min-width:900px){.ph{min-height:200px}.ph h1{font-size:clamp(38px,3.2vw,52px)!important}.ph .heroart{width:30%;right:3%;bottom:-12%}}
+
+/* laboratorio: dos columnas en pantallas anchas */
+@media (min-width:1500px){
+  #panel:has(.lb-hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+  #panel:has(.lb-hero)>.card{margin:0}
+  #panel:has(.lb-hero)>.lb-hero,#panel:has(.lb-hero)>#lb-esq,#panel:has(.lb-hero)>#lb-join{grid-column:1/-1}
+}

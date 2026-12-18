@@ -849,16 +849,28 @@ const STLBL = { ok: 'Resuelto', sol: 'Con solución', try: 'Intentado' };
 function renderModule() {
   const m = MODS[cur.sec], lv = cur.lvl, c = count(cur.sec);
   const isCheat = lv === 4, panels = (window.PANELS || {})[cur.sec] || [], panel = panels.find(x => x.id === lv), isPanel = !!panel;
+  const PDESC = { sql: { 10: 'JOINs, ON contra WHERE y orden de ejecución, viéndolos moverse.' }, en: { 10: '12 lecciones con la regla, pares español-inglés y una prueba.', 11: 'Repaso espaciado: escribes la frase, no la eliges.' } };
+  const lastHere = P.last && P.last.mod === cur.sec && m.ex[P.last.i];
+  const mgrid = (isPanel || isCheat) ? '' : `<div class="mgrid">
+    ${panels.map(x => `<button class="sc" data-jump="${x.id}"><span class="scn">${x.name}</span><span class="scd">${(PDESC[cur.sec] || {})[x.id] || ''}</span><span class="gt">Abrir <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}
+    ${lastHere ? `<button class="sc" data-last="1"><span class="scn">Retomar</span><span class="scd">${esc(lastHere.title)}</span><span class="gt">Continuar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>` : ''}
+    <button class="sc" data-jump="4"><span class="scn">Chuleta</span><span class="scd">Lo esencial de ${m.name} en una página, con las trampas más comunes.</span><span class="gt">Abrir <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    ${[0, 1, 2, 3].filter(i => i !== lv).map(i => { const k = count(cur.sec, i); const pp = k.n ? k.ok / k.n : 0; return `<button class="sc lvc" data-jump="${i}" style="--p:${Math.round(pp * 100)}%"><span class="scn">${i + 1}. ${STEPS[i]}</span><span class="scd">${k.ok} de ${k.n} resueltos</span><span class="lvbarx"><i></i></span></button>`; }).join('')}
+  </div>`;
   $('#view').innerHTML = `
-  <section class="card hero modhead" style="background:linear-gradient(160deg,color-mix(in srgb,${m.color} 22%,transparent),var(--glass) 70%)">
+  <section class="card hero modhead mh" style="background:linear-gradient(160deg,color-mix(in srgb,${m.color} 26%,transparent),var(--glass) 72%)">
+    ${MD.art(cur.sec)}
     <h1>${m.name}</h1><p>${m.desc}</p>
     <div class="row"><span class="lbl">Dominio</span><b>${c.ok} de ${c.n}</b></div>
-    <div class="bar" style="margin-top:8px"><i style="width:${c.ok / c.n * 100}%"></i></div>
+    <div class="bar" style="margin-top:8px"><i style="width:${c.n ? c.ok / c.n * 100 : 0}%"></i></div>
+    <div class="mhs"><span>Nivel <b>${DLBL[lvlOf(cur.sec)]}</b></span><span><b>${c.n - c.ok}</b> pendientes</span>${[0, 1, 2, 3].map(i => { const k = count(cur.sec, i); return `<span>${STEPS[i]} <b>${k.ok}/${k.n}</b></span>`; }).join('')}</div>
   </section>
   <div class="tabs" role="tablist" style="margin-top:14px">${panels.map(x => `<button class="tab tabpanel" role="tab" data-lv="${x.id}" aria-selected="${x.id === lv}">${x.name}</button>`).join('')}${m.levels.map((l, i) => { const cc = i < 4 ? count(cur.sec, i) : null; return `<button class="tab" role="tab" data-lv="${i}" aria-selected="${i === lv}">${i < 4 ? (i + 1) + '. ' : ''}${l[0]}${cc ? '<span>' + cc.ok + '/' + cc.n + '</span>' : ''}</button>`; }).join('')}</div>
   ${isPanel ? '<div id="panel"></div>' : isCheat ? '<section class="card" id="cheat">' + window.CHEATS[cur.sec] + '</section>' : `<div class="lvbar"><span>Tu nivel: <b>${DLBL[lvlOf(cur.sec)]}</b></span><button class="linkb" id="chgLvl">Cambiar</button><label class="tog"><input type="checkbox" id="showAll"${P.showAll ? ' checked' : ''}> Ver todos</label></div><p class="lvintro">${m.levels[lv][1]}</p>
   ${cur.sec === 'sql' || cur.sec === 'an' ? '<div class="status" data-sqlstatus></div>' : ''}
-  <div class="exlist">${m.ex.map((e, i) => e.lvl !== lv || !visible(e) ? '' : `<button class="exi" data-i="${i}"><span class="num">${m.ex.filter((x, j) => x.lvl === lv && visible(x) && j <= i).length}</span><span><span class="t">${esc(e.title)}</span><br><span class="k">${TLBL[e.t]} · ${DLBL[e.d]}</span></span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : '<span class="st">Nuevo</span>'}</button>`).join('')}</div>`}`;
+  <div class="exlist">${m.ex.map((e, i) => e.lvl !== lv || !visible(e) ? '' : `<button class="exi${P.done[e.id] === 'ok' ? ' d-ok' : ''}" data-i="${i}"><span class="gl">${MD.glyph(e.t)}<em>${m.ex.filter((x, j) => x.lvl === lv && visible(x) && j <= i).length}</em></span><span class="tx"><span class="t">${esc(e.title)}</span><span class="k">${TLBL[e.t]} <span class="pips" title="${DLBL[e.d]}">${[1, 2, 3].map(n => '<i' + (n <= e.d ? ' class="on"' : '') + '></i>').join('')}</span></span></span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : '<span class="st">Nuevo</span>'}</button>`).join('')}</div>${mgrid}`}`;
+  $('#view').querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { cur.lvl = +b.dataset.jump; render(); window.scrollTo(0, 0); }));
+  $('#view').querySelectorAll('[data-last]').forEach(b => b.addEventListener('click', () => openEx(P.last.mod, P.last.i)));
   $('#view').querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { cur.lvl = +t.dataset.lv; render(); }));
   $('#view').querySelectorAll('.exi').forEach(b => b.addEventListener('click', () => openEx(cur.sec, +b.dataset.i)));
   if ($('#chgLvl')) { $('#chgLvl').addEventListener('click', () => showSplash(true)); $('#showAll').addEventListener('change', ev => { P.showAll = ev.target.checked; save(); render(); }); }

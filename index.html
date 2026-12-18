@@ -683,6 +683,12 @@ window.PHRASES = [["Could you repeat the question, please?","¿Puede repetir la 
 }
 </script>
 
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/desktop.css">
+<script src="assets/lab-engine.js"></script>
+<script src="assets/lab.js"></script>
+<script src="assets/desktop.js"></script>
+<script>window.PANELS = Object.assign(window.PANELS || {}, { sql: [{ id: 10, name: 'Laboratorio', mount: el => window.LAB.mount(el) }] });</script>
 <script>
 {
 /* ============ estado ============ */
@@ -728,7 +734,7 @@ $('#palBtn').addEventListener('click', () => {
   $('#sheetBody').querySelector('.pals').addEventListener('click', ev => { const b = ev.target.closest('[data-p]'); if (!b) return; pal = b.dataset.p; try { localStorage.setItem('querylab-pal', pal); } catch (e) {} applyPal(); setAcc(); $('#sheetBody').querySelectorAll('.palo').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === pal)); });
 });
 function setAcc() { document.documentElement.style.setProperty('--acc', cur.sec === 'home' || cur.sec === 'prog' ? 'var(--coral)' : MODS[cur.sec].color); }
-function go(sec, lvl) { cur = { sec, lvl: lvl || 0, ex: null }; if (location.hash.slice(1) !== HASH[sec]) { try { history.replaceState(null, '', '#' + HASH[sec]); } catch (e) { location.hash = HASH[sec]; } } render(); window.scrollTo(0, 0); }
+function go(sec, lvl) { const pn = (window.PANELS || {})[sec]; cur = { sec, lvl: lvl != null ? lvl : (pn && pn[0] && !(P.seenPanel || {})[sec]) ? pn[0].id : 0, ex: null }; if (pn && cur.lvl === (pn[0] || {}).id) { P.seenPanel = Object.assign(P.seenPanel || {}, { [sec]: 1 }); save(); } if (location.hash.slice(1) !== HASH[sec]) { try { history.replaceState(null, '', '#' + HASH[sec]); } catch (e) { location.hash = HASH[sec]; } } render(); window.scrollTo(0, 0); }
 window.addEventListener('hashchange', () => { const s = UNHASH[location.hash.slice(1)]; if (s && s !== cur.sec) go(s); });
 
 /* ============ inicio ============ */
@@ -827,21 +833,22 @@ const TLBL = { mc: 'Opción múltiple', order: 'Ordenar', fill: 'Completar', wri
 const STLBL = { ok: 'Resuelto', sol: 'Con solución', try: 'Intentado' };
 function renderModule() {
   const m = MODS[cur.sec], lv = cur.lvl, c = count(cur.sec);
-  const isCheat = lv === 4;
+  const isCheat = lv === 4, panels = (window.PANELS || {})[cur.sec] || [], panel = panels.find(x => x.id === lv), isPanel = !!panel;
   $('#view').innerHTML = `
   <section class="card hero modhead" style="background:linear-gradient(160deg,color-mix(in srgb,${m.color} 22%,transparent),var(--glass) 70%)">
     <h1>${m.name}</h1><p>${m.desc}</p>
     <div class="row"><span class="lbl">Dominio</span><b>${c.ok} de ${c.n}</b></div>
     <div class="bar" style="margin-top:8px"><i style="width:${c.ok / c.n * 100}%"></i></div>
   </section>
-  <div class="tabs" role="tablist" style="margin-top:14px">${m.levels.map((l, i) => { const cc = i < 4 ? count(cur.sec, i) : null; return `<button class="tab" role="tab" data-lv="${i}" aria-selected="${i === lv}">${i < 4 ? (i + 1) + '. ' : ''}${l[0]}${cc ? '<span>' + cc.ok + '/' + cc.n + '</span>' : ''}</button>`; }).join('')}</div>
-  ${isCheat ? '<section class="card" id="cheat">' + window.CHEATS[cur.sec] + '</section>' : `<div class="lvbar"><span>Tu nivel: <b>${DLBL[lvlOf(cur.sec)]}</b></span><button class="linkb" id="chgLvl">Cambiar</button><label class="tog"><input type="checkbox" id="showAll"${P.showAll ? ' checked' : ''}> Ver todos</label></div><p class="lvintro">${m.levels[lv][1]}</p>
+  <div class="tabs" role="tablist" style="margin-top:14px">${panels.map(x => `<button class="tab tabpanel" role="tab" data-lv="${x.id}" aria-selected="${x.id === lv}">${x.name}</button>`).join('')}${m.levels.map((l, i) => { const cc = i < 4 ? count(cur.sec, i) : null; return `<button class="tab" role="tab" data-lv="${i}" aria-selected="${i === lv}">${i < 4 ? (i + 1) + '. ' : ''}${l[0]}${cc ? '<span>' + cc.ok + '/' + cc.n + '</span>' : ''}</button>`; }).join('')}</div>
+  ${isPanel ? '<div id="panel"></div>' : isCheat ? '<section class="card" id="cheat">' + window.CHEATS[cur.sec] + '</section>' : `<div class="lvbar"><span>Tu nivel: <b>${DLBL[lvlOf(cur.sec)]}</b></span><button class="linkb" id="chgLvl">Cambiar</button><label class="tog"><input type="checkbox" id="showAll"${P.showAll ? ' checked' : ''}> Ver todos</label></div><p class="lvintro">${m.levels[lv][1]}</p>
   ${cur.sec === 'sql' || cur.sec === 'an' ? '<div class="status" data-sqlstatus></div>' : ''}
   <div class="exlist">${m.ex.map((e, i) => e.lvl !== lv || !visible(e) ? '' : `<button class="exi" data-i="${i}"><span class="num">${m.ex.filter((x, j) => x.lvl === lv && visible(x) && j <= i).length}</span><span><span class="t">${esc(e.title)}</span><br><span class="k">${TLBL[e.t]} · ${DLBL[e.d]}</span></span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : '<span class="st">Nuevo</span>'}</button>`).join('')}</div>`}`;
   $('#view').querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { cur.lvl = +t.dataset.lv; render(); }));
   $('#view').querySelectorAll('.exi').forEach(b => b.addEventListener('click', () => openEx(cur.sec, +b.dataset.i)));
   if ($('#chgLvl')) { $('#chgLvl').addEventListener('click', () => showSplash(true)); $('#showAll').addEventListener('change', ev => { P.showAll = ev.target.checked; save(); render(); }); }
   if (isCheat && cur.sec === 'en') { $('#phrases').innerHTML = window.PHRASES.map((p, i) => `<div class="phr"><div>${esc(p[0])}<small>${esc(p[1])}</small></div><button class="ib" data-say="${i}" aria-label="Escuchar">${SPK}</button></div>`).join(''); $('#phrases').addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) speak(window.PHRASES[+b.dataset.say][0]); }); }
+  if (isPanel) { panel.mount($('#panel')); $('#fab').innerHTML = ''; refreshStatus(); return; }
   refreshStatus();
   const sameLv = m.ex.map((e, i) => [e, i]).filter(([e]) => e.lvl === lv && visible(e));
   const next = sameLv.find(([e]) => P.done[e.id] !== 'ok');
@@ -1176,7 +1183,7 @@ function renderProg() {
   $('#pLvl').addEventListener('click', () => showSplash(true));
   $('#pCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(JSON.stringify(P)); $('#pMsg').innerHTML = '<p class="note">Copiado. Pégalo en una nota para guardarlo.</p>'; } catch (e) { $('#pMsg').innerHTML = '<p class="note">Tu navegador no dejó copiar.</p>'; } });
   let armed = false;
-  $('#pReset').addEventListener('click', () => { if (!armed) { armed = true; $('#pReset').textContent = 'Toca otra vez para borrar todo'; return; } const lv = P.levels; P = { done: {}, last: null, day: {}, log: [], levels: lv, showAll: false }; save(); renderProg(); });
+  $('#pReset').addEventListener('click', () => { if (!armed) { armed = true; $('#pReset').textContent = 'Toca otra vez para borrar todo'; return; } const lv = P.levels; P = { done: {}, last: null, day: {}, log: [], levels: lv, showAll: false, seenPanel: P.seenPanel }; save(); renderProg(); });
   $('#fab').innerHTML = '';
 }
 
@@ -1223,8 +1230,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet()
 
 /* ============ arranque ============ */
 const startSec = UNHASH[location.hash.slice(1)];
-cur.sec = startSec || 'home';
-render(); loadSQL();
+if (startSec) go(startSec); else { cur.sec = 'home'; render(); }
+loadSQL();
 if (!P.levels || P.name === undefined) showSplash(false);
 }
 </script>

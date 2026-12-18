@@ -683,6 +683,16 @@ window.PHRASES = [["Could you repeat the question, please?","¿Puede repetir la 
 }
 </script>
 
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/desktop.css">
+<script src="assets/lab-engine.js"></script>
+<script src="assets/lab.js"></script>
+<script src="assets/desktop.js"></script>
+<script>window.PANELS = Object.assign(window.PANELS || {}, { sql: [{ id: 10, name: 'Laboratorio', mount: el => window.LAB.mount(el) }] });</script>
+<script src="assets/english-data.js"></script>
+<script src="assets/english.js"></script>
+<script>window.ENX.install(window.MODS, ERR, window.CHEATS);</script>
+<link rel="stylesheet" href="assets/english.css">
 <script>
 {
 /* ============ estado ============ */
@@ -728,7 +738,7 @@ $('#palBtn').addEventListener('click', () => {
   $('#sheetBody').querySelector('.pals').addEventListener('click', ev => { const b = ev.target.closest('[data-p]'); if (!b) return; pal = b.dataset.p; try { localStorage.setItem('querylab-pal', pal); } catch (e) {} applyPal(); setAcc(); $('#sheetBody').querySelectorAll('.palo').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === pal)); });
 });
 function setAcc() { document.documentElement.style.setProperty('--acc', cur.sec === 'home' || cur.sec === 'prog' ? 'var(--coral)' : MODS[cur.sec].color); }
-function go(sec, lvl) { cur = { sec, lvl: lvl || 0, ex: null }; if (location.hash.slice(1) !== HASH[sec]) { try { history.replaceState(null, '', '#' + HASH[sec]); } catch (e) { location.hash = HASH[sec]; } } render(); window.scrollTo(0, 0); }
+function go(sec, lvl) { const pn = (window.PANELS || {})[sec]; cur = { sec, lvl: lvl != null ? lvl : (pn && pn[0] && !(P.seenPanel || {})[sec]) ? pn[0].id : 0, ex: null }; if (pn && cur.lvl === (pn[0] || {}).id) { P.seenPanel = Object.assign(P.seenPanel || {}, { [sec]: 1 }); save(); } if (location.hash.slice(1) !== HASH[sec]) { try { history.replaceState(null, '', '#' + HASH[sec]); } catch (e) { location.hash = HASH[sec]; } } render(); window.scrollTo(0, 0); }
 window.addEventListener('hashchange', () => { const s = UNHASH[location.hash.slice(1)]; if (s && s !== cur.sec) go(s); });
 
 /* ============ inicio ============ */
@@ -824,24 +834,26 @@ function randomEx() {
 /* ============ módulo ============ */
 const DLBL = { 1: 'Básico', 2: 'Intermedio', 3: 'Avanzado' };
 const TLBL = { mc: 'Opción múltiple', order: 'Ordenar', fill: 'Completar', write: 'Escribir', fix: 'Encuentra el error', speak: 'Responder' };
+Object.assign(TLBL, window.XLBL || {});
 const STLBL = { ok: 'Resuelto', sol: 'Con solución', try: 'Intentado' };
 function renderModule() {
   const m = MODS[cur.sec], lv = cur.lvl, c = count(cur.sec);
-  const isCheat = lv === 4;
+  const isCheat = lv === 4, panels = (window.PANELS || {})[cur.sec] || [], panel = panels.find(x => x.id === lv), isPanel = !!panel;
   $('#view').innerHTML = `
   <section class="card hero modhead" style="background:linear-gradient(160deg,color-mix(in srgb,${m.color} 22%,transparent),var(--glass) 70%)">
     <h1>${m.name}</h1><p>${m.desc}</p>
     <div class="row"><span class="lbl">Dominio</span><b>${c.ok} de ${c.n}</b></div>
     <div class="bar" style="margin-top:8px"><i style="width:${c.ok / c.n * 100}%"></i></div>
   </section>
-  <div class="tabs" role="tablist" style="margin-top:14px">${m.levels.map((l, i) => { const cc = i < 4 ? count(cur.sec, i) : null; return `<button class="tab" role="tab" data-lv="${i}" aria-selected="${i === lv}">${i < 4 ? (i + 1) + '. ' : ''}${l[0]}${cc ? '<span>' + cc.ok + '/' + cc.n + '</span>' : ''}</button>`; }).join('')}</div>
-  ${isCheat ? '<section class="card" id="cheat">' + window.CHEATS[cur.sec] + '</section>' : `<div class="lvbar"><span>Tu nivel: <b>${DLBL[lvlOf(cur.sec)]}</b></span><button class="linkb" id="chgLvl">Cambiar</button><label class="tog"><input type="checkbox" id="showAll"${P.showAll ? ' checked' : ''}> Ver todos</label></div><p class="lvintro">${m.levels[lv][1]}</p>
+  <div class="tabs" role="tablist" style="margin-top:14px">${panels.map(x => `<button class="tab tabpanel" role="tab" data-lv="${x.id}" aria-selected="${x.id === lv}">${x.name}</button>`).join('')}${m.levels.map((l, i) => { const cc = i < 4 ? count(cur.sec, i) : null; return `<button class="tab" role="tab" data-lv="${i}" aria-selected="${i === lv}">${i < 4 ? (i + 1) + '. ' : ''}${l[0]}${cc ? '<span>' + cc.ok + '/' + cc.n + '</span>' : ''}</button>`; }).join('')}</div>
+  ${isPanel ? '<div id="panel"></div>' : isCheat ? '<section class="card" id="cheat">' + window.CHEATS[cur.sec] + '</section>' : `<div class="lvbar"><span>Tu nivel: <b>${DLBL[lvlOf(cur.sec)]}</b></span><button class="linkb" id="chgLvl">Cambiar</button><label class="tog"><input type="checkbox" id="showAll"${P.showAll ? ' checked' : ''}> Ver todos</label></div><p class="lvintro">${m.levels[lv][1]}</p>
   ${cur.sec === 'sql' || cur.sec === 'an' ? '<div class="status" data-sqlstatus></div>' : ''}
   <div class="exlist">${m.ex.map((e, i) => e.lvl !== lv || !visible(e) ? '' : `<button class="exi" data-i="${i}"><span class="num">${m.ex.filter((x, j) => x.lvl === lv && visible(x) && j <= i).length}</span><span><span class="t">${esc(e.title)}</span><br><span class="k">${TLBL[e.t]} · ${DLBL[e.d]}</span></span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : '<span class="st">Nuevo</span>'}</button>`).join('')}</div>`}`;
   $('#view').querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { cur.lvl = +t.dataset.lv; render(); }));
   $('#view').querySelectorAll('.exi').forEach(b => b.addEventListener('click', () => openEx(cur.sec, +b.dataset.i)));
   if ($('#chgLvl')) { $('#chgLvl').addEventListener('click', () => showSplash(true)); $('#showAll').addEventListener('change', ev => { P.showAll = ev.target.checked; save(); render(); }); }
   if (isCheat && cur.sec === 'en') { $('#phrases').innerHTML = window.PHRASES.map((p, i) => `<div class="phr"><div>${esc(p[0])}<small>${esc(p[1])}</small></div><button class="ib" data-say="${i}" aria-label="Escuchar">${SPK}</button></div>`).join(''); $('#phrases').addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) speak(window.PHRASES[+b.dataset.say][0]); }); }
+  if (isPanel) { panel.mount($('#panel')); $('#fab').innerHTML = ''; refreshStatus(); return; }
   refreshStatus();
   const sameLv = m.ex.map((e, i) => [e, i]).filter(([e]) => e.lvl === lv && visible(e));
   const next = sameLv.find(([e]) => P.done[e.id] !== 'ok');
@@ -870,7 +882,7 @@ function renderExercise() {
   $('#fab').innerHTML = `<button class="pill ghost" id="fPrev"${prev ? '' : ' disabled'}>Anterior</button><button class="pill sky" id="fNext">${next ? 'Siguiente' : 'Terminar nivel'}</button>`;
   $('#fPrev').addEventListener('click', () => prev && openEx(cur.sec, prev[1]));
   $('#fNext').addEventListener('click', () => next ? openEx(cur.sec, next[1]) : (cur.ex = null, cur.lvl = Math.min(3, e.lvl + 1), render(), window.scrollTo(0, 0)));
-  ({ mc: rMC, order: rOrder, fill: rFill, write: rWrite, fix: rFix, speak: rSpeak })[e.t](e);
+  ({ mc: rMC, order: rOrder, fill: rFill, write: rWrite, fix: rFix, speak: rSpeak }[e.t] || (window.XTYPES || {})[e.t])(e);
 }
 const fb = (ok, head, html) => { $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b class="h">${head}</b>${html || ''}</div>`; };
 const acts = html => { $('#acts').innerHTML = html; };
@@ -1091,6 +1103,19 @@ function rSpeak(e) {
   $('#say').addEventListener('click', () => { if (!speak(e.model)) fb(false, 'Tu navegador no tiene voz', '<p>Lee el modelo en voz alta tú mismo.</p>'); });
   acts(`<button class="pill coral" id="chk">Revisar mi inglés</button><button class="pill sky" id="tmr">Decirla en voz alta (${e.min} s)</button><button class="pill ghost" id="mine">${SPK} Escuchar la mía</button>`);
   $('#mine').addEventListener('click', () => { if (ta.value.trim()) speak(ta.value); });
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    $('#acts').insertAdjacentHTML('beforeend', '<button class="pill ghost" id="mic">Dictar con micrófono</button>');
+    let rec = null;
+    $('#mic').addEventListener('click', () => {
+      if (rec) { rec.stop(); return; }
+      rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = false;
+      rec.onresult = ev => { let t = ''; for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) t += ev.results[i][0].transcript; if (t) { ta.value = (ta.value ? ta.value.trimEnd() + ' ' : '') + t.trim(); ta.dispatchEvent(new Event('input')); } };
+      rec.onend = () => { rec = null; $('#mic').textContent = 'Dictar con micrófono'; };
+      rec.onerror = () => { rec = null; $('#mic').textContent = 'Dictar con micrófono'; fb(false, 'No pude usar el micrófono', '<p>Revisa el permiso del navegador. El dictado funciona sobre todo en Chrome y Edge.</p>'); };
+      try { rec.start(); $('#mic').textContent = 'Detener dictado'; } catch (err) { rec = null; }
+    });
+  }
   $('#chk').addEventListener('click', () => {
     const t = ta.value.trim(); if (!t) return fb(false, 'Escribe tu respuesta primero', '<p>Aunque sea con errores: para eso es esto.</p>');
     const words = t.split(/\s+/).length, errs = englishErrors(t), keys = e.keys.map(([re, l]) => [re.test(t), l]);
@@ -1131,7 +1156,7 @@ function renderProg() {
   const mx = Math.max(1, ...cols.map(c => c.ok + c.no + c.sol));
   const byStep = STEPS.map((n, i) => { const t = tries.filter(l => l.lvl === i); return [n, t.filter(l => l.r === 'ok').length, t.length]; });
   const byD = [1, 2, 3].map(d => { const t = tries.filter(l => l.d === d); return [DLBL[d], t.filter(l => l.r === 'ok').length, t.length]; });
-  const TY = { mc: 'Opción múltiple', order: 'Ordenar', fill: 'Completar', write: 'Escribir código', fix: 'Encontrar error', speak: 'Responder' };
+  const TY = Object.assign({ mc: 'Opción múltiple', order: 'Ordenar', fill: 'Completar', write: 'Escribir código', fix: 'Encontrar error', speak: 'Responder' }, window.XLBL || {});
   const byT = Object.keys(TY).map(k => { const t = tries.filter(l => l.ty === k); return [TY[k], t.filter(l => l.r === 'ok').length, t.length]; }).filter(x => x[2]);
   const fails = {}; for (const l of L) if (l.r === 'try') fails[l.id] = (fails[l.id] || 0) + 1;
   const rev = Object.entries(fails).filter(([id]) => P.done[id] !== 'ok').sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -1176,7 +1201,7 @@ function renderProg() {
   $('#pLvl').addEventListener('click', () => showSplash(true));
   $('#pCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(JSON.stringify(P)); $('#pMsg').innerHTML = '<p class="note">Copiado. Pégalo en una nota para guardarlo.</p>'; } catch (e) { $('#pMsg').innerHTML = '<p class="note">Tu navegador no dejó copiar.</p>'; } });
   let armed = false;
-  $('#pReset').addEventListener('click', () => { if (!armed) { armed = true; $('#pReset').textContent = 'Toca otra vez para borrar todo'; return; } const lv = P.levels; P = { done: {}, last: null, day: {}, log: [], levels: lv, showAll: false }; save(); renderProg(); });
+  $('#pReset').addEventListener('click', () => { if (!armed) { armed = true; $('#pReset').textContent = 'Toca otra vez para borrar todo'; return; } const lv = P.levels; P = { done: {}, last: null, day: {}, log: [], levels: lv, showAll: false, seenPanel: P.seenPanel }; save(); renderProg(); });
   $('#fab').innerHTML = '';
 }
 
@@ -1221,10 +1246,11 @@ $('#sheetClose').addEventListener('click', closeSheet);
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
+window.APP = { $, mark, fb, acts, SPK, shuffle, P: () => P, save };
 /* ============ arranque ============ */
 const startSec = UNHASH[location.hash.slice(1)];
-cur.sec = startSec || 'home';
-render(); loadSQL();
+if (startSec) go(startSec); else { cur.sec = 'home'; render(); }
+loadSQL();
 if (!P.levels || P.name === undefined) showSplash(false);
 }
 </script>

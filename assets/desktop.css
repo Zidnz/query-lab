@@ -39,7 +39,7 @@
 
   /* módulo: lista de ejercicios en dos columnas */
   .exlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tabs { flex-wrap: wrap; overflow: visible; }
+  .tabs { flex-wrap: wrap; overflow: visible; padding-right: 170px; }
   .card.ex { padding: 28px; }
   .ex h2 { font-size: 28px; }
 

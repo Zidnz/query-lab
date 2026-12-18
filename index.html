@@ -1199,7 +1199,7 @@ function renderProg() {
   else if (tries.length) insight = 'Todavía hay pocos intentos en Escribir. Las métricas de producir código se vuelven útiles después de unos 5 intentos.';
   const color = progF.mod === 'all' ? 'var(--coral)' : MODS[progF.mod].color;
   $('#view').innerHTML = `
-  <section class="card hero"><h1 style="font-size:34px">Tu progreso</h1><p class="sub" style="margin:4px 0 14px">Cómo vas, dónde fallas y qué repasar.</p>
+  <section class="card hero ph">${MD.art('home', 'heroart')}<h1 style="font-size:34px">Tu progreso</h1><p class="sub" style="margin:4px 0 14px">Cómo vas, dónde fallas y qué repasar.</p>
     <div class="chips" id="fMod">${[['all', 'Todo'], ['sql', 'SQL'], ['py', 'Python'], ['en', 'Inglés'], ['an', 'Análisis']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${progF.mod === k}">${n}</button>`).join('')}</div>
     <div class="chips" id="fPer" style="margin-top:6px">${[[7, '7 días'], [30, '30 días'], [0, 'Todo']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${progF.per === k}">${n}</button>`).join('')}</div>
   </section>

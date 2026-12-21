@@ -1,0 +1,89 @@
+/* Excel: color del área, hoja de cálculo, laboratorio y ejercicio de fórmula */
+:root{--xl:#4fd18b}
+:root[data-pal=arena],:root[data-pal=mar],:root[data-pal=tinta]{--xl:#1d7f4c}
+.th-hero.th-xl{background:linear-gradient(150deg,color-mix(in srgb,var(--xl) 28%,transparent),var(--glass) 72%)}
+.th-sec.th-xl .lb-kick{background:color-mix(in srgb,var(--xl) 22%,transparent);color:var(--xl)}
+.xl-lang{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.xl-lang .lb-seg{margin:0;min-width:220px}
+.xl-lang .lb-seg button{min-height:38px}
+
+/* hoja */
+.xl-grid{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--well);margin:8px 0}
+.xl-grid table{border-collapse:collapse;font:12.5px "JetBrains Mono",ui-monospace,monospace;min-width:100%}
+.xl-grid th{background:rgba(var(--fg),.07);color:var(--mute);font-weight:600;padding:4px 8px;border:1px solid rgba(var(--fg),.08);position:sticky;top:0;text-align:center}
+.xl-grid tbody th{position:static;width:28px}
+.xl-grid td{padding:5px 9px;border:1px solid rgba(var(--fg),.08);white-space:nowrap;color:var(--ink2);transition:background .25s,opacity .25s}
+.xl-grid td.n{text-align:right}
+.xl-grid td.hd{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--xl) 14%,transparent)}
+.xl-grid td.good{background:rgba(var(--goodr),.22);color:var(--ink)}
+.xl-grid td.bad{background:rgba(var(--badr),.2);color:var(--ink)}
+.xl-grid td.sum{background:color-mix(in srgb,var(--xl) 40%,transparent);color:var(--ink);font-weight:700}
+.xl-grid td.key{outline:2px solid var(--coral);outline-offset:-2px;background:color-mix(in srgb,var(--coral) 22%,transparent);color:var(--ink);font-weight:700}
+.xl-grid td.off{opacity:.32}
+.xl-grid td.seen{background:rgba(var(--fg),.1)}
+.xl-grid td.scan{background:color-mix(in srgb,var(--sky) 45%,transparent);color:var(--ink)}
+.xl-grid td.pickrow{background:color-mix(in srgb,var(--xl) 12%,transparent)}
+.xl-grid td.empty{background:transparent;color:transparent}
+.xl-full td{padding:4px 7px}
+
+/* barra de fórmula */
+.xl-fx{white-space:pre-wrap;overflow-wrap:anywhere}
+.xl-fx .xl-fxl{margin-right:10px}
+.xl-fxl{font:italic 700 13px "JetBrains Mono",monospace;color:var(--xl);flex:none}
+.xl-r{color:var(--xl);font-weight:600}
+.xl-forms{display:grid;gap:6px}
+.xl-forms div{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;font:13px "JetBrains Mono",monospace;padding:7px 10px;border-radius:10px;background:var(--well);border:1px solid var(--line)}
+.xl-forms div.bad{border-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+.xl-forms>div>span{color:var(--mute)}
+.xl-forms code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xl-forms b{color:var(--ink)}
+
+/* controles */
+.xl-ctl{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
+.xl-sel{display:grid;gap:4px;font-size:13px;color:var(--mute);min-width:120px;flex:1}
+.xl-sel select,.xl-sel input{min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);padding:0 10px;font:15px Outfit,sans-serif}
+.xl-res b{color:var(--xl)}
+.xl-two{align-items:start}
+
+/* SI.CONJUNTO */
+.xl-tree{display:grid;gap:8px}
+.xl-tree div{display:grid;grid-template-columns:28px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--well);transition:all .25s}
+.xl-tree span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--fg),.1);font-size:12px;font-weight:700}
+.xl-tree b{font:600 14px "JetBrains Mono",monospace}
+.xl-tree em{font-size:12px;color:var(--mute);font-style:normal}
+.xl-tree i{font-style:normal;font-weight:700}
+.xl-tree .hit{border-color:var(--xl);background:color-mix(in srgb,var(--xl) 18%,transparent)}
+.xl-tree .hit span{background:var(--xl);color:#062}
+.xl-tree .skip{opacity:.4}
+.xl-tree .no em{color:var(--bad)}
+
+/* tabla dinámica */
+.xl-zones{display:grid;gap:6px}
+.xl-zones>div{display:grid;gap:2px}
+.xl-zones>div>span{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.xl-zones .lb-seg{margin:0}
+.xl-pv{overflow-x:auto;margin:14px 0 6px}
+.xl-pv table{border-collapse:separate;border-spacing:0;font:14px "JetBrains Mono",monospace;min-width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.xl-pv th{background:color-mix(in srgb,var(--xl) 16%,transparent);padding:8px 12px;text-align:left;color:var(--ink)}
+.xl-pv td{padding:8px 12px;text-align:right;border-top:1px solid var(--line);cursor:pointer;transition:background .2s}
+.xl-pv td:hover{background:rgba(var(--fg),.08)}
+.xl-pv td.tot,.xl-pv tr.tot td,.xl-pv tr.tot th{font-weight:700;background:rgba(var(--fg),.05)}
+.xl-pv td.pick{background:color-mix(in srgb,var(--xl) 40%,transparent)!important;color:var(--ink);font-weight:700}
+
+/* ejercicio de fórmula */
+.xl-input{display:flex;align-items:center;gap:10px;border:2px solid color-mix(in srgb,var(--xl) 55%,var(--line));border-radius:14px;padding:4px 12px;background:var(--well);margin-top:10px}
+.xl-input input{flex:1;min-height:46px;border:0;background:none;color:var(--ink);font:16px "JetBrains Mono",monospace;outline:none}
+.xl-prev{min-height:22px;margin-top:6px;font-size:14px;color:var(--mute)}
+.xl-prev b{color:var(--ink)}.xl-prev .bad{color:var(--bad)}
+.xl-cheat{display:grid;grid-template-columns:1fr;gap:4px 14px}
+.xl-cheat dt{font-weight:700;margin-top:8px}.xl-cheat dd{margin:0;color:var(--ink2)}
+
+@media (min-width:760px){.xl-zones{grid-template-columns:1fr 1fr}}
+@media (min-width:1500px){
+  #panel:has(.th-xl.th-hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+  #panel:has(.th-xl.th-hero)>.card{margin:0}
+  #panel:has(.th-xl.th-hero)>.th-hero,#panel:has(.th-xl.th-hero)>#xl-sum,#panel:has(.th-xl.th-hero)>#xl-pv,#panel:has(.th-xl.th-hero)>#xl-src{grid-column:1/-1}
+}
+.nav button{font-size:11.5px}
+@media (min-width:900px){.areas .mcards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}}
+@media (min-width:1500px){.areas .mcards{grid-template-columns:repeat(5,minmax(0,1fr))!important}}

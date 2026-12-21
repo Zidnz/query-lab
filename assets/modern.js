@@ -32,6 +32,7 @@
     fix: '<path d="M12 3l9.5 17h-19z" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.1" stroke-linecap="round"/>',
     speak: '<path d="M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0" stroke-linecap="round"/>',
     dict: '<path d="M5 9v6M9 6v12M13 9v6M17 4v16" stroke-linecap="round"/><path d="M20.5 12h.1" stroke-linecap="round"/>',
+    xform: '<text x="3" y="17" font-size="13" font-weight="700" font-family="monospace" fill="currentColor" stroke="none">fx</text>',
     trans: '<path d="M4 8h13l-3-3M20 16H7l3 3" stroke-linecap="round" stroke-linejoin="round"/>'
   };
   const glyph = t => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">${G[t] || G.mc}</svg>`;
@@ -58,13 +59,18 @@
       <rect class="f1" x="144" y="62" width="30" height="124" rx="8" fill="var(--c)" fill-opacity=".3"/><rect class="f2" x="188" y="104" width="30" height="82" rx="8" fill="var(--c2)" fill-opacity=".34"/>
       <path d="M62 112l56-34 56-26 60 34 36-30" fill="none" stroke="var(--c)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="62" cy="112" r="6" fill="var(--c)"/><circle cx="118" cy="78" r="6" fill="var(--c)"/><circle cx="174" cy="52" r="6" fill="var(--c)"/><circle cx="234" cy="86" r="6" fill="var(--c)"/><circle cx="270" cy="56" r="6" fill="var(--c2)"/>`,
+    xl: `<rect class="f1" x="40" y="30" width="240" height="160" rx="16" fill="var(--c)" fill-opacity=".14" stroke="var(--c)" stroke-width="2"/>
+      <path d="M40 70h240M40 110h240M40 150h240M110 30v160M190 30v160" stroke="var(--c)" stroke-opacity=".45" stroke-width="1.5"/>
+      <rect class="f2" x="190" y="110" width="90" height="40" fill="var(--c2)" fill-opacity=".35" stroke="var(--c2)" stroke-width="3"/>
+      <path d="M60 50l20 0M130 50h40M210 50h50" stroke="var(--c)" stroke-width="6" stroke-linecap="round"/>
+      <text x="58" y="138" font-family="JetBrains Mono,monospace" font-size="26" font-weight="700" fill="var(--c)">fx</text>`,
     home: `<rect class="f1" x="30" y="150" width="62" height="50" rx="10" fill="var(--c)" fill-opacity=".34"/>
       <rect class="f2" x="100" y="116" width="62" height="84" rx="10" fill="var(--c2)" fill-opacity=".34"/>
       <rect class="f1" x="170" y="82" width="62" height="118" rx="10" fill="var(--c)" fill-opacity=".34"/>
       <rect class="f2" x="240" y="48" width="62" height="152" rx="10" fill="var(--c2)" fill-opacity=".34"/>
       <circle cx="271" cy="26" r="12" fill="var(--c)"/><path d="M42 140l60-26 66-34 62-34" fill="none" stroke="var(--c)" stroke-opacity=".7" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>`
   };
-  const COL = { sql: ['--sql', '--sky'], py: ['--py', '--coral'], en: ['--en', '--sky'], an: ['--an', '--coral'], home: ['--coral', '--sky'] };
+  const COL = { sql: ['--sql', '--sky'], py: ['--py', '--coral'], en: ['--en', '--sky'], an: ['--an', '--coral'], xl: ['--xl', '--sky'], home: ['--coral', '--sky'] };
   function art(sec, cls) {
     const c = COL[sec] || COL.home;
     return `<svg class="art ${cls || ''}" viewBox="0 0 320 220" style="--c:var(${c[0]});--c2:var(${c[1]})" aria-hidden="true">${ART[sec] || ART.home}</svg>`;

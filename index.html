@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <style>
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--navbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);border-radius:30px 30px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;z-index:30}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--navbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);border-radius:30px 30px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;z-index:30}
 .nav button{border:0;background:none;border-radius:20px;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mute);min-height:58px}
 .nav button[aria-current=page]{background:var(--glass2);color:var(--ink)}
 .nav svg{width:24px;height:24px}
@@ -692,6 +692,9 @@ window.PHRASES = [["Could you repeat the question, please?","¿Puede repetir la 
 <script src="assets/english-data.js"></script>
 <script src="assets/english.js"></script>
 <script>window.ENX.install(window.MODS, ERR, window.CHEATS);</script>
+<script src="assets/excel-engine.js"></script>
+<script src="assets/excel.js"></script>
+<link rel="stylesheet" href="assets/excel.css">
 <link rel="stylesheet" href="assets/english.css">
 <link rel="stylesheet" href="assets/modern.css">
 <script src="assets/modern.js"></script>
@@ -705,10 +708,11 @@ const KEY = 'practica-tecnica-omar-v1';
 let P = { done: {}, last: null, day: {}, log: [], levels: null, showAll: false };
 try { const raw = localStorage.getItem(KEY); if (raw) P = Object.assign(P, JSON.parse(raw)); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
-const MODS = window.MODS, ORDER = ['home', 'sql', 'py', 'en', 'an', 'prog'];
-const HASH = { home: 'inicio', sql: 'sql', py: 'python', en: 'ingles', an: 'analisis', prog: 'progreso' };
+const MODS = window.MODS, ORDER = ['home', 'sql', 'py', 'en', 'an', 'xl', 'prog'];
+const AREAS = ['sql', 'py', 'en', 'an', 'xl'];
+const HASH = { home: 'inicio', sql: 'sql', py: 'python', en: 'ingles', an: 'analisis', xl: 'excel', prog: 'progreso' };
 const UNHASH = Object.fromEntries(Object.entries(HASH).map(([k, v]) => [v, k]));
-const MODOF = { s: 'sql', p: 'py', e: 'en', a: 'an' };
+const MODOF = { s: 'sql', p: 'py', e: 'en', a: 'an', x: 'xl' };
 const modOf = id => MODOF[id[0]];
 const lvlOf = mod => (P.levels && P.levels[mod]) || 2;
 const visible = e => P.showAll || e.d <= lvlOf(modOf(e.id));
@@ -725,10 +729,11 @@ const ICON = {
   py: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--py)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>',
   en: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--en)" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg>',
   an: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--an)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 12V10M10.5 12V8M13 12v-3"/></svg>',
+  xl: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--xl)" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 9.5V20"/></svg>',
   prog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>'
 };
-const SECNAME = { home: 'Inicio', sql: 'SQL', py: 'Python', en: 'Inglés', an: 'Análisis', prog: 'Progreso' };
-const NAV = ['home', 'sql', 'py', 'en', 'an'];
+const SECNAME = { home: 'Inicio', sql: 'SQL', py: 'Python', en: 'Inglés', an: 'Análisis', xl: 'Excel', prog: 'Progreso' };
+const NAV = ['home', 'sql', 'py', 'en', 'an', 'xl'];
 function renderNav() { $('#progBtn').classList.toggle('on', cur.sec === 'prog'); $('#nav').innerHTML = NAV.map(k => '<button data-sec="' + k + '"' + (cur.sec === k ? ' aria-current="page"' : '') + '>' + ICON[k] + '<span>' + SECNAME[k] + '</span></button>').join(''); }
 $('#progBtn').addEventListener('click', () => go('prog'));
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-sec]'); if (b) go(b.dataset.sec); });
@@ -762,7 +767,7 @@ function animateIn(root) {
   }));
 }
 function renderHome() {
-  const all = ['sql', 'py', 'en', 'an'];
+  const all = AREAS;
   const tot = all.reduce((a, m) => { const c = count(m); return { ok: a.ok + c.ok, n: a.n + c.n }; }, { ok: 0, n: 0 });
   const td = P.day[today()] || 0, goal = 10, streak = streakDays();
   const d = new Date(); const fecha = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -803,7 +808,7 @@ function renderHome() {
 
   <section class="card g-stair">
     <div class="row"><h3 class="ct">Tu escalera</h3><span class="lbl" style="font-size:14px">Leer → Escribir</span></div>
-    <div class="chips" id="stFil" style="margin-top:8px">${[['all', 'Todo'], ['sql', 'SQL'], ['py', 'Python'], ['en', 'Inglés'], ['an', 'Análisis']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${homeStair === k}">${n}</button>`).join('')}</div>
+    <div class="chips" id="stFil" style="margin-top:8px">${[['all', 'Todo'], ['sql', 'SQL'], ['py', 'Python'], ['en', 'Inglés'], ['an', 'Análisis'], ['xl', 'Excel']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${homeStair === k}">${n}</button>`).join('')}</div>
     <div class="stair">${steps.map((p, i) => `<div class="stp"><span class="tag${i === here ? ' on' : ''}">${i === here ? 'Estás aquí' : Math.round(p * 100) + '%'}</span><div class="blk" style="height:${34 + i * 18}%"><i data-h="${Math.round(p * 100)}%" style="background:${stairColor}"></i></div><span class="sl">${STEPS[i]}</span></div>`).join('')}</div>
     <p class="note" style="margin-top:8px">Cada escalón se llena con lo que resuelves de tu nivel. Llegar a 80% en uno es la señal para concentrarte en el siguiente.</p>
   </section>
@@ -839,8 +844,8 @@ function renderHome() {
   $('#fabRand').addEventListener('click', randomEx);
 }
 function randomEx() {
-  const pool = []; for (const m of ['sql', 'py', 'en', 'an']) MODS[m].ex.forEach((e, i) => { if (P.done[e.id] !== 'ok' && visible(e)) pool.push([m, i]); });
-  if (!pool.length) { for (const m of ['sql', 'py', 'en', 'an']) MODS[m].ex.forEach((e, i) => { if (visible(e)) pool.push([m, i]); }); }
+  const pool = []; for (const m of AREAS) MODS[m].ex.forEach((e, i) => { if (P.done[e.id] !== 'ok' && visible(e)) pool.push([m, i]); });
+  if (!pool.length) { for (const m of AREAS) MODS[m].ex.forEach((e, i) => { if (visible(e)) pool.push([m, i]); }); }
   const [m, i] = pool[Math.floor(Math.random() * pool.length)]; openEx(m, i);
 }
 
@@ -852,7 +857,7 @@ const STLBL = { ok: 'Resuelto', sol: 'Con solución', try: 'Intentado' };
 function renderModule() {
   const m = MODS[cur.sec], lv = cur.lvl, c = count(cur.sec);
   const isCheat = lv === 4, panels = (window.PANELS || {})[cur.sec] || [], panel = panels.find(x => x.id === lv), isPanel = !!panel;
-  const PDESC = { py: { 12: 'Nombres y valores, columnas, groupby y de SQL a pandas, en movimiento.' }, an: { 12: 'Anscombe, Simpson, sesgo de supervivencia y cómo limpiar una gráfica.' }, sql: { 10: 'JOINs, ON contra WHERE y orden de ejecución, viéndolos moverse.' }, en: { 12: 'Orden, ritmo, tiempos, bloques y memoria: por qué no se traduce palabra por palabra.', 10: '12 lecciones con la regla, pares español-inglés y una prueba.', 11: 'Repaso espaciado: escribes la frase, no la eliges.' } };
+  const PDESC = { xl: { 12: 'Referencias, SUMAR.SI.CONJUNTO, búsquedas, SI.CONJUNTO y tablas dinámicas, viéndolos trabajar.' }, py: { 12: 'Nombres y valores, columnas, groupby y de SQL a pandas, en movimiento.' }, an: { 12: 'Anscombe, Simpson, sesgo de supervivencia y cómo limpiar una gráfica.' }, sql: { 10: 'JOINs, ON contra WHERE y orden de ejecución, viéndolos moverse.' }, en: { 12: 'Orden, ritmo, tiempos, bloques y memoria: por qué no se traduce palabra por palabra.', 10: '12 lecciones con la regla, pares español-inglés y una prueba.', 11: 'Repaso espaciado: escribes la frase, no la eliges.' } };
   const lastHere = P.last && P.last.mod === cur.sec && m.ex[P.last.i];
   const mgrid = (isPanel || isCheat) ? '' : `<div class="mgrid">
     ${panels.map(x => `<button class="sc" data-jump="${x.id}"><span class="scn">${x.name}</span><span class="scd">${(PDESC[cur.sec] || {})[x.id] || ''}</span><span class="gt">Abrir <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}
@@ -899,15 +904,15 @@ function render() {
 function renderExercise() {
   const m = MODS[cur.sec], e = m.ex[cur.ex];
   const sib = m.ex.map((x, i) => [x, i]).filter(([x, i]) => x.lvl === e.lvl && (visible(x) || i === cur.ex)), pos = sib.findIndex(([, i]) => i === cur.ex);
-  const TIPT = { mc: 'Descarta primero las opciones que no pueden ser. Si dudas entre dos, busca la palabra que las distingue.', order: 'Arma primero la estructura (SELECT, FROM) y luego los filtros. Sobran piezas a propósito.', fill: 'Lee la consulta completa antes de llenar. El hueco casi siempre depende de lo que viene después.', write: 'Escribe la consulta mínima que funcione, ejecútala y refina. Equivocarte aquí es gratis.', fix: 'Busca el error más barato de ver: nombre de columna, comillas, un filtro en el lugar equivocado.', speak: 'Responde en voz alta primero. Después escribe. El orden importa: hablar es lo que te van a pedir.', dict: 'Escucha la frase completa una vez antes de escribir. Puedes repetirla tantas veces como quieras.', trans: 'Traduce la idea, no palabra por palabra. Las falsas amigas son la trampa habitual.' };
+  const TIPT = { mc: 'Descarta primero las opciones que no pueden ser. Si dudas entre dos, busca la palabra que las distingue.', order: 'Arma primero la estructura (SELECT, FROM) y luego los filtros. Sobran piezas a propósito.', fill: 'Lee la consulta completa antes de llenar. El hueco casi siempre depende de lo que viene después.', write: 'Escribe la consulta mínima que funcione, ejecútala y refina. Equivocarte aquí es gratis.', fix: 'Busca el error más barato de ver: nombre de columna, comillas, un filtro en el lugar equivocado.', speak: 'Responde en voz alta primero. Después escribe. El orden importa: hablar es lo que te van a pedir.', dict: 'Escucha la frase completa una vez antes de escribir. Puedes repetirla tantas veces como quieras.', trans: 'Traduce la idea, no palabra por palabra. Las falsas amigas son la trampa habitual.', xform: 'Primero decide qué columna das como resultado y qué condiciones filtran. Mira la vista previa: te dice lo que da tu fórmula antes de revisar.' };
   const rdots = sib.map(([x, i], k) => `<button class="${P.done[x.id] || ''}${i === cur.ex ? ' cur' : ''}" data-j="${i}" title="${esc(x.title)}">${k + 1}</button>`).join('');
   let tbls = '';
-  if (DB && cur.sec !== 'en') { try { tbls = DB.exec("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")[0].values.map(([n]) => { const cols = DB.exec('PRAGMA table_info(' + n + ')')[0].values.map(r => r[1]); return `<div class="tbl"><b>${n}</b><div>${cols.map(c => '<span>' + c + '</span>').join('')}</div></div>`; }).join(''); } catch (err) { tbls = ''; } }
+  if (DB && cur.sec !== 'en' && cur.sec !== 'xl') { try { tbls = DB.exec("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")[0].values.map(([n]) => { const cols = DB.exec('PRAGMA table_info(' + n + ')')[0].values.map(r => r[1]); return `<div class="tbl"><b>${n}</b><div>${cols.map(c => '<span>' + c + '</span>').join('')}</div></div>`; }).join(''); } catch (err) { tbls = ''; } }
   const doneN = sib.filter(([x]) => P.done[x.id] === 'ok').length;
   const rail = `<aside class="rail">
     <section class="card"><h4>${m.levels[e.lvl][0]} · ${doneN} de ${sib.length}</h4><div class="bar"><i style="width:${sib.length ? doneN / sib.length * 100 : 0}%"></i></div><div class="rdots" id="rdots">${rdots}</div></section>
     <section class="card"><h4>Cómo abordarlo</h4><p>${TIPT[e.t] || ''}</p></section>
-    ${tbls ? `<section class="card"><h4>Tablas de práctica</h4>${tbls}</section>` : ''}
+    ${tbls ? `<section class="card"><h4>Tablas de práctica</h4>${tbls}</section>` : cur.sec === 'xl' ? '<section class="card"><h4>La hoja</h4><p>Ventas en A1:F13 · Catálogo en H1:J4 (sin ordenar) · Metas en L1:M4 · tasa de comisión en O2.</p></section>' : ''}
   </aside>`;
   $('#view').innerHTML = `<div class="exwrap"><div class="exmain"><button class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>${m.levels[e.lvl][0]}</button>
   <section class="card ex"><div class="exhead"><span class="c">${TLBL[e.t]} · ${DLBL[e.d]} · ${pos + 1} de ${sib.length}</span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : ''}</div>
@@ -930,6 +935,7 @@ const isCode = o => /^(SELECT|WITH|FROM|trips|drivers|df|pd\.|COUNT|SUM|MIN|AVG)
 function showRun(e, code, box) {
   box = box || $('#runbox'); if (!box) return;
   const lang = e.lang || (e.id[0] === 'p' ? 'py' : 'sql');
+  if (lang === 'xl' && window.XLRUN) return window.XLRUN(code, box);
   if (lang === 'sql') {
     if (!DB) { box.innerHTML = '<p class="note">El motor SQL todavía no está listo.</p>'; return; }
     try { box.innerHTML = tableHTML(runSQL(code), 'Resultado de la consulta sobre la base de práctica', 20) + '<p class="note">Abre la base de datos (arriba a la derecha) para ver las tablas completas.</p>'; }
@@ -1180,7 +1186,7 @@ const pct = (a, b) => b ? Math.round(a / b * 100) : null;
 function hbar(label, ok, n, color, sub) { const p = pct(ok, n); return `<div class="hb"><span class="t">${esc(label)}</span><span class="bar"><i style="width:${p || 0}%;background:${color}"></i></span><span class="n">${p == null ? '·' : p + '%'}<small>${sub != null ? sub : n + ' int.'}</small></span></div>`; }
 function renderProg() {
   const now = Date.now(), since = progF.per ? now - progF.per * 864e5 : 0;
-  const mods = progF.mod === 'all' ? ['sql', 'py', 'en', 'an'] : [progF.mod];
+  const mods = progF.mod === 'all' ? AREAS : [progF.mod];
   const L = P.log.filter(l => l.t >= since && mods.includes(modOf(l.id)));
   const tries = L.filter(l => l.r !== 'sol'), oks = tries.filter(l => l.r === 'ok');
   const first = {}; for (const l of P.log.filter(l => mods.includes(modOf(l.id)))) if (!first[l.id]) first[l.id] = l;
@@ -1203,7 +1209,7 @@ function renderProg() {
   const color = progF.mod === 'all' ? 'var(--coral)' : MODS[progF.mod].color;
   $('#view').innerHTML = `
   <section class="card hero ph">${MD.art('home', 'heroart')}<h1 style="font-size:34px">Tu progreso</h1><p class="sub" style="margin:4px 0 14px">Cómo vas, dónde fallas y qué repasar.</p>
-    <div class="chips" id="fMod">${[['all', 'Todo'], ['sql', 'SQL'], ['py', 'Python'], ['en', 'Inglés'], ['an', 'Análisis']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${progF.mod === k}">${n}</button>`).join('')}</div>
+    <div class="chips" id="fMod">${[['all', 'Todo'], ['sql', 'SQL'], ['py', 'Python'], ['en', 'Inglés'], ['an', 'Análisis'], ['xl', 'Excel']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${progF.mod === k}">${n}</button>`).join('')}</div>
     <div class="chips" id="fPer" style="margin-top:6px">${[[7, '7 días'], [30, '30 días'], [0, 'Todo']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${progF.per === k}">${n}</button>`).join('')}</div>
   </section>
   <div class="kpis">
@@ -1225,9 +1231,9 @@ function renderProg() {
   <section class="card sect"><h3>Por tipo de ejercicio</h3><p class="sub2">Qué formato te cuesta más.</p>${byT.map(([n, o, t]) => hbar(n, o, t, color)).join('')}</section>
   <section class="card sect"><h3>Para repasar</h3><p class="sub2">Los que más has fallado y aún no resuelves.</p>${rev.length ? '<div class="rev">' + rev.map(([id, n]) => { const m = modOf(id), i = MODS[m].ex.findIndex(x => x.id === id), e = MODS[m].ex[i]; return `<button class="exi" data-m="${m}" data-i="${i}" style="--c:${MODS[m].color}"><span class="num" style="color:${MODS[m].color}">${n}</span><span><span class="t">${esc(e.title)}</span><br><span class="k">${MODS[m].name} · ${STEPS[e.lvl] || ''} · ${DLBL[e.d]}</span></span><span class="st try">${n} fallo${n === 1 ? '' : 's'}</span></button>`; }).join('') + '</div>' : '<p class="empty">Nada pendiente en este periodo.</p>'}</section>`}
   <section class="card sect"><h3>Avance por área y escalón</h3><p class="sub2">Porcentaje resuelto de tu nivel. Siempre muestra todas las áreas.</p>
-    <div class="heat"><span></span>${STEPS.map(n => `<span class="h">${n}</span>`).join('')}${['sql', 'py', 'en', 'an'].map(m => `<span class="rl">${MODS[m].name}</span>` + [0, 1, 2, 3].map(lv => { const c = count(m, lv), p = c.n ? Math.round(c.ok / c.n * 100) : 0; return `<span class="cell" style="background:color-mix(in srgb,${MODS[m].color} ${Math.round(p * 0.85)}%,transparent)" title="${c.ok} de ${c.n}">${c.n ? p + '%' : '·'}</span>`; }).join('')).join('')}</div>
+    <div class="heat"><span></span>${STEPS.map(n => `<span class="h">${n}</span>`).join('')}${AREAS.map(m => `<span class="rl">${MODS[m].name}</span>` + [0, 1, 2, 3].map(lv => { const c = count(m, lv), p = c.n ? Math.round(c.ok / c.n * 100) : 0; return `<span class="cell" style="background:color-mix(in srgb,${MODS[m].color} ${Math.round(p * 0.85)}%,transparent)" title="${c.ok} de ${c.n}">${c.n ? p + '%' : '·'}</span>`; }).join('')).join('')}</div>
   </section>
-  <section class="card sect"><h3>Tus niveles</h3>${['sql', 'py', 'en', 'an'].map(m => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${MODS[m].name}</span><b>${DLBL[lvlOf(m)]}${m === 'en' ? ' (' + ['', 'A2', 'B1', 'B2'][lvlOf(m)] + ')' : ''}</b></div>`).join('')}
+  <section class="card sect"><h3>Tus niveles</h3>${AREAS.map(m => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${MODS[m].name}</span><b>${DLBL[lvlOf(m)]}${m === 'en' ? ' (' + ['', 'A2', 'B1', 'B2'][lvlOf(m)] + ')' : ''}</b></div>`).join('')}
     <div class="acts"><button class="pill ghost" id="pLvl">Cambiar niveles</button></div></section>
   <section class="card sect"><h3>Tus datos</h3><p class="sub2">Se guardan solo en este navegador. Copia tu avance si vas a cambiar de teléfono o borrar datos.</p>
     <div class="acts"><button class="pill ghost" id="pCopy">Copiar mi avance</button><button class="pill ghost" id="pReset">Reiniciar avance</button></div><div id="pMsg"></div></section>`;
@@ -1246,17 +1252,18 @@ const LVINFO = {
   sql: ['Entiendo SELECT y WHERE; agrupar y unir tablas todavía me cuesta.', 'Uso JOIN, GROUP BY y CASE, pero me cuesta escribirlos sin ayuda.', 'Quiero funciones de ventana, CTE encadenadas, rankings y cohortes.'],
   py: ['Sé qué es un DataFrame; filtrar y agrupar es nuevo para mí.', 'Filtro, agrupo y uno tablas con apoyo de ejemplos.', 'Quiero fechas, shift, cumcount y tablas dinámicas.'],
   en: ['A2: me trabo armando oraciones y traduzco del español.', 'B1: me doy a entender, pero con errores y pausas.', 'B2: quiero sonar natural, matizar y defender una idea.'],
-  an: ['Quiero aprender qué revisar antes de consultar.', 'Métricas de negocio, casos y validación de resultados.', 'Experimentos: reparto, interferencia, novedad y Simpson.']
+  an: ['Quiero aprender qué revisar antes de consultar.', 'Métricas de negocio, casos y validación de resultados.', 'Experimentos: reparto, interferencia, novedad y Simpson.'],
+  xl: ['Sé SUMA y filtros; BUSCARV y SUMAR.SI me cuestan.', 'Uso BUSCARV, SUMAR.SI.CONJUNTO y tablas dinámicas con ayuda.', 'Quiero combinar funciones, BUSCARX, INDICE/COINCIDIR y validar resultados.']
 };
 function showSplash(edit) {
-  const sp = $('#splash'), lv = Object.assign({ sql: 2, py: 2, en: 2, an: 2 }, P.levels || {});
+  const sp = $('#splash'), lv = Object.assign({ sql: 2, py: 2, en: 2, an: 2, xl: 2 }, P.levels || {});
   let nameVal = P.name || '';
   const draw = () => {
     $('#splashIn').innerHTML = `<div class="splogo">${document.querySelector('.brand svg').outerHTML}<h1>Escalón</h1><p>Práctica por escalones de SQL, Python, inglés y análisis para entrevistas de datos.</p>
       ${edit ? '' : `<div class="load" aria-hidden="true"><i id="ldBar"></i></div><div class="loadt" id="ldTxt">Preparando la base de práctica...</div>`}</div>
       <div class="namef"><label for="nameIn">¿Cómo quieres que te llame?</label><input type="text" id="nameIn" maxlength="24" autocomplete="given-name" placeholder="Tu nombre o apodo" value="${esc(nameVal)}"></div>
       <h2 style="margin:22px 0 2px;font-size:24px">${edit ? 'Tu nivel' : 'Elige tu nivel en cada área'}</h2><p class="note" style="margin-top:4px">Decide qué ejercicios ves. Puedes cambiarlo cuando quieras y también ver todos.</p>
-      ${['sql', 'py', 'en', 'an'].map(m => `<div class="pick"><h3><i style="background:${MODS[m].color}"></i>${MODS[m].name}</h3><div class="seg" data-m="${m}">${[1, 2, 3].map(d => `<button data-d="${d}" aria-pressed="${lv[m] === d}">${DLBL[d]}${m === 'en' ? ' ' + ['', 'A2', 'B1', 'B2'][d] : ''}</button>`).join('')}</div><p class="pdesc">${LVINFO[m][lv[m] - 1]}</p></div>`).join('')}
+      ${AREAS.map(m => `<div class="pick"><h3><i style="background:${MODS[m].color}"></i>${MODS[m].name}</h3><div class="seg" data-m="${m}">${[1, 2, 3].map(d => `<button data-d="${d}" aria-pressed="${lv[m] === d}">${DLBL[d]}${m === 'en' ? ' ' + ['', 'A2', 'B1', 'B2'][d] : ''}</button>`).join('')}</div><p class="pdesc">${LVINFO[m][lv[m] - 1]}</p></div>`).join('')}
       <details><summary>Qué nivel cubre Escalón</summary><div class="cheat"><p><b>SQL:</b> de básico a intermedio alto. Cubre lo que suele pedir una prueba de analista junior: agregaciones, JOIN, CASE, HAVING, CTE y funciones de ventana. No cubre índices, optimización ni subconsultas correlacionadas.</p><p><b>Python:</b> pandas de básico a intermedio: filtrar, agrupar, unir, fechas y pivotes. No cubre visualización, estadística formal ni modelos.</p><p><b>Inglés:</b> de A2 a B2, solo vocabulario y respuestas de entrevista de datos. No sustituye un curso general.</p><p><b>Análisis:</b> razonamiento de analista junior: calidad de datos, métricas y diseño de experimentos.</p></div></details>
       <div class="spfoot"><button class="pill coral" id="spGo" style="width:100%">${edit ? 'Guardar' : 'Empezar'}</button></div>`;
     $('#nameIn').addEventListener('input', ev => { nameVal = ev.target.value; });

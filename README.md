@@ -11,6 +11,7 @@ Escalón es una app de práctica por escalones para entrevistas de analista de d
 | SQL | Laboratorio visual (esquema, JOINs, filtro en ON o WHERE, agregar antes de unir, orden de ejecución) y, además, leer, ordenar, completar y escribir consultas que se ejecutan de verdad |
 | Python | Leer, ordenar líneas, completar y escribir código pandas (con ejecución opcional en el navegador) |
 | Inglés | 12 lecciones con la regla y una prueba, vocabulario con repaso espaciado (escribes, no eliges), ejercicios para encontrar errores, armar, completar, dictar, traducir y hablar con cronómetro y voz |
+| Excel | Referencias, SUMAR.SI.CONJUNTO, BUSCARV/BUSCARX, SI.CONJUNTO y tablas dinámicas; ejercicios que calculan tu fórmula sobre una hoja real |
 | Análisis | Qué hacer antes de consultar, primeras consultas exploratorias, casos de negocio y exploración de la base |
 
 ## Cómo funciona
@@ -38,6 +39,17 @@ La lógica vive en `assets/lab-engine.js` y se prueba contra SQLite real.
 
 Pestañas **Lecciones** y **Vocabulario** dentro de Inglés. El contenido está en `assets/english-data.js` y es material propio, sin revisión de un profesor. El dictado usa la voz del navegador y el dictado por micrófono solo aparece donde el navegador lo ofrece (sobre todo Chrome y Edge).
 
+## Ve cómo piensa
+
+Cada área tiene una pestaña **Cómo piensa** con bloques interactivos basados en fuentes públicas (cada bloque dice de dónde sale):
+
+- **Python:** nombres y valores (Ned Batchelder, PyCon 2015), máscaras booleanas, dividir-aplicar-combinar (Wickham 2011), ancho contra largo, de SQL a pandas (documentación de pandas) y estilo (Hettinger, PyCon 2013).
+- **Análisis:** cuarteto de Anscombe, paradoja de Simpson (Charig y otros, BMJ 1986), sesgo de supervivencia, el ciclo de R for Data Science y limpiar una gráfica (Knaflic).
+- **Inglés:** orden de la oración, palabras fuertes y débiles, pasado simple contra present perfect, bloques make/do y repaso espaciado (Cepeda y otros, 2006).
+- **Excel:** referencias relativas y absolutas, SUMAR.SI.CONJUNTO celda por celda, cómo busca cada función (incluida la trampa de BUSCARV sin FALSO), SI.CONJUNTO y una tabla dinámica que muestra su fórmula equivalente. Los nombres de función se pueden ver en español o inglés.
+
+El motor de fórmulas (`assets/excel-engine.js`) es un subconjunto: no es Excel, pero sigue la documentación de Microsoft en lo que implementa.
+
 ## Modo escritorio
 
 A partir de 900 px aparece una barra lateral, el contenido se ensancha y la base de datos se abre como panel. Atajos: `1` a `5` cambian de sección, `P` abre el progreso y `/` enfoca el campo de texto.
@@ -47,6 +59,8 @@ A partir de 900 px aparece una barra lateral, el contenido se ensancha y la base
 ```bash
 node tests/lab.test.js      # motor del laboratorio contra SQLite real
 node tests/english.test.js  # motor de inglés e integridad del contenido
+node tests/think.test.js    # motor de Ve cómo piensa
+node tests/excel.test.js    # motor de fórmulas de Excel
 ```
 
 ## Instalar en el celular

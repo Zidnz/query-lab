@@ -385,7 +385,7 @@ function sqlHint(msg) {
   const m = msg.toLowerCase();
   if (m.includes('ambiguous column')) return 'Esa columna existe en dos tablas. Antepón el alias: <code>t.status</code> o <code>d.status</code>.';
   if (m.includes('no such column')) return 'Esa columna no existe con ese nombre. Revisa las tablas (botón de base de datos arriba).';
-  if (m.includes('no such table')) return 'Esa tabla no existe. Las tablas son drivers, trips y online_hours.';
+  if (m.includes('no such table')) return 'Esa tabla no existe. Las tablas son ' + Object.keys(TABLES).join(', ') + '.';
   if (m.includes('misuse of aggregate')) return 'Usaste COUNT, SUM o AVG dentro de WHERE. Las condiciones sobre agregados van en HAVING, después de GROUP BY.';
   if (m.includes('syntax error')) return 'Error de sintaxis. Revisa comas entre columnas, comillas simples en los textos y el orden: SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY.';
   if (m.includes('incomplete input')) return 'La consulta quedó incompleta: revisa paréntesis y que no falte nada al final.';
@@ -406,7 +406,7 @@ function hl(src, lang) {
     if (s) return '<span class="k3">' + esc(s) + '</span>';
     if (c) return '<span class="k4">' + esc(c) + '</span>';
     if (n) return '<span class="k2">' + esc(n) + '</span>';
-    if (w) { if (lang === 'sql' ? SQLKW.has(w.toUpperCase()) : PYKW.has(w)) return '<span class="k1">' + esc(w) + '</span>'; if (lang === 'py' && /^(pd|np|df|drivers|trips|online_hours)$/.test(w)) return '<span class="k5">' + esc(w) + '</span>'; return esc(w); }
+    if (w) { if (lang === 'sql' ? SQLKW.has(w.toUpperCase()) : PYKW.has(w)) return '<span class="k1">' + esc(w) + '</span>'; if (lang === 'py' && (/^(pd|np|df)$/.test(w) || w in TABLES)) return '<span class="k5">' + esc(w) + '</span>'; return esc(w); }
     return esc(o);
   });
 }
@@ -692,6 +692,9 @@ window.PHRASES = [["Could you repeat the question, please?","¿Puede repetir la 
 <script src="assets/english-data.js"></script>
 <script src="assets/english.js"></script>
 <script>window.ENX.install(window.MODS, ERR, window.CHEATS);</script>
+<script src="assets/cheats-py.js"></script>
+<script src="assets/sector.js"></script>
+<script>window.SECTOR.apply(window.SECTOR.current(), { TABLES, MODS: window.MODS, CHEATS: window.CHEATS });</script>
 <script src="assets/excel-engine.js"></script>
 <script src="assets/excel.js"></script>
 <link rel="stylesheet" href="assets/excel.css">
@@ -701,6 +704,8 @@ window.PHRASES = [["Could you repeat the question, please?","¿Puede repetir la 
 <script src="assets/think-engine.js"></script>
 <script src="assets/think.js"></script>
 <link rel="stylesheet" href="assets/think.css">
+<link rel="stylesheet" href="assets/mobile.css">
+<script src="assets/mobile.js"></script>
 <script>
 {
 /* ============ estado ============ */
@@ -734,6 +739,13 @@ const ICON = {
 };
 const SECNAME = { home: 'Inicio', sql: 'SQL', py: 'Python', en: 'Inglés', an: 'Análisis', xl: 'Excel', prog: 'Progreso' };
 const NAV = ['home', 'sql', 'py', 'en', 'an', 'xl'];
+function sectorPicker() {
+  const S = window.SECTOR, cur = S.current();
+  return `<div class="sector"><div class="row"><h3 class="ct">Sector de práctica</h3><span class="lbl" style="font-size:14px">${esc(S.SECTORS[cur].name)}</span></div>
+    <p class="note" style="margin:6px 0 12px">Mismos datos y mismas respuestas, con otro vocabulario en SQL, Python y Análisis. Cambiarlo recarga la página; tu avance se conserva.</p>
+    <div class="sgrid">${Object.entries(S.SECTORS).map(([k, v]) => `<button class="sbtn" data-sector="${k}" aria-pressed="${k === cur}"><b>${esc(v.name)}</b><span>${esc(v.who)}</span><em>Piensa en: ${esc(v.ex)}</em></button>`).join('')}</div></div>`;
+}
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-sector]'); if (!b || b.getAttribute('aria-pressed') === 'true') return; window.SECTOR.set(b.dataset.sector); location.reload(); });
 function renderNav() { $('#progBtn').classList.toggle('on', cur.sec === 'prog'); $('#nav').innerHTML = NAV.map(k => '<button data-sec="' + k + '"' + (cur.sec === k ? ' aria-current="page"' : '') + '>' + ICON[k] + '<span>' + SECNAME[k] + '</span></button>').join(''); }
 $('#progBtn').addEventListener('click', () => go('prog'));
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-sec]'); if (b) go(b.dataset.sec); });
@@ -829,9 +841,11 @@ function renderHome() {
     <div class="mcards">${all.map(m => { const c = count(m); const p = c.n ? c.ok / c.n : 0; return `<button class="mc" data-go="${m}" style="--c:${MODS[m].color}"><span class="mart">${MD.art(m)}</span><span class="mi">${ICON[m]}</span>${ringSVG(p, 64, 7, MODS[m].color, `<text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${Math.round(p * 100)}%</text>`)}<b>${MODS[m].name}</b><span>${DLBL[lvlOf(m)]} · ${c.n - c.ok} pendientes</span><span class="lv4">${[0, 1, 2, 3].map(lv => { const k = count(m, lv); return `<i style="--p:${k.n ? Math.round(k.ok / k.n * 100) : 0}%"></i>`; }).join('')}</span><span class="gt">Entrar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`; }).join('')}</div>
   </div>
 
+  <section class="card g-full">${sectorPicker()}</section>
+
   <section class="card plan g-plan"><details${window.innerWidth >= 900 ? ' open' : ''}><summary style="font-size:18px;color:var(--ink);font-weight:600">Plan para esta semana</summary>
     <ol>${DAYS.map(([a, b]) => `<li><b>${a}</b>${esc(b)}</li>`).join('')}</ol></details></section>
-  <p class="note g-full g-note" style="margin:18px 0 0">Escalón · Datos de práctica sintéticos; no son de DiDi. Tu avance se guarda solo en este navegador.</p>`;
+  <p class="note g-full g-note" style="margin:18px 0 0">Escalón · Datos de práctica sintéticos del sector ${esc(window.SECTOR.SECTORS[window.SECTOR.current()].name.toLowerCase())}; no son de ninguna empresa real. Tu avance se guarda solo en este navegador.</p>`;
   const v = $('#view');
   v.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
   $('#stFil').addEventListener('click', ev => { const b = ev.target.closest('[data-v]'); if (b) { homeStair = b.dataset.v; const y = window.scrollY; renderHome(); window.scrollTo(0, y); } });
@@ -930,7 +944,7 @@ const acts = html => { $('#acts').innerHTML = html; };
 const codeBlock = (src, lang) => '<pre class="code">' + hl(src, lang) + '</pre>';
 
 /* --- opción múltiple --- */
-const isCode = o => /^(SELECT|WITH|FROM|trips|drivers|df|pd\.|COUNT|SUM|MIN|AVG)/.test(o) || (o.length < 45 && /[=()\[\]]/.test(o) && !/ (el|la|los|las|de|que|y|con|por) /.test(' ' + o + ' '));
+const isCode = o => /^(SELECT|WITH|FROM|df|pd\.|COUNT|SUM|MIN|AVG)/.test(o) || Object.keys(TABLES).some(n => o.startsWith(n)) || (o.length < 45 && /[=()\[\]]/.test(o) && !/ (el|la|los|las|de|que|y|con|por) /.test(' ' + o + ' '));
 /* --- ver el resultado de un código --- */
 function showRun(e, code, box) {
   box = box || $('#runbox'); if (!box) return;
@@ -1057,7 +1071,7 @@ function rFill(e) {
 const SNIP = { sql: ['SELECT ', 'FROM ', 'WHERE ', 'JOIN ', 'LEFT JOIN ', ' ON ', 'GROUP BY ', 'HAVING ', 'ORDER BY ', ' DESC', 'COUNT(*)', 'SUM()', 'AVG()', 'CASE WHEN  THEN 1.0 ELSE 0 END', 'IS NULL', 'WITH x AS (\n\n)', "'completed'", 'drivers d', 'trips t', 'online_hours'], py: ['import pandas as pd', "pd.read_csv('')", "[['']]", "['']", ' == ', ' & ', '.groupby()', '.agg()', '.merge()', "on='driver_id'", "how='left'", '.sum()', '.mean()', '.count()', '.sort_values(ascending=False)', '.head()', '.isna()', '.value_counts()', 'print()'] };
 function rWrite(e) {
   const lang = e.id.startsWith('p') ? 'py' : 'sql';
-  $('#body').innerHTML = `<p class="prompt">${e.prompt}</p>${lang === 'sql' ? '<div class="status" data-sqlstatus></div>' : '<p class="note">DataFrames disponibles: drivers, trips, online_hours (y los archivos drivers.csv, trips.csv, online_hours.csv).</p>'}
+  $('#body').innerHTML = `<p class="prompt">${e.prompt}</p>${lang === 'sql' ? '<div class="status" data-sqlstatus></div>' : '<p class="note">DataFrames disponibles: ' + Object.keys(TABLES).join(', ') + ' (y los archivos drivers.csv, trips.csv, online_hours.csv).</p>'}
   <textarea id="code" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="${lang === 'sql' ? 'SELECT ...' : '# tu código'}" aria-label="Tu código"></textarea>
   <div class="snips" id="snips">${SNIP[lang].map((s, i) => `<button data-s="${i}">${esc(s.trim().replace(/\n/g, ' '))}</button>`).join('')}</div><div id="out"></div><div id="then"></div>`;
   refreshStatus();
@@ -1101,7 +1115,7 @@ function loadPy(status) {
   pyLoading = new Promise((res, rej) => {
     status('Descargando Python (unos 15 MB la primera vez)...');
     const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
-    s.onload = async () => { try { const py = await window.loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/' }); status('Cargando pandas...'); await py.loadPackage(['pandas']); for (const [n, t] of Object.entries(TABLES)) py.FS.writeFile(n + '.csv', csv(t)); await py.runPythonAsync("import pandas as pd\nimport numpy as np\ndrivers = pd.read_csv('drivers.csv')\ntrips = pd.read_csv('trips.csv')\nonline_hours = pd.read_csv('online_hours.csv')\npd.set_option('display.width', 60)\npd.set_option('display.max_columns', 8)"); PY = py; res(py); } catch (err) { pyLoading = null; rej(err); } };
+    s.onload = async () => { try { const py = await window.loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/' }); status('Cargando pandas...'); await py.loadPackage(['pandas']); for (const [n, t] of Object.entries(TABLES)) py.FS.writeFile(n + '.csv', csv(t)); await py.runPythonAsync("import pandas as pd\nimport numpy as np\n" + Object.keys(TABLES).map(n => n + " = pd.read_csv('" + n + ".csv')").join('\n') + "\npd.set_option('display.width', 60)\npd.set_option('display.max_columns', 8)"); PY = py; res(py); } catch (err) { pyLoading = null; rej(err); } };
     s.onerror = () => { pyLoading = null; rej(new Error('No se pudo descargar Python')); };
     document.body.appendChild(s);
   });
@@ -1112,7 +1126,7 @@ async function runPy(code, out) {
   try {
     const py = await loadPy(status); status('Ejecutando...');
     const lines = []; py.setStdout({ batched: s => lines.push(s) }); py.setStderr({ batched: s => lines.push(s) });
-    await py.runPythonAsync("drivers = pd.read_csv('drivers.csv')\ntrips = pd.read_csv('trips.csv')\nonline_hours = pd.read_csv('online_hours.csv')");
+    await py.runPythonAsync(Object.keys(TABLES).map(n => n + " = pd.read_csv('" + n + ".csv')").join('\n'));
     let r = await py.runPythonAsync(code); let txt = '';
     if (r !== undefined && r !== null) { txt = r.toString(); if (r.destroy) r.destroy(); }
     const all = lines.concat(txt ? [txt] : []).join('\n');
@@ -1278,7 +1292,7 @@ function showSplash(edit) {
 /* ============ hoja de base de datos y consola ============ */
 function openDB() {
   const sh = $('#sheet'); $('#sheetTitle').textContent = 'Base de datos de práctica';
-  $('#sheetBody').innerHTML = '<p class="note">Datos sintéticos de una plataforma de transporte: no son de DiDi. Tienen un viaje duplicado y un conductor sin ciudad a propósito.</p>' + Object.entries(TABLES).map(([n, t]) => `<h3 style="margin:18px 0 4px">${n} <span class="note">(${t.rows.length} filas)</span></h3><p class="note" style="margin:0 0 6px">${t.desc}</p>` + tableHTML({ columns: t.cols, values: t.rows }, null, 8)).join('') +
+  $('#sheetBody').innerHTML = window.SECTOR.translator(window.SECTOR.current())('<p class="note">Datos sintéticos de una plataforma de transporte: no son de ninguna empresa real. Tienen un viaje duplicado y un conductor sin ciudad a propósito.</p>') + sectorPicker() + Object.entries(TABLES).map(([n, t]) => `<h3 style="margin:18px 0 4px">${n} <span class="note">(${t.rows.length} filas)</span></h3><p class="note" style="margin:0 0 6px">${t.desc}</p>` + tableHTML({ columns: t.cols, values: t.rows }, null, 8)).join('') +
   `<h3 style="margin:22px 0 6px">Consola libre</h3><p class="note">Prueba lo que quieras. No cuenta para tu avance.</p><div class="status" data-sqlstatus></div><textarea id="cons" rows="4" spellcheck="false" autocapitalize="off">SELECT status, COUNT(*) AS n\nFROM trips\nGROUP BY status;</textarea><div class="acts"><button class="pill coral" id="consRun">Ejecutar</button></div><div id="consOut"></div>`;
   refreshStatus(); sh.classList.add('open'); $('#sheetClose').focus();
   $('#consRun').addEventListener('click', () => { if (!DB) return $('#consOut').innerHTML = '<p class="note">El motor SQL no está listo.</p>'; try { $('#consOut').innerHTML = tableHTML(runSQL($('#cons').value), null, 50); } catch (err) { const h = sqlHint(err.message); $('#consOut').innerHTML = '<div class="fb no"><p class="mono" style="font-size:13px">' + esc(err.message) + '</p>' + (h ? '<p>' + h + '</p>' : '') + '</div>'; } });

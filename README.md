@@ -39,6 +39,10 @@ La lógica vive en `assets/lab-engine.js` y se prueba contra SQLite real.
 
 Pestañas **Lecciones** y **Vocabulario** dentro de Inglés. El contenido está en `assets/english-data.js` y es material propio, sin revisión de un profesor. El dictado usa la voz del navegador y el dictado por micrófono solo aparece donde el navegador lo ofrece (sobre todo Chrome y Edge).
 
+## Sectores de práctica
+
+En Inicio (o en el panel de la base de datos) eliges el sector: movilidad, e-commerce y retail, aerolínea o farmacéutica. Los datos y las respuestas son los mismos; cambian los nombres de tablas, columnas, categorías y los enunciados de SQL, Python y Análisis (`assets/sector.js`). Inglés no cambia. El avance se conserva al cambiar de sector.
+
 ## Ve cómo piensa
 
 Cada área tiene una pestaña **Cómo piensa** con bloques interactivos basados en fuentes públicas (cada bloque dice de dónde sale):
@@ -61,6 +65,7 @@ node tests/lab.test.js      # motor del laboratorio contra SQLite real
 node tests/english.test.js  # motor de inglés e integridad del contenido
 node tests/think.test.js    # motor de Ve cómo piensa
 node tests/excel.test.js    # motor de fórmulas de Excel
+node tests/sector.test.js   # cambio de sector
 ```
 
 ## Instalar en el celular

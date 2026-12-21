@@ -693,6 +693,8 @@ window.PHRASES = [["Could you repeat the question, please?","¿Puede repetir la 
 <script src="assets/english.js"></script>
 <script>window.ENX.install(window.MODS, ERR, window.CHEATS);</script>
 <link rel="stylesheet" href="assets/english.css">
+<link rel="stylesheet" href="assets/modern.css">
+<script src="assets/modern.js"></script>
 <script>
 {
 /* ============ estado ============ */
@@ -771,8 +773,12 @@ function renderHome() {
   const dayPick = pool.length ? pool[hash(today()) % pool.length] : null;
   if (tipI == null) tipI = hash(today()) % TIPS.length;
   const tip = TIPS[tipI];
+  const hc = {}; P.log.forEach(l => { if (l.r !== 'sol') { const k = dkey(l.t); hc[k] = (hc[k] || 0) + 1; } });
+  const radarItems = all.map(m => { const c = count(m); return { name: MODS[m].name, v: c.n ? c.ok / c.n : 0, color: MODS[m].color }; });
+  const DAYS = [['Día 1', 'SQL: Leer y Ordenar. Inglés: Errores.'], ['Día 2', 'SQL: Completar. Python: Leer. Di "Tell me about yourself" en voz alta tres veces.'], ['Día 3', 'SQL: Escribir 1 a 4. Python: Ordenar. Análisis: Proceso.'], ['Día 4', 'Python: Completar. Inglés: tu automatización y el A/B.'], ['Día 5', 'SQL: Escribir 5 a 7. Python: Escribir. Análisis: Explora.'], ['Después', 'Usa "Reto al azar": prioriza lo que no has resuelto.']];
   $('#view').innerHTML = `
-  <section class="card hero homehero">
+  <section class="card hero homehero g-hero">
+    ${MD.art('home', 'heroart')}
     <div class="hh">
       <div><h1>${greet()}${P.name ? ', ' + esc(P.name) : ''}</h1><div class="sub">${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))}</div><p class="quote">"${QUOTES[d.getDate() % QUOTES.length]}"</p></div>
       <div class="bigring">${ringSVG(tot.n ? tot.ok / tot.n : 0, 132, 12, 'var(--coral)')}<div class="rin"><b data-count="${tot.ok}">0</b><span>de ${tot.n}</span></div></div>
@@ -782,38 +788,42 @@ function renderHome() {
       <div><b data-count="${streak}">0</b><span>${streak === 1 ? 'día seguido' : 'días seguidos'}</span></div>
       <div><b>${fmtMin(todayMs)}</b><span>practicado hoy</span></div>
     </div>
-    <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100, td / goal * 100)}%;background:var(--coral)"></i></div>
+    <div class="bar" style="margin-top:14px"><i style="width:${Math.min(100, td / goal * 100)}%;background:var(--coral)"></i></div>
   </section>
 
-  <section class="card">
+  <section class="card g-act">
+    <div class="row"><h3 class="ct">Actividad</h3><span class="lbl" style="font-size:14px">${wk.reduce((a, w) => a + w.n, 0)} intentos esta semana</span></div>
+    ${MD.heat(hc, 18)}
+    <div class="hlegend">menos ${[0, 1, 2, 3, 4].map(i => `<i class="hc l${i}"></i>`).join('')} más</div>
+    <div class="week">${wk.map(w => `<div class="wd${w.today ? ' today' : ''}"><span class="dot2" style="background:color-mix(in srgb,var(--coral) ${w.n ? 25 + Math.round(w.n / wmax * 75) : 0}%,rgba(var(--fg),.08))">${w.n || ''}</span><span>${w.l}</span></div>`).join('')}</div>
+  </section>
+
+  <section class="card g-stair">
     <div class="row"><h3 class="ct">Tu escalera</h3><span class="lbl" style="font-size:14px">Leer → Escribir</span></div>
     <div class="chips" id="stFil" style="margin-top:8px">${[['all', 'Todo'], ['sql', 'SQL'], ['py', 'Python'], ['en', 'Inglés'], ['an', 'Análisis']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${homeStair === k}">${n}</button>`).join('')}</div>
     <div class="stair">${steps.map((p, i) => `<div class="stp"><span class="tag${i === here ? ' on' : ''}">${i === here ? 'Estás aquí' : Math.round(p * 100) + '%'}</span><div class="blk" style="height:${34 + i * 18}%"><i data-h="${Math.round(p * 100)}%" style="background:${stairColor}"></i></div><span class="sl">${STEPS[i]}</span></div>`).join('')}</div>
     <p class="note" style="margin-top:8px">Cada escalón se llena con lo que resuelves de tu nivel. Llegar a 80% en uno es la señal para concentrarte en el siguiente.</p>
   </section>
 
-  <section class="card">
-    <div class="row"><h3 class="ct">Esta semana</h3><span class="lbl" style="font-size:14px">${wk.reduce((a, w) => a + w.n, 0)} intentos</span></div>
-    <div class="week">${wk.map(w => `<div class="wd${w.today ? ' today' : ''}"><span class="dot2" style="background:color-mix(in srgb,var(--coral) ${w.n ? 25 + Math.round(w.n / wmax * 75) : 0}%,rgba(var(--fg),.08))">${w.n || ''}</span><span>${w.l}</span></div>`).join('')}</div>
+  <section class="card g-radar">
+    <div class="row"><h3 class="ct">Mapa de dominio</h3><span class="lbl" style="font-size:14px">por área</span></div>
+    ${MD.radar(radarItems, 270)}
+    <div class="rleg">${radarItems.map(r => `<span><i style="background:${r.color}"></i>${r.name} ${Math.round(r.v * 100)}%</span>`).join('')}</div>
   </section>
 
-  <div class="row" style="margin:20px 4px 0"><h3 class="ct">Tus áreas</h3><span class="lbl" style="font-size:14px">Desliza</span></div>
-  <div class="mcards">${all.map(m => { const c = count(m); const p = c.n ? c.ok / c.n : 0; return `<button class="mc" data-go="${m}" style="--c:${MODS[m].color}"><span class="mi">${ICON[m]}</span>${ringSVG(p, 64, 7, MODS[m].color, `<text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${Math.round(p * 100)}%</text>`)}<b>${MODS[m].name}</b><span>${DLBL[lvlOf(m)]} · ${c.n - c.ok} pendientes</span></button>`; }).join('')}</div>
-
-  ${dayPick ? (() => { const [m, i] = dayPick, e = MODS[m].ex[i]; return `<section class="card daycard" style="background:linear-gradient(150deg,color-mix(in srgb,${MODS[m].color} 26%,transparent),var(--glass) 75%)"><span class="lbl" style="font-size:14px">Ejercicio del día</span><h3>${esc(e.title)}</h3><p class="note" style="margin:0 0 12px">${MODS[m].name} · ${STEPS[e.lvl]} · ${DLBL[e.d]}</p><button class="pill coral" id="dayGo" data-m="${m}" data-i="${i}" style="min-height:48px;font-size:17px;box-shadow:none">Resolverlo</button></section>`; })() : ''}
-
+  <div class="g-day stack">
+  ${dayPick ? (() => { const [m, i] = dayPick, e = MODS[m].ex[i]; return `<section class="card daycard dayc" style="background:linear-gradient(150deg,color-mix(in srgb,${MODS[m].color} 30%,transparent),var(--glass) 78%)">${MD.art(m, 'dart')}<span class="lbl" style="font-size:14px">Ejercicio del día</span><h3>${esc(e.title)}</h3><p class="note" style="margin:0 0 14px">${MODS[m].name} · ${STEPS[e.lvl]} · ${DLBL[e.d]}</p><button class="pill coral" id="dayGo" data-m="${m}" data-i="${i}" style="min-height:48px;font-size:17px">Resolverlo</button></section>`; })() : ''}
   <section class="card tipc"><div class="row"><span class="lbl" style="font-size:14px">Dato rápido · ${tip[0]}</span><button class="linkb" id="tipNext">Otro</button></div><p class="tipt">${esc(tip[1])}</p></section>
+  </div>
 
-  <section class="card plan"><details><summary style="font-size:18px;color:var(--ink);font-weight:600">Plan para esta semana</summary>
-    <ol>
-      <li><b>Día 1.</b> SQL: Leer y Ordenar. Inglés: Errores.</li>
-      <li><b>Día 2.</b> SQL: Completar. Python: Leer. Di "Tell me about yourself" en voz alta tres veces.</li>
-      <li><b>Día 3.</b> SQL: Escribir 1 a 4. Python: Ordenar. Análisis: Proceso.</li>
-      <li><b>Día 4.</b> Python: Completar. Inglés: tu automatización y el A/B.</li>
-      <li><b>Día 5.</b> SQL: Escribir 5 a 7. Python: Escribir. Análisis: Explora.</li>
-      <li><b>Después.</b> Usa "Reto al azar": prioriza lo que no has resuelto.</li>
-    </ol></details></section>
-  <p class="note" style="text-align:center;margin:18px 0 0">Escalón · Datos de práctica sintéticos; no son de DiDi. Tu avance se guarda solo en este navegador.</p>`;
+  <div class="areas g-full">
+    <div class="arh"><h3 class="ct">Tus áreas</h3><span class="lbl" style="font-size:14px">Cada barra es un escalón</span></div>
+    <div class="mcards">${all.map(m => { const c = count(m); const p = c.n ? c.ok / c.n : 0; return `<button class="mc" data-go="${m}" style="--c:${MODS[m].color}"><span class="mart">${MD.art(m)}</span><span class="mi">${ICON[m]}</span>${ringSVG(p, 64, 7, MODS[m].color, `<text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${Math.round(p * 100)}%</text>`)}<b>${MODS[m].name}</b><span>${DLBL[lvlOf(m)]} · ${c.n - c.ok} pendientes</span><span class="lv4">${[0, 1, 2, 3].map(lv => { const k = count(m, lv); return `<i style="--p:${k.n ? Math.round(k.ok / k.n * 100) : 0}%"></i>`; }).join('')}</span><span class="gt">Entrar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`; }).join('')}</div>
+  </div>
+
+  <section class="card plan g-plan"><details${window.innerWidth >= 900 ? ' open' : ''}><summary style="font-size:18px;color:var(--ink);font-weight:600">Plan para esta semana</summary>
+    <ol>${DAYS.map(([a, b]) => `<li><b>${a}</b>${esc(b)}</li>`).join('')}</ol></details></section>
+  <p class="note g-full g-note" style="margin:18px 0 0">Escalón · Datos de práctica sintéticos; no son de DiDi. Tu avance se guarda solo en este navegador.</p>`;
   const v = $('#view');
   v.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
   $('#stFil').addEventListener('click', ev => { const b = ev.target.closest('[data-v]'); if (b) { homeStair = b.dataset.v; const y = window.scrollY; renderHome(); window.scrollTo(0, y); } });
@@ -839,16 +849,28 @@ const STLBL = { ok: 'Resuelto', sol: 'Con solución', try: 'Intentado' };
 function renderModule() {
   const m = MODS[cur.sec], lv = cur.lvl, c = count(cur.sec);
   const isCheat = lv === 4, panels = (window.PANELS || {})[cur.sec] || [], panel = panels.find(x => x.id === lv), isPanel = !!panel;
+  const PDESC = { sql: { 10: 'JOINs, ON contra WHERE y orden de ejecución, viéndolos moverse.' }, en: { 10: '12 lecciones con la regla, pares español-inglés y una prueba.', 11: 'Repaso espaciado: escribes la frase, no la eliges.' } };
+  const lastHere = P.last && P.last.mod === cur.sec && m.ex[P.last.i];
+  const mgrid = (isPanel || isCheat) ? '' : `<div class="mgrid">
+    ${panels.map(x => `<button class="sc" data-jump="${x.id}"><span class="scn">${x.name}</span><span class="scd">${(PDESC[cur.sec] || {})[x.id] || ''}</span><span class="gt">Abrir <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}
+    ${lastHere ? `<button class="sc" data-last="1"><span class="scn">Retomar</span><span class="scd">${esc(lastHere.title)}</span><span class="gt">Continuar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>` : ''}
+    <button class="sc" data-jump="4"><span class="scn">Chuleta</span><span class="scd">Lo esencial de ${m.name} en una página, con las trampas más comunes.</span><span class="gt">Abrir <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    ${[0, 1, 2, 3].filter(i => i !== lv).map(i => { const k = count(cur.sec, i); const pp = k.n ? k.ok / k.n : 0; return `<button class="sc lvc" data-jump="${i}" style="--p:${Math.round(pp * 100)}%"><span class="scn">${i + 1}. ${STEPS[i]}</span><span class="scd">${k.ok} de ${k.n} resueltos</span><span class="lvbarx"><i></i></span></button>`; }).join('')}
+  </div>`;
   $('#view').innerHTML = `
-  <section class="card hero modhead" style="background:linear-gradient(160deg,color-mix(in srgb,${m.color} 22%,transparent),var(--glass) 70%)">
+  <section class="card hero modhead mh" style="background:linear-gradient(160deg,color-mix(in srgb,${m.color} 26%,transparent),var(--glass) 72%)">
+    ${MD.art(cur.sec)}
     <h1>${m.name}</h1><p>${m.desc}</p>
     <div class="row"><span class="lbl">Dominio</span><b>${c.ok} de ${c.n}</b></div>
-    <div class="bar" style="margin-top:8px"><i style="width:${c.ok / c.n * 100}%"></i></div>
+    <div class="bar" style="margin-top:8px"><i style="width:${c.n ? c.ok / c.n * 100 : 0}%"></i></div>
+    <div class="mhs"><span>Nivel <b>${DLBL[lvlOf(cur.sec)]}</b></span><span><b>${c.n - c.ok}</b> pendientes</span>${[0, 1, 2, 3].map(i => { const k = count(cur.sec, i); return `<span>${STEPS[i]} <b>${k.ok}/${k.n}</b></span>`; }).join('')}</div>
   </section>
   <div class="tabs" role="tablist" style="margin-top:14px">${panels.map(x => `<button class="tab tabpanel" role="tab" data-lv="${x.id}" aria-selected="${x.id === lv}">${x.name}</button>`).join('')}${m.levels.map((l, i) => { const cc = i < 4 ? count(cur.sec, i) : null; return `<button class="tab" role="tab" data-lv="${i}" aria-selected="${i === lv}">${i < 4 ? (i + 1) + '. ' : ''}${l[0]}${cc ? '<span>' + cc.ok + '/' + cc.n + '</span>' : ''}</button>`; }).join('')}</div>
   ${isPanel ? '<div id="panel"></div>' : isCheat ? '<section class="card" id="cheat">' + window.CHEATS[cur.sec] + '</section>' : `<div class="lvbar"><span>Tu nivel: <b>${DLBL[lvlOf(cur.sec)]}</b></span><button class="linkb" id="chgLvl">Cambiar</button><label class="tog"><input type="checkbox" id="showAll"${P.showAll ? ' checked' : ''}> Ver todos</label></div><p class="lvintro">${m.levels[lv][1]}</p>
   ${cur.sec === 'sql' || cur.sec === 'an' ? '<div class="status" data-sqlstatus></div>' : ''}
-  <div class="exlist">${m.ex.map((e, i) => e.lvl !== lv || !visible(e) ? '' : `<button class="exi" data-i="${i}"><span class="num">${m.ex.filter((x, j) => x.lvl === lv && visible(x) && j <= i).length}</span><span><span class="t">${esc(e.title)}</span><br><span class="k">${TLBL[e.t]} · ${DLBL[e.d]}</span></span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : '<span class="st">Nuevo</span>'}</button>`).join('')}</div>`}`;
+  <div class="exlist">${m.ex.map((e, i) => e.lvl !== lv || !visible(e) ? '' : `<button class="exi${P.done[e.id] === 'ok' ? ' d-ok' : ''}" data-i="${i}"><span class="gl">${MD.glyph(e.t)}<em>${m.ex.filter((x, j) => x.lvl === lv && visible(x) && j <= i).length}</em></span><span class="tx"><span class="t">${esc(e.title)}</span><span class="k">${TLBL[e.t]} <span class="pips" title="${DLBL[e.d]}">${[1, 2, 3].map(n => '<i' + (n <= e.d ? ' class="on"' : '') + '></i>').join('')}</span></span></span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : '<span class="st">Nuevo</span>'}</button>`).join('')}</div>${mgrid}`}`;
+  $('#view').querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { cur.lvl = +b.dataset.jump; render(); window.scrollTo(0, 0); }));
+  $('#view').querySelectorAll('[data-last]').forEach(b => b.addEventListener('click', () => openEx(P.last.mod, P.last.i)));
   $('#view').querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { cur.lvl = +t.dataset.lv; render(); }));
   $('#view').querySelectorAll('.exi').forEach(b => b.addEventListener('click', () => openEx(cur.sec, +b.dataset.i)));
   if ($('#chgLvl')) { $('#chgLvl').addEventListener('click', () => showSplash(true)); $('#showAll').addEventListener('change', ev => { P.showAll = ev.target.checked; save(); render(); }); }
@@ -874,9 +896,20 @@ function render() {
 function renderExercise() {
   const m = MODS[cur.sec], e = m.ex[cur.ex];
   const sib = m.ex.map((x, i) => [x, i]).filter(([x, i]) => x.lvl === e.lvl && (visible(x) || i === cur.ex)), pos = sib.findIndex(([, i]) => i === cur.ex);
-  $('#view').innerHTML = `<button class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>${m.levels[e.lvl][0]}</button>
+  const TIPT = { mc: 'Descarta primero las opciones que no pueden ser. Si dudas entre dos, busca la palabra que las distingue.', order: 'Arma primero la estructura (SELECT, FROM) y luego los filtros. Sobran piezas a propósito.', fill: 'Lee la consulta completa antes de llenar. El hueco casi siempre depende de lo que viene después.', write: 'Escribe la consulta mínima que funcione, ejecútala y refina. Equivocarte aquí es gratis.', fix: 'Busca el error más barato de ver: nombre de columna, comillas, un filtro en el lugar equivocado.', speak: 'Responde en voz alta primero. Después escribe. El orden importa: hablar es lo que te van a pedir.', dict: 'Escucha la frase completa una vez antes de escribir. Puedes repetirla tantas veces como quieras.', trans: 'Traduce la idea, no palabra por palabra. Las falsas amigas son la trampa habitual.' };
+  const rdots = sib.map(([x, i], k) => `<button class="${P.done[x.id] || ''}${i === cur.ex ? ' cur' : ''}" data-j="${i}" title="${esc(x.title)}">${k + 1}</button>`).join('');
+  let tbls = '';
+  if (DB && cur.sec !== 'en') { try { tbls = DB.exec("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")[0].values.map(([n]) => { const cols = DB.exec('PRAGMA table_info(' + n + ')')[0].values.map(r => r[1]); return `<div class="tbl"><b>${n}</b><div>${cols.map(c => '<span>' + c + '</span>').join('')}</div></div>`; }).join(''); } catch (err) { tbls = ''; } }
+  const doneN = sib.filter(([x]) => P.done[x.id] === 'ok').length;
+  const rail = `<aside class="rail">
+    <section class="card"><h4>${m.levels[e.lvl][0]} · ${doneN} de ${sib.length}</h4><div class="bar"><i style="width:${sib.length ? doneN / sib.length * 100 : 0}%"></i></div><div class="rdots" id="rdots">${rdots}</div></section>
+    <section class="card"><h4>Cómo abordarlo</h4><p>${TIPT[e.t] || ''}</p></section>
+    ${tbls ? `<section class="card"><h4>Tablas de práctica</h4>${tbls}</section>` : ''}
+  </aside>`;
+  $('#view').innerHTML = `<div class="exwrap"><div class="exmain"><button class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>${m.levels[e.lvl][0]}</button>
   <section class="card ex"><div class="exhead"><span class="c">${TLBL[e.t]} · ${DLBL[e.d]} · ${pos + 1} de ${sib.length}</span>${P.done[e.id] ? '<span class="st ' + P.done[e.id] + '">' + STLBL[P.done[e.id]] + '</span>' : ''}</div>
-  <h2>${esc(e.title)}</h2><div id="body"></div><div id="fb"></div><div class="acts" id="acts"></div></section>`;
+  <h2>${esc(e.title)}</h2><div id="body"></div><div id="fb"></div><div class="acts" id="acts"></div></section></div>${rail}</div>`;
+  $('#rdots').addEventListener('click', ev => { const b = ev.target.closest('[data-j]'); if (b) openEx(cur.sec, +b.dataset.j); });
   $('#back').addEventListener('click', () => { cur.ex = null; render(); });
   const prev = sib[pos - 1], next = sib[pos + 1];
   $('#fab').innerHTML = `<button class="pill ghost" id="fPrev"${prev ? '' : ' disabled'}>Anterior</button><button class="pill sky" id="fNext">${next ? 'Siguiente' : 'Terminar nivel'}</button>`;
@@ -1166,7 +1199,7 @@ function renderProg() {
   else if (tries.length) insight = 'Todavía hay pocos intentos en Escribir. Las métricas de producir código se vuelven útiles después de unos 5 intentos.';
   const color = progF.mod === 'all' ? 'var(--coral)' : MODS[progF.mod].color;
   $('#view').innerHTML = `
-  <section class="card hero"><h1 style="font-size:34px">Tu progreso</h1><p class="sub" style="margin:4px 0 14px">Cómo vas, dónde fallas y qué repasar.</p>
+  <section class="card hero ph">${MD.art('home', 'heroart')}<h1 style="font-size:34px">Tu progreso</h1><p class="sub" style="margin:4px 0 14px">Cómo vas, dónde fallas y qué repasar.</p>
     <div class="chips" id="fMod">${[['all', 'Todo'], ['sql', 'SQL'], ['py', 'Python'], ['en', 'Inglés'], ['an', 'Análisis']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${progF.mod === k}">${n}</button>`).join('')}</div>
     <div class="chips" id="fPer" style="margin-top:6px">${[[7, '7 días'], [30, '30 días'], [0, 'Todo']].map(([k, n]) => `<button data-v="${k}" aria-pressed="${progF.per === k}">${n}</button>`).join('')}</div>
   </section>

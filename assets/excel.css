@@ -87,3 +87,31 @@
 .nav button{font-size:11.5px}
 @media (min-width:900px){.areas .mcards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}}
 @media (min-width:1500px){.areas .mcards{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+
+/* BI */
+.bi-sl{display:grid;gap:4px;margin:8px 0}
+.bi-sl>span{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.bi-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bi-chips button,.bi-chips span{border:1px solid var(--line);background:var(--glass2);color:var(--ink);border-radius:10px;min-height:38px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;transition:all .2s}
+.bi-chips button[aria-pressed=true]{background:color-mix(in srgb,var(--xl) 30%,transparent);border-color:var(--xl);font-weight:700}
+.bi-chips span.gone{opacity:.28;text-decoration:line-through}
+.bi-ctx{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.bi-cx{font:13px "JetBrains Mono",monospace;padding:5px 10px;border-radius:9px;background:color-mix(in srgb,var(--sky) 16%,transparent);border:1px solid color-mix(in srgb,var(--sky) 35%,transparent);color:var(--ink2)}
+.bi-cx b{color:var(--ink)}
+.bi-m{color:var(--coral);font-weight:600}
+.bi-dax{white-space:pre-wrap}
+.bi-mx td{cursor:pointer}
+.th-kpi b.bad,.bad{color:var(--bad)}
+.bm-svg{max-width:440px;margin:0 auto}
+.bm-t rect{fill:var(--well);stroke:rgba(var(--fg),.35);stroke-width:1.5}
+.bm-t.fact rect{fill:color-mix(in srgb,var(--xl) 22%,transparent);stroke:var(--xl)}
+.bm-h{fill:var(--ink);font:700 13px Outfit,sans-serif}.bm-c{fill:var(--mute);font:11.5px "JetBrains Mono",monospace}
+.bm-rel{stroke:currentColor;stroke-width:2;fill:none;color:var(--ink2)}
+.bi-bar{background:linear-gradient(90deg,color-mix(in srgb,var(--xl) 30%,transparent) var(--w),transparent var(--w))}
+.xl-pv td.up{color:var(--good)}.xl-pv td.down{color:var(--bad)}
+.bi-eq{display:grid;gap:8px;margin:10px 0 14px}
+.bi-eq div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--well)}
+.bi-eq b{display:block}.bi-eq span{font-size:14px;color:var(--ink2)}
+.bi-note{text-align:center;margin:14px 0 0}
+@media (min-width:760px){.bi-eq{grid-template-columns:repeat(3,1fr)}}
+

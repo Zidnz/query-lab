@@ -695,6 +695,9 @@ window.PHRASES = [["Could you repeat the question, please?","¿Puede repetir la 
 <link rel="stylesheet" href="assets/english.css">
 <link rel="stylesheet" href="assets/modern.css">
 <script src="assets/modern.js"></script>
+<script src="assets/think-engine.js"></script>
+<script src="assets/think.js"></script>
+<link rel="stylesheet" href="assets/think.css">
 <script>
 {
 /* ============ estado ============ */
@@ -849,7 +852,7 @@ const STLBL = { ok: 'Resuelto', sol: 'Con solución', try: 'Intentado' };
 function renderModule() {
   const m = MODS[cur.sec], lv = cur.lvl, c = count(cur.sec);
   const isCheat = lv === 4, panels = (window.PANELS || {})[cur.sec] || [], panel = panels.find(x => x.id === lv), isPanel = !!panel;
-  const PDESC = { sql: { 10: 'JOINs, ON contra WHERE y orden de ejecución, viéndolos moverse.' }, en: { 10: '12 lecciones con la regla, pares español-inglés y una prueba.', 11: 'Repaso espaciado: escribes la frase, no la eliges.' } };
+  const PDESC = { py: { 12: 'Nombres y valores, columnas, groupby y de SQL a pandas, en movimiento.' }, an: { 12: 'Anscombe, Simpson, sesgo de supervivencia y cómo limpiar una gráfica.' }, sql: { 10: 'JOINs, ON contra WHERE y orden de ejecución, viéndolos moverse.' }, en: { 12: 'Orden, ritmo, tiempos, bloques y memoria: por qué no se traduce palabra por palabra.', 10: '12 lecciones con la regla, pares español-inglés y una prueba.', 11: 'Repaso espaciado: escribes la frase, no la eliges.' } };
   const lastHere = P.last && P.last.mod === cur.sec && m.ex[P.last.i];
   const mgrid = (isPanel || isCheat) ? '' : `<div class="mgrid">
     ${panels.map(x => `<button class="sc" data-jump="${x.id}"><span class="scn">${x.name}</span><span class="scd">${(PDESC[cur.sec] || {})[x.id] || ''}</span><span class="gt">Abrir <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}

@@ -94,3 +94,9 @@ button.more{border:0;background:none;color:var(--acc);font-weight:600;font-size:
 .cheat code{white-space:normal;overflow-wrap:anywhere}
 @media (max-width:600px){.cheat .stack td{padding-inline-start:0!important}.cheat .stack td::before{float:none;display:block;width:auto;margin:0 0 2px}}
 @media (max-width:899px){.sbtn:not([aria-pressed=true]) span{display:none}.sbtn{min-height:52px;justify-content:center}.sgrid{grid-template-columns:1fr 1fr!important}}
+/* tarjeta de autor en el inicio */
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.byline h3{margin:2px 0 0}
+.bylinks{display:flex;flex-wrap:wrap;gap:10px}
+.bylinks a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:44px}
+.g-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}

@@ -1,6 +1,8 @@
 # Escalón
 
-Escalón es una app de práctica por escalones para entrevistas de analista de datos: SQL, Python (pandas), inglés de entrevista y razonamiento analítico.
+Escalón es una app de práctica por escalones para entrevistas de analista y científico de datos: SQL, Python (pandas y machine learning), inglés de entrevista, razonamiento analítico, Excel y BI.
+
+Hecha por Omar Gutiérrez Escoto ([GitHub](https://github.com/Zidnz)).
 
 **Ver en línea:** https://zidnz.github.io/query-lab/
 
@@ -9,9 +11,9 @@ Escalón es una app de práctica por escalones para entrevistas de analista de d
 | Módulo | Escalones |
 |---|---|
 | SQL | Laboratorio visual (esquema, JOINs, filtro en ON o WHERE, agregar antes de unir, orden de ejecución) y, además, leer, ordenar, completar y escribir consultas que se ejecutan de verdad |
-| Python | Leer, ordenar líneas, completar y escribir código pandas (con ejecución opcional en el navegador) |
+| Python | Leer, ordenar líneas, completar y escribir código pandas (con ejecución opcional en el navegador), chuleta de librerías y un laboratorio de machine learning |
 | Inglés | 12 lecciones con la regla y una prueba, vocabulario con repaso espaciado (escribes, no eliges), ejercicios para encontrar errores, armar, completar, dictar, traducir y hablar con cronómetro y voz |
-| Excel | Referencias, SUMAR.SI.CONJUNTO, BUSCARV/BUSCARX, SI.CONJUNTO y tablas dinámicas; ejercicios que calculan tu fórmula sobre una hoja real |
+| Excel y BI | Referencias, SUMAR.SI.CONJUNTO, BUSCARV/BUSCARX, SI.CONJUNTO y tablas dinámicas; ejercicios que calculan tu fórmula sobre una hoja real. En BI: modelo estrella, contexto de filtro, CALCULATE, columna contra medida, inteligencia de tiempo y equivalencias en Tableau y Looker Studio |
 | Análisis | Qué hacer antes de consultar, primeras consultas exploratorias, casos de negocio y exploración de la base |
 
 ## Cómo funciona
@@ -54,9 +56,25 @@ Cada área tiene una pestaña **Cómo piensa** con bloques interactivos basados 
 
 El motor de fórmulas (`assets/excel-engine.js`) es un subconjunto: no es Excel, pero sigue la documentación de Microsoft en lo que implementa.
 
+## Machine Learning
+
+Pestaña **Machine Learning** dentro de Python. Todo corre en el navegador con datos sintéticos e implementaciones mínimas (`assets/ml-engine.js`), solo para ver la idea:
+
+- **Fuga de datos:** elegir variables con todo el conjunto infla la exactitud sobre etiquetas al azar (el ejemplo de *Common pitfalls* de scikit-learn).
+- **Sobreajuste:** polinomio de grado 1 a 12, con la curva de error de entrenamiento y de prueba.
+- **Descenso de gradiente:** la tasa de aprendizaje que no llega, converge o diverge.
+- **Umbral y métricas:** matriz de confusión, precisión, recall, F1 y la trampa de la exactitud con clases desbalanceadas.
+- **Validación cruzada**, **k-means** paso a paso y una **red neuronal** 2-H-1 que entrena en vivo y dibuja su frontera (inspirada en TensorFlow Playground).
+
+Fuentes: ISLP (James y otros, 2023), documentación de scikit-learn, Machine Learning Crash Course de Google y 3Blue1Brown.
+
+## BI
+
+Pestaña **BI** dentro de Excel y BI (`assets/bi-engine.js`, `assets/bi.js`). Simula cómo calcula un modelo de Power BI para las funciones que aparecen; no es Power BI.
+
 ## Modo escritorio
 
-A partir de 900 px aparece una barra lateral, el contenido se ensancha y la base de datos se abre como panel. Atajos: `1` a `5` cambian de sección, `P` abre el progreso y `/` enfoca el campo de texto.
+A partir de 900 px aparece una barra lateral, el contenido se ensancha y la base de datos se abre como panel. Atajos: `1` a `6` cambian de sección, `P` abre el progreso y `/` enfoca el campo de texto.
 
 ## Pruebas
 
@@ -66,6 +84,8 @@ node tests/english.test.js  # motor de inglés e integridad del contenido
 node tests/think.test.js    # motor de Ve cómo piensa
 node tests/excel.test.js    # motor de fórmulas de Excel
 node tests/sector.test.js   # cambio de sector
+node tests/bi.test.js       # motor de BI
+node tests/ml.test.js       # motor de machine learning
 ```
 
 ## Instalar en el celular
